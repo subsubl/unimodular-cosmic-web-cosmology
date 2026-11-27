@@ -51,6 +51,7 @@ GIT_REPOS = [
         "https://github.com/antosft/SNe-PantheonPlus-Analysis.git",
         "data/SNe-PantheonPlus-Analysis",
     ),
+    ("https://github.com/des-science/DES-SN5YR.git", "data/des_sn5yr/repo"),
 ]
 
 
