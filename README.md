@@ -15,18 +15,23 @@ Full theoretical derivations, literature audit, and Phase A/B numerical verifica
 | **Task 3b: Joint `P+1690` + DESI DR2 + $\theta_*$ (`TS_morphon_perc`)** | $f_{v0} = 0.7534^{+0.0029}_{-0.0028}$, $\eta_{\mathcal{Q}} = +0.0347 \pm 0.0104$, $H_0 = 66.63 \pm 0.29$ ($\Delta\ln Z = -0.36$, $\Delta\mathrm{BIC} = -0.53$ vs Flat $\Lambda\mathrm{CDM}$ at $z_{\min}=0.075$) | **TIES FLAT $\Lambda\mathrm{CDM}$** |
 | **Task 4: 2MRS $\delta_{10\text{ Mpc}}$ vs Binary Mass Step** | $40\,609$ 2MRS galaxies, $610$ SNe; binary $10^{10}\,M_\odot$ step $\Delta\mathrm{BIC} = -15.45$; $\delta_{10\text{ Mpc}}$ $\sim 0.04\text{ mag}$ void-to-filament flip ($<1.6\sigma$/quartile vs $0.199\text{ mag}$ floor) | **TWO-SCALE SPLIT** |
 | **Task 5 (Phase B): Growth ODEs & 2MRS Buchert Profile** | Wall EdS $S_8 = 0.789$ ($\chi^2_{\mathrm{RSD}} = 25.48$) vs Bare ODE $S_8 = 0.489$ vs Coupled $S_8 = 0.703$; 2MRS $|\Omega_{\mathcal{R}}/\Omega_{\mathcal{Q}}| \approx 25\text{--}31$ | **VERIFIED** |
+| **Task 6 (Phase C Toy-Box): $32^3$ Periodic Box** | Lichnerowicz–York $\|\mathcal{H}\|_\infty = 3.63 \times 10^{-12}$; Watershed $N_{\mathrm{basins}}=8$, $R_v = 3.31\text{ Mpc}$, $\lambda_{\mathrm{spin}}^{\mathrm{wall}} = 0.0396$, $f_{v0} = 0.7389$ | **VERIFIED** |
 
 ## Repository Structure
 
-* `docs/adiabatic_timescape_master_compendium.md` — Complete Master Compendium & Phase A/B audit (Section 12).
+* `docs/adiabatic_timescape_compendium.pdf` — Compiled PDF of the Master Compendium (with embedded KaTeX equations and figures).
+* `docs/adiabatic_timescape_master_compendium.md` — Complete Master Compendium & Phase A/B/C audit (Section 12).
 * `src/task1_desi_dr2.py` — DESI DR2 13-point anisotropic and 6-bin radial-only BAO likelihood audit.
 * `src/task2_pantheon_sweep.py` — Exact Schur-eigenbasis 5-parameter Dirac-delta SALT2 `P+1690` $z_{\min}$ sweep + PV check.
 * `src/task3_joint_sampler.py` — Joint `P+1690` + DESI DR2 + Planck $\theta_*$ slice nested sampler (`dynesty` `rslice`, `bootstrap=0`).
 * `src/task4_environmental_lapse.py` — 2MRS v2.4.0 environmental overdensity ($\delta_{10\text{ Mpc}}$) cross-match and 3D displacement vector export.
 * `src/task5_phase_b_growth_buchert.py` — Phase B linear structure growth ODE audit and 2MRS spherical-domain Buchert profile estimator.
+* `src/task6_phase_c_toybox.py` — Phase C $32^3$ periodic Lichnerowicz–York Newton–Krylov solver & Williams et al. (2024) watershed void-finder.
 * `src/generate_figures.py` — Generates publication figures in `results/figures/`.
 * `scripts/fetch_data.py` — Automated dataset downloader & SHA-256 verifier.
+* `scripts/build_compendium_pdf.py` — Compiles HTML/PDF from Markdown via KaTeX + headless Chrome.
 * `configs/phase_a_default.json` — Fiducial Route B and Phase A sampler configuration manifest.
+* `configs/phase_c_etk_phantom_32cubed.par` — Einstein Toolkit + `Phantom` GR-SPH $32^3$ verification parameter file.
 * `results/` — JSON numerical outputs, compressed 3D displacement map (`task4_2mrs_3d_diff_map.npz`), and `figures/`.
 
 ## Reproduction
@@ -41,5 +46,7 @@ python3 -m venv .venv
 .venv/bin/python -u src/task3_joint_sampler.py
 .venv/bin/python -u src/task4_environmental_lapse.py
 .venv/bin/python -u src/task5_phase_b_growth_buchert.py
+.venv/bin/python -u src/task6_phase_c_toybox.py
 .venv/bin/python -u src/generate_figures.py
+.venv/bin/python -u scripts/build_compendium_pdf.py
 ```
