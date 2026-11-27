@@ -1,3 +1,4 @@
+camb==2.0.5
 dynesty==3.2.0
 emcee==3.1.6
 matplotlib==3.11.2

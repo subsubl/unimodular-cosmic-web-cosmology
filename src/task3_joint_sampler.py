@@ -17,6 +17,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 from scipy import optimize
+from scipy.interpolate import RegularGridInterpolator
 import dynesty
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -207,13 +208,14 @@ def compute_tau_reio_check(fv0=0.737, z_reio=7.67):
 _G = {}
 
 
-def _init_worker(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao):
+def _init_worker(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao, camb_grid):
     _G.update({
         'zcmb': zcmb, 'zhel': zhel, 'mB': mB, 'x1': x1, 'c': c, 'COVd': COVd,
         'fv_grid': fv_grid, 'mu_ts_grid': mu_ts_grid,
         'bao_hd': bao_hd, 'bao_hb': bao_hb, 'bao_hb_lapse': bao_hb_lapse,
         'fv_bao_grid': fv_bao_grid, 'dm_zstar_617': dm_zstar_617,
-        'z_bao': z_bao, 'obs_bao': obs_bao, 'qty_bao': qty_bao, 'cov_bao': cov_bao
+        'z_bao': z_bao, 'obs_bao': obs_bao, 'qty_bao': qty_bao, 'cov_bao': cov_bao,
+        'camb_grid': camb_grid,
     })
 
 
@@ -408,6 +410,49 @@ def _run_one_task(args):
             q_mu = q_mu_ts_interp(fv0) + 5.0 * np.log10(61.7 / H0) * q_1
             return sn_ll_from_qmu(q_mu, alpha, beta, M, log10_VM) + ll_bao + ll_cmb
 
+    elif model_name in ('TS_camb_exact', 'TS_camb_morphon', 'TS_camb_morphon_wm'):
+        use_perc = model_name in ('TS_camb_morphon', 'TS_camb_morphon_wm')
+        use_wm_prior = (model_name == 'TS_camb_morphon_wm')
+        if use_perc:
+            names = ['fv0', 'eta_Q', 'H0', 'alpha', 'beta', 'M', 'log10_VM']
+            bounds = [(0.500, 0.799), (-0.15, 0.20), (55.0, 80.0), (0.0, 1.0), (0.0, 7.0), (-20.3, -18.3), (-10.0, 4.0)]
+        else:
+            names = ['fv0', 'H0', 'alpha', 'beta', 'M', 'log10_VM']
+            bounds = [(0.500, 0.799), (55.0, 80.0), (0.0, 1.0), (0.0, 7.0), (-20.3, -18.3), (-10.0, 4.0)]
+        bao_interp = FastMuInterp(fv_grid, _G['bao_hb_lapse'])
+        fv_bao_interp = FastMuInterp(fv_grid, _G['fv_bao_grid'])
+        idx_dv = [i for i, q in enumerate(qty_bao) if q == 'DV_over_rs']
+        cg = _G['camb_grid']
+        rstar_itp = RegularGridInterpolator((cg['fv'], cg['H0']), cg['rstar'], bounds_error=False, fill_value=None)
+        rdrag_itp = RegularGridInterpolator((cg['fv'], cg['H0']), cg['rdrag'], bounds_error=False, fill_value=None)
+        dmrad_itp = RegularGridInterpolator((cg['fv'], cg['H0']), cg['dm_rad'], bounds_error=False, fill_value=None)
+
+        def ll_fn(theta):
+            if use_perc:
+                fv0, eta_Q, H0, alpha, beta, M, log10_VM = theta
+            else:
+                fv0, H0, alpha, beta, M, log10_VM = theta
+                eta_Q = 0.0
+            pt = np.array([[fv0, H0]])
+            rs_val = float(rstar_itp(pt)[0])
+            rd_val = float(rdrag_itp(pt)[0])
+            dm_cmb = float(dmrad_itp(pt)[0])
+            pred_bao = bao_interp(fv0) * (61.7 / H0) / rd_val
+            if use_perc:
+                fv_z_arr = fv_bao_interp(fv0)
+                mod = 1.0 - eta_Q * np.exp(-0.5 * ((fv_z_arr - 0.53) / 0.065)**2)
+                pred_bao[idx_rad] /= mod[idx_rad]
+                pred_bao[idx_dv] /= (mod[idx_dv]**(1.0 / 3.0))
+            d_bao = obs_bao - pred_bao
+            ll_bao = -0.5 * float(d_bao @ inv_cov_bao @ d_bao)
+            ll_cmb = -0.5 * ((rs_val / dm_cmb - THETA_STAR_OBS) / THETA_STAR_ERR)**2
+            if use_wm_prior:
+                hf = (4.0 * fv0**2 + fv0 + 4.0) / (2.0 * (2.0 + fv0))
+                om_m_eff = 0.5 * (1.0 - fv0) * (2.0 + fv0) * ((H0 / (100.0 * hf))**2)
+                ll_cmb += -0.5 * ((om_m_eff - 0.1424) / 0.0012)**2
+            q_mu = q_mu_ts_interp(fv0) + 5.0 * np.log10(61.7 / H0) * q_1
+            return sn_ll_from_qmu(q_mu, alpha, beta, M, log10_VM) + ll_bao + ll_cmb
+
     ndim = len(bounds)
     lo = np.array([b[0] for b in bounds])
     span = np.array([b[1] - b[0] for b in bounds])
@@ -467,14 +512,28 @@ def main():
     z_bao, obs_bao, qty_bao, cov_bao = load_desi_dr2()
     _, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617 = build_ts_bao_cmb_grids(z_bao, qty_bao)
 
-    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_H_dressed', 'TS_H_bare', 'TS_H_bare_radial6', 'TS_H_bare_lapse_13', 'TS_morphon_perc', 'TS_morphon_dnw', 'TS_morphon_rs']
+    camb_npz = np.load('results/task7_cmb_spectra.npz')
+    camb_grid = {
+        'fv': camb_npz['fv_grid'],
+        'H0': camb_npz['H0_grid'],
+        'rstar': camb_npz['rstar_grid'],
+        'rdrag': camb_npz['rdrag_grid'],
+        'dm_rad': camb_npz['dm_rad_grid'],
+    }
+
+    models = [
+        'Flat_LCDM', 'Curved_LCDM', 'w0waCDM',
+        'TS_H_dressed', 'TS_H_bare', 'TS_H_bare_radial6', 'TS_H_bare_lapse_13',
+        'TS_morphon_perc', 'TS_morphon_dnw', 'TS_morphon_rs',
+        'TS_camb_exact', 'TS_camb_morphon', 'TS_camb_morphon_wm',
+    ]
     tasks = [(zc, m) for zc in [0.055, 0.075] for m in models]
 
     print(f"Running {len(tasks)} joint slice-sampling tasks across 10 workers (bootstrap=0, sample='rslice')...")
     with ProcessPoolExecutor(
         max_workers=10,
         initializer=_init_worker,
-        initargs=(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao)
+        initargs=(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao, camb_grid)
     ) as ex:
         results_list = list(ex.map(_run_one_task, tasks))
 

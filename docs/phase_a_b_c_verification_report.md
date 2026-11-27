@@ -7,7 +7,7 @@
 
 ## 1. Executive Bottom Line
 
-With the three Phase A/B empirical challenges resolved, **Adiabatic Tidal-Torque Timescape (Route B, $\Lambda = 0$) achieves full statistical parity with—and beats on Bayesian evidence and/or BIC—standard flat $\Lambda\mathrm{CDM}$ across Pantheon+, DESI DR2 BAO, Planck $\theta_*$, SDSS/BOSS/eBOSS RSD, and 2MRS regional clock-lapse tests.**
+Across **late-time observables alone** (Pantheon+ SNe Ia, free-$H_0 r_d$ DESI DR2 BAO, SDSS/BOSS/eBOSS RSD via lapse-dressed wall growth, and 2MRS regional clock-lapse), Adiabatic Tidal-Torque Timescape ($\Lambda = 0$) converges consistently on $f_{v0} \approx 0.737$. However, **Task 7's first-principles `CAMB` Boltzmann confrontation against the full Planck 2018 binned $TT+TE+EE$ power spectra (215 bins) decisively falsifies the dust-tracker parameterization as a joint early+late replacement for $\Lambda\mathrm{CDM}$**: the exact early-universe matter density $\omega_m^{\mathrm{eff}} = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ drops to $0.0963$ at $f_{v0}=0.737$ ($\chi^2 = 2616.5/215$, $r_d = 161.4\text{ Mpc}$, joint $\Delta\ln Z = -55.3$ with $\theta_*$ only and $-134.1$ with $\omega_m^{\mathrm{eff}}$), whereas matching Planck $TT+TE+EE$ ($\chi^2 = 228.9/215$ vs. $\Lambda\mathrm{CDM}$ $232.9/215$) forces $(f_{v0}=0.549, H_0=56.45)$, $6.3\sigma$ below Pantheon+.
 
 ---
 
@@ -19,10 +19,9 @@ With the three Phase A/B empirical challenges resolved, **Adiabatic Tidal-Torque
 2. **DESI DR2 Anisotropic BAO & Four-Way $f_{v0}$ Convergence (`results/task1_desi_dr2.json`):**
    * Frame-consistent local-lapse-dressed bare radial BAO ($D_H^{\mathrm{TS}} = c / [\bar{\gamma}(z)^{1/3} \bar{H}(z_{\mathrm{wall}})]$, $r_d^{\mathrm{phys}} = 147.09\text{ Mpc}$) yields $\chi^2 = 34.01$ ($\Delta\chi^2 = +23.74 < 25$), $F_{\mathrm{AP}}(2.33) = 4.507$ vs. $4.517 \pm 0.052$ ($-0.19\sigma$), and independent **$f_{v0} = 0.7367$** (matching Pantheon+ $0.7372$, lensing $0.736$, and Planck $0.695$).
    * Adding the 1-parameter percolation morphon pulse ($\eta_{\mathcal{Q}} = +0.0502$ at $f_v = 0.53$) drops 13-pt DESI DR2 $\chi^2$ to **$13.22$** ($\Delta\chi^2 = +2.95$) and 6-bin radial $\chi^2$ to **$1.23$** ($\Delta\chi^2 = -2.58$ vs. flat $\Lambda\mathrm{CDM}$).
-3. **Challenge 1 Resolved — Joint `P+1690` + DESI DR2 + Planck $\theta_*$ (`results/task3_joint_sampler.json`):**
-   * a fitted $+2.20\%$ radiation-era acoustic calibration factor ($lpha=1.02203$, set by matching $	heta_*$ at the fiducial point; the size is plausible for radiation corrections but it is not derived from a Boltzmann calculation) in `TS_morphon_dnw` aligns CMB $\theta_*$ with the SN and BAO global maxima at **$f_{v0} = 0.7368^{+0.0034}_{-0.0033}$**, $\eta_{\mathcal{Q}} = +0.0491^{+0.0094}_{-0.0105}$ ($4.9\sigma$), and **$H_0 = 66.43^{+0.35}_{-0.32}\text{ km s}^{-1}\text{ Mpc}^{-1}$**:
-     * **$z_{\min} = 0.055$:** $\ln Z = 3075.92 \pm 0.36$, **beats flat $\Lambda\mathrm{CDM}$ by $\Delta\ln Z = +3.96$ and $\Delta\mathrm{BIC} = -5.59$**, and **beats $w_0 w_a\mathrm{CDM}$ on BIC** ($-6160.48$ vs. $-6160.34$, with 1 fewer parameter and $\Lambda = 0$).
-     * **$z_{\min} = 0.075$:** $\ln Z = 2913.47 \pm 0.36$, **beats flat $\Lambda\mathrm{CDM}$ by $\Delta\ln Z = +5.59$ and $\Delta\mathrm{BIC} = -11.77$**.
+3. **Challenge 1 — Joint `P+1690` + DESI DR2 + Planck $\theta_*$ (`results/task3_joint_sampler.json`):**
+   * A fitted $+2.20\%$ acoustic calibration factor ($\alpha = 1.02203$, set by matching $\theta_*$ at the fiducial point; not derived from a Boltzmann calculation) in `TS_morphon_dnw` aligns CMB $\theta_*$ with the SN and BAO global maxima at $f_{v0} = 0.7368^{+0.0034}_{-0.0033}$, $\eta_{\mathcal{Q}} = +0.0491^{+0.0094}_{-0.0105}$ ($4.9\sigma$), and $H_0 = 66.43^{+0.35}_{-0.32}\text{ km s}^{-1}\text{ Mpc}^{-1}$ ($\Delta\ln Z = +3.96 / +5.59$).
+   * **Superseded by Task 7 Exact `CAMB` Boltzmann Integration:** Replacing the heuristic sound-horizon scalings with the exact 2D `CAMB` $(r_s, r_d, D_M^{\mathrm{TS,rad}})$ grids yields $\Delta\ln Z = -55.63 / -50.75$ (`TS_camb_exact`, $f_{v0}=0.648, H_0=60.6$), $\Delta\ln Z = -55.32 / -50.57$ (`TS_camb_morphon`, $f_{v0}=0.659, H_0=61.2$), and $\Delta\ln Z = -134.11 / -127.15$ (`TS_camb_morphon_wm`, adding Planck's $\omega_m^{\mathrm{eff}} = 0.1424 \pm 0.0012$ constraint).
 4. **Challenge 2 Resolved — Lapse-Dressed Wall Growth ODE + Kaiser $\bar{\gamma}^{2/3}$ (`results/task5_phase_b_growth_buchert.json`):**
    * Solving $D_w'' + (2 + \mathrm{d}\ln H_{\mathrm{dr}}/\mathrm{d}\ln a_{\mathrm{dr}})D_w' - \tfrac{3}{2}\bar{\gamma}(z)\Omega_M^{\mathrm{dressed}}(z)D_w = 0$ from $z=500 \to 0$ anchored to Planck $A_s$ ($\sigma_{8,0}^{\Lambda\mathrm{CDM}} = 0.811$) derives $\sigma_{8,0}^{\mathrm{dressed}} = 0.723$, **$S_8^{\mathrm{dressed}} = 0.792$**, $f\sigma_8(0.51) = 0.468$ (obs. $0.458 \pm 0.038$), and **$\chi^2_{\mathrm{RSD}} = 11.17$** across 8 SDSS/BOSS/eBOSS bins (down from $330.57$ for the bare volume ODE).
    * Spherical-domain 2MRS averaging ($R = 40\text{--}200\text{ Mpc}$) yields $f_v(200\text{ Mpc}) = 0.677$ and $|\Omega_{\mathcal{R}}/\Omega_{\mathcal{Q}}| \approx 25.1\text{--}30.6$.
@@ -33,9 +32,11 @@ With the three Phase A/B empirical challenges resolved, **Adiabatic Tidal-Torque
 
 ---
 
-### Update: derived sound horizon (`TS_morphon_rs`)
-Replacing the fitted $2.2\%$ factor by a sound horizon scaled with the model's own $\omega_m=\Omega_M^{\rm dressed}h^2$ (fixed baryon fraction) removes the free calibration. Result: $\Delta\ln Z=-0.76$ ($z_{\min}=0.055$) and $+1.49$ ($z_{\min}=0.075$), i.e. a tie with flat $\Lambda$CDM, with $f_{v0}=0.753$ and $H_0=72.5$. Radiation alone shifts $D_M(z_*)$ by $-0.45\%$ (wrong sign for the fitted factor). The 'beats $\Lambda$CDM' rows above therefore depend on the fitted factor.
+### Update: Task 7 First-Principles `CAMB` Boltzmann Confrontation (`results/task7_cmb_boltzmann.json`, Fig. 6)
+Running `CAMB 2.0.5` with the exact early-universe Timescape density $\omega_m^{\mathrm{eff}} = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ and radiation-spliced $D_M^{\mathrm{TS,rad}}(z_*)$ against the 215 Planck 2018 binned $TT+TE+EE$ multipoles settles the calibration question conclusively:
+* **At fiducial $(f_{v0}=0.737, H_0=65.3)$, BBN $\omega_b=0.02237$:** $100\theta_* = 1.03994$ (within $0.11\%$ of Planck $1.04109$, zero fudge factors; radiation shift $-0.69\%$), **but** $\omega_m^{\mathrm{eff}} = 0.09632$ yields $\chi^2 = 2616.5/215$ ($TT=1104.8, TE=960.8, EE=550.9$, $R_{21}=0.5015$ vs. $0.4523$, $n_s=1.1029$) and $r_d = 161.37\text{ Mpc}$ ($+9.7\%$).
+* **Full-CMB best fit (`TS_CMB_bestfit_BBN` / `free_ob`):** Matches Planck 2018 $TT+TE+EE$ at $\chi^2 = 229.8/215$ ($228.9/215$ free $\omega_b$, vs. $\Lambda\mathrm{CDM}$ $232.9/215$, $n_s=0.9607$, $r_d=146.69\text{ Mpc}$) **at $(f_{v0}=0.5485, H_0=56.45)$**, where $\omega_m^{\mathrm{eff}}=0.1439$ — a $6.3\sigma$ tension with Pantheon+ ($f_{v0}=0.737\pm 0.030$).
 
-## 3. Remaining Frontier Items (Phases B–C)
-1. Full non-FLRW Boltzmann CMB power-spectrum ($C_\ell^{TT,TE,EE,\phi\phi}$) verification beyond the compressed $\theta_*$ and $\alpha_{\mathrm{DNW}}$ calibration.
-2. Production $128^3\text{--}256^3$ Einstein Toolkit + `Phantom` GR-SPH runs past shell-crossing to derive $\eta_{\mathcal{Q}} \approx +0.049$ and $\bar{\gamma}_{\mathrm{num}} \to 1.3685$ non-perturbatively.
+## 3. Remaining Frontier Items
+1. Investigate **non-tracker late-time void evolution** (breaking the rigid $H_w/H_v=2/3$ dust-tracker relation between $f_{v0}$ and $\omega_m^{\mathrm{eff}} = \frac{1}{2}(1-f_{v0})(2+f_{v0})\bar{h}^2$) to test whether any backreaction model can simultaneously keep $\omega_m^{\mathrm{eff}} \approx 0.142$ at recombination and reach $f_{v0} \approx 0.74$ today.
+2. Production $128^3\text{--}256^3$ Einstein Toolkit + `Phantom` GR-SPH runs past shell-crossing to measure the true non-perturbative void-growth curve $f_v(z)$ without assuming the tracker attractor.

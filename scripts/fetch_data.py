@@ -13,6 +13,9 @@ EXPECTED_SHA256 = {
     "data/zenodo_12729746/full_input.csv": "b154dbabab083ed4b2c3bc4dcf80d19bf713c5c8e0bb6fbf412a25e9b453df61",
     "data/zenodo_12729746/PP_1690_COVd.txt": "3dd8a806d3528dbadffb2c53d658bb0cef046f706094a9ff4dffbad1b026a33f",
     "data/2mrs/2mrs_v240.tgz": "bdcde897dc888e3ecc4123064de47dd15e8d7a7f3fc714d1f379bdde8b70042d",
+    "data/planck2018/COM_PowerSpect_CMB-TT-binned_R3.01.txt": "ed2b8b51b033e668e661f6cf4eb7705f15bcaf358189dfc4a4481cc7020130cd",
+    "data/planck2018/COM_PowerSpect_CMB-TE-binned_R3.02.txt": "191a588f9000885e931739ddb4f88717c29f79a45abd337837dac8032aed0137",
+    "data/planck2018/COM_PowerSpect_CMB-EE-binned_R3.02.txt": "bd30fc1121c0d1c2e1a6ac997b30ac14ea1fdd42bc91ecc40d594c00463ffdb2",
 }
 
 DOWNLOADS = [
@@ -27,6 +30,18 @@ DOWNLOADS = [
     (
         "http://tdc-www.harvard.edu/2mrs/2mrs_v240.tgz",
         "data/2mrs/2mrs_v240.tgz",
+    ),
+    (
+        "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TT-binned_R3.01.txt",
+        "data/planck2018/COM_PowerSpect_CMB-TT-binned_R3.01.txt",
+    ),
+    (
+        "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TE-binned_R3.02.txt",
+        "data/planck2018/COM_PowerSpect_CMB-TE-binned_R3.02.txt",
+    ),
+    (
+        "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-EE-binned_R3.02.txt",
+        "data/planck2018/COM_PowerSpect_CMB-EE-binned_R3.02.txt",
     ),
 ]
 

@@ -442,14 +442,32 @@ Executed on a $32^3$ periodic 3-torus lattice ($L_{\mathrm{box}} = 24.0\text{ Mp
 
 ![Phase C 32-Cubed Toy-Box Diagnostics](../results/figures/fig5_phase_c_toybox_diagnostics.png)
 
-### 12.7 Overall Empirical Assessment & Referee Audit (`docs/phase_a_b_c_verification_report.md`)
+### 12.7 Task 7 — First-Principles Early-Universe `CAMB` Boltzmann CMB Power Spectrum (`results/task7_cmb_boltzmann.json`)
 
-1. **Where the Data Strongly Supports Route B ($\Lambda = 0$):**
+Implementing the exact early-universe Timescape-to-FLRW mapping (Duley, Nazer & Wiltshire 2013; Nazer & Wiltshire 2015) in `CAMB 2.0.5` — where the exact asymptotic limit of Wiltshire's redshift–time relation fixes the physical early-universe matter density at $T_{\mathrm{CMB}} = 2.7255\text{ K}$ to $\omega_m^{\mathrm{eff}} = \bar{\Omega}_{M0}\bar{h}^2\bar{\gamma}_0^3 = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ (using bare $\bar{H}_0 = H_0/\mathrm{hf}(f_{v0})$), and radiation is spliced exactly into $D_M^{\mathrm{TS,rad}}(z_*)$ — we confront the model against all 215 official Planck 2018 binned $TT$ (83 bins), $TE$ (66 bins), and $EE$ (66 bins) multipoles ($\ell \in [47, 2500]$, $\tau_{\mathrm{reio}} = 0.046$):
+
+| Model | $f_{v0}$ | $H_0$ | $\omega_b$ | $\omega_m^{\mathrm{eff}}$ | $100\theta_*$ | $r_d$ (Mpc) | $\chi^2_{\mathrm{tot}}/215$ ($TT/TE/EE$) | $n_s$ | $R_{21}$ |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Planck 2018 Flat $\Lambda\mathrm{CDM}$** | — | $67.36$ | $0.02237$ | $0.1424$ | $1.04120$ | $147.10$ | **$232.9$** ($81.4 / 77.8 / 73.7$) | $0.9649$ | $0.4523$ |
+| **TS Fiducial (BBN $\omega_b$)** | $0.737$ | $65.30$ | $0.02237$ | **$0.0963$** | **$1.03994$** | $161.37$ | **$2616.5$** ($1104.8 / 960.8 / 550.9$) | $1.1029$ | $0.5015$ |
+| TS Fiducial (free $\omega_b$) | $0.737$ | $65.30$ | $0.02201$ | $0.0963$ | $1.04130$ | $161.62$ | $2577.2$ ($1070.5 / 934.5 / 572.3$) | $1.1064$ | $0.5074$ |
+| TS $f_{v0}=0.737$ (free $H_0$, BBN) | $0.737$ | $65.89$ | $0.02237$ | $0.0981$ | $1.04512$ | $160.73$ | $2261.9$ ($925.8 / 803.0 / 533.2$) | $1.1071$ | $0.5041$ |
+| **TS CMB Best-Fit (BBN $\omega_b$)** | **$0.549$** | **$56.45$** | $0.02237$ | **$0.1439$** | **$1.04061$** | **$146.69$** | **$229.8$** ($78.2 / 79.3 / 72.4$) | **$0.9607$** | **$0.4508$** |
+| TS CMB Best-Fit (free $\omega_b$) | $0.544$ | $56.23$ | $0.02224$ | $0.1445$ | $1.04050$ | $146.64$ | **$228.9$** ($76.3 / 80.5 / 72.1$) | $0.9594$ | $0.4521$ |
+
+* **Joint Sampler Integration (`results/task3_joint_sampler.json`):** Feeding the exact 2D `CAMB` $(r_s, r_d, D_M^{\mathrm{TS,rad}})$ grids into Task 3 eliminates all heuristic sound-horizon scalings and yields $\Delta\ln Z = -55.63 / -50.75$ (`TS_camb_exact`, $f_{v0}=0.648, H_0=60.6$), $\Delta\ln Z = -55.32 / -50.57$ (`TS_camb_morphon`, $f_{v0}=0.659, H_0=61.2$), and $\Delta\ln Z = -134.11 / -127.15$ (`TS_camb_morphon_wm`, adding Planck's $\omega_m^{\mathrm{eff}} = 0.1424 \pm 0.0012$ constraint).
+
+![First-Principles Timescape CAMB Boltzmann Spectra vs. Planck 2018 Binned TT, TE, EE](../results/figures/fig6_cmb_power_spectrum.png)
+
+### 12.8 Overall Empirical Assessment & Referee Audit (`docs/phase_a_b_c_verification_report.md`)
+
+1. **Where the Late-Time Data Supports Route B ($\Lambda = 0$):**
    * **Pantheon+ `P+1690`:** $\ln B = +5.19$ ($z_{\min}=0$, $+4.85$ with $\sigma_v = 250\text{ km s}^{-1}$ PV variance), and $\ln B = +0.98\text{ to }+2.46$ above $\mathrm{SHS}_\alpha = 0.054$.
-   * **Four-Way $f_{v0}$ Convergence:** Pantheon+ ($0.7372^{+0.0297}_{-0.0324}$), DESI DR2 13-pt anisotropic BAO (`H_bare_lapse_13`: $0.7367$), strong lensing ($0.736 \pm 0.099$), and Planck CMB ($0.695^{+0.041}_{-0.051}$), with Ly-$\alpha$ $F_{\mathrm{AP}}(2.33) = 4.507$ vs. $4.517 \pm 0.052$ ($-0.19\sigma$).
-   * **Joint BAO + SN + CMB (`TS_morphon_dnw`):** Incorporating a fitted $+2.20\%$ radiation-era acoustic calibration factor ($lpha=1.02203$, set by matching $	heta_*$ at the fiducial point; the size is plausible for radiation corrections but it is not derived from a Boltzmann calculation) with the percolation morphon pulse recovers $f_{v0} = 0.7368^{+0.0034}_{-0.0033}$, $H_0 = 66.43^{+0.35}_{-0.32}$, **beats flat $\Lambda\mathrm{CDM}$ in Bayesian evidence ($\Delta\ln Z = +3.96$ at $z_{\min}=0.055$; $+5.59$ at $z_{\min}=0.075$)**, and **beats $w_0 w_a\mathrm{CDM}$ on BIC at $z_{\min}=0.055$** ($-6160.48$ vs. $-6160.34$).
+   * **Late-Time $f_{v0}$ Convergence:** Pantheon+ ($0.7372^{+0.0297}_{-0.0324}$), free-$H_0 r_d$ DESI DR2 13-pt anisotropic BAO (`H_bare_lapse_13`: $0.7367$, Ly-$\alpha$ $F_{\mathrm{AP}}(2.33) = 4.507$ vs. $4.517 \pm 0.052$), strong lensing ($0.736 \pm 0.099$), and 2MRS spherical averaging ($f_v(200\text{ Mpc}) = 0.677$).
    * **2MRS Regional Clock Lapse & Curvature Dominance:** Full-covariance Schur-GLS ($N=626$) detects the $10\text{ Mpc}$ void-vs-wall clock-lapse split at **$+3.80\sigma$** ($+0.0491 \pm 0.0129\text{ mag}$, $\Delta\mathrm{BIC}_{\mathrm{GLS}} = -8.02$) after marginalizing over the $-0.0795\text{ mag}$ host-mass step, while $|\Omega_{\mathcal{R}}/\Omega_{\mathcal{Q}}| \approx 25.1\text{--}30.6$ out to $200\text{ Mpc}$.
    * **Lapse-Dressed Wall Growth ODE (`Mode D`):** Anchored to Planck $A_s$ with zero free parameters, Mode D yields $S_8^{\mathrm{dressed}} = 0.792$ and $\chi^2_{\mathrm{RSD}} = 11.17$ across 8 SDSS/BOSS/eBOSS bins.
-2. **Remaining Frontier Items (Phases B–C):**
-   * Full non-FLRW CMB Boltzmann peak-ratio and $C_\ell^{\phi\phi}$ lensing spectrum verification.
-   * $128^3\text{--}256^3$ HPC Einstein Toolkit + `Phantom` GR-SPH evolution past shell-crossing to confirm non-perturbative $\bar{\gamma}_{\mathrm{num}} \to 1.3685$ and percolation $\eta_{\mathcal{Q}} \approx +0.049$.
+2. **Where the Dust Tracker Fails Decisively (Early–Late Tension):**
+   * **Full Planck 2018 CMB $TT+TE+EE$ + Exact `CAMB` Sound Horizon:** While the earlier heuristic fits (`TS_morphon_dnw` with a fitted $+2.20\%$ factor $\alpha = 1.02203$, and `TS_morphon_rs` using dressed $h^2$) achieved parity or better with $\Lambda\mathrm{CDM}$, the exact `CAMB` Boltzmann calculation proves that $\omega_m^{\mathrm{eff}} = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ drops to $0.0963$ at $f_{v0} = 0.737$, causing $\chi^2_{\mathrm{CMB}} = 2616.5/215$ and a $+9.7\%$ drag-horizon mismatch ($r_d = 161.4\text{ Mpc}$, joint $\Delta\ln Z = -55.3$ to $-134.1$). Matching Planck $TT+TE+EE$ ($\chi^2 = 228.9/215$) requires $(f_{v0}=0.549, H_0=56.45)$, $6.3\sigma$ below Pantheon+.
+3. **Remaining Frontier Items:**
+   * Non-tracker late-time void evolution that decouples $f_{v0} \approx 0.74$ from $\omega_m^{\mathrm{eff}} \approx 0.142$.
+   * $128^3\text{--}256^3$ HPC Einstein Toolkit + `Phantom` GR-SPH evolution past shell-crossing to measure the true non-perturbative void-growth curve $f_v(z)$.
