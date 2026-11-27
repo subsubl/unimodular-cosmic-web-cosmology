@@ -13,9 +13,9 @@ We test the hypothesis that the late-time acceleration of the Universe is not ca
 Using the exact Buchert–Wiltshire tracker solution with a single structural parameter, the void fraction $f_{v0}$, we confront the model with the full Pantheon+ SALT2 covariance, the 13-point DESI DR2 BAO vector, the **full Planck 2018 binned CMB power spectra ($TT, TE, EE$, 215 multipole bins) via a first-principles `CAMB` Boltzmann calculation**, RSD growth data, and the local 2MRS galaxy distribution. We find:
 
 1. **Late-universe successes:** a Bayes factor $\ln B=+5.19$ over flat $\Lambda$CDM from supernovae alone; independent late-time probes converging on $f_{v0}\approx0.74$; a parameter-free wall-frame growth prediction ($S_8=0.79$, $\chi^2_{\rm RSD}=11.2$); and a $3.8\sigma$ void-versus-wall residual in nearby supernovae.
-2. **A decisive early-versus-late-universe falsification of the dust tracker:** while the exact `CAMB` radiation-included acoustic scale matches Planck at our fiducial point ($100\theta_*=1.0399$ vs. $1.0411$, $\ell_1=222$ vs. $220$, with **zero fudge factors**), the exact early-universe physical matter density of the dust tracker is $\omega_m^{\rm eff}=\Omega_{M0}^{\rm dressed}\bar h^2=0.0963$ ($32\%$ below Planck's $0.1424$). This distorts the CMB peak-height ratios ($\chi^2=2616.5/215$, forcing a blue primordial tilt $n_s=1.103$) and expands the drag sound horizon to $r_d=161.4$ Mpc ($+9.7\%$), creating a $\Delta\ln Z=-55.3$ joint tension with DESI DR2 BAO ($\Delta\ln Z=-134.1$ when the CMB $\omega_m^{\rm eff}$ constraint is included). Conversely, `CAMB` fits the full Planck 2018 $TT+TE+EE$ spectrum just as well as $\Lambda$CDM ($\chi^2=228.9/215$ vs. $232.9/215$, $n_s=0.961$) **only at $(f_{v0}=0.549, H_0=56.5)$**, which is $6.3\sigma$ below Pantheon+.
+2. **A decisive early-versus-late-universe falsification of both the dust tracker and non-tracker wall virialization:** while the exact `CAMB` radiation-included acoustic scale matches Planck at our fiducial point ($100\theta_*=1.0399$ vs. $1.0411$, $\ell_1=222$ vs. $220$, with **zero fudge factors**), the exact early-universe physical matter density of the dust tracker is $\omega_m^{\rm eff}=\Omega_{M0}^{\rm dressed}\bar h^2=0.0963$ ($32\%$ below Planck's $0.1424$). This distorts the CMB peak-height ratios ($\chi^2=2616.5/215$, forcing a blue primordial tilt $n_s=1.103$) and expands the drag sound horizon to $r_d=161.4$ Mpc ($+9.7\%$), creating a $\Delta\ln Z=-55.3$ joint tension with DESI DR2 BAO ($\Delta\ln Z=-134.1$ with CMB $\omega_m^{\rm eff}$). Conversely, `CAMB` fits the full Planck 2018 $TT+TE+EE$ spectrum just as well as $\Lambda$CDM ($\chi^2=228.9/215$ vs. $232.9/215$, $n_s=0.961$) **only at $(f_{v0}=0.549, H_0=56.5)$**, $6.3\sigma$ below Pantheon+. Testing the **non-tracker escape hatch** (exact two-domain Buchert integrability ODEs with matter-filled voids or tidal-torque wall virialization $H_w/H_v < 2/3$, §4.5) fails to rescue the joint fit ($\chi^2_{\rm DESI}\ge 132.2$ vs. $11.6$, $\chi^2_{\rm CMB}\ge 1131.7/215$, $\Delta\chi^2_{\rm SN}=+14.5$).
 
-The dust-tracker Timescape model is therefore **ruled out as a joint early+late replacement for $\Lambda$CDM** unless a mechanism breaks the rigid dust-tracker coupling between $f_{v0}$ and $\omega_m^{\rm eff}$.
+Two-domain Buchert–Timescape cosmology (both tracker and virializing-wall non-tracker) is therefore **ruled out as a joint early+late replacement for $\Lambda$CDM** by Planck 2018 + DESI DR2 + Pantheon+.
 
 ---
 
@@ -105,15 +105,28 @@ Two sharp conclusions emerge:
 
 Replacing the earlier heuristic sound-horizon scalings with the exact `CAMB` 2D $(r_s, r_d, D_M^{\rm TS,rad})$ grids settles the calibration question conclusively: the $+9.7\%$ expansion of $r_d^{\rm CAMB}=161.4$ Mpc at $f_{v0}=0.737$ does not cancel in low-$z$ DESI DR2 BAO, pulling the joint fit down to $f_{v0}\approx0.65, H_0\approx61$ at a cost of $\Delta\ln Z=-55.3$ (and $\Delta\ln Z=-134.1$ once the full CMB $\omega_m^{\rm eff}$ constraint is included).
 
-### 4.5 Growth of structure (`results/task5_phase_b_growth_buchert.json`)
+### 4.5 Non-Tracker Two-Domain Buchert & Wall Virialization Test (`results/task8_nontracker_buchert.json`)
+
+To test whether breaking the rigid $H_w/H_v=2/3$ dust-tracker attractor can decouple $f_{v0}$ from $\omega_m^{\rm eff}$, we integrate the exact Buchert integrability ODE $E_2'(u) + [2 + 4\Omega_{\mathcal Q}(u)]E_2(u) = -\bar\Omega_{M0}e^{-3u}$ (verified to $2.9\times 10^{-5}$ on $D_M(z=1)$ against `distmod.py` at $\alpha_{\rm vir}=0$) for both matter-filled open voids and tidal-torque wall virialization $h_r(f_v) = \tfrac{2}{3}(1 - \alpha_{\rm vir} f_v^p)$:
+
+| Model | $f_{v0}$ | $H_0^{\rm dr}$ | $\alpha_{\rm vir}$ | $\bar\gamma_0$ | $\omega_m^{\rm eff}$ | $r_d^{\rm CAMB}$ (Mpc) | $\chi^2_{\rm CMB}/215$ | $\chi^2_{\rm DESI}$ (13 pt) | $\Delta\chi^2_{\rm SN}$ vs. $\Lambda$CDM |
+|---|---|---|---|---|---|---|---|---|---|
+| **Flat $\Lambda$CDM** | – | 68.43 | – | 1.000 | 0.1398 | 147.79 | **232.9** | **11.62** | 0.00 |
+| Tracker ($\alpha_{\rm vir}=0$) | 0.616 | 59.37 | 0.000 | 1.308 | 0.1286 | 150.90 | 1379.4 | 186.94 | +1.02 |
+| **Virialized walls ($p=1$)** | 0.832 | 65.89 | 0.231 | 1.712 | 0.1303 | 150.43 | **1131.7** | **132.16** | **+14.52** |
+| Virialized walls ($p=2, 4$) | 0.616 | 59.39 | 0.000 | 1.308 | 0.1285 | 150.92 | 1394.0 | 185.51 | +0.90 |
+
+Adding matter to voids analytically forces $h_{r0}\ge 2/3$ (lowering $\bar\gamma_0$). Suppressing $h_r < 2/3$ via linear wall virialization ($p=1$) boosts $\bar\gamma_0\to 1.71$ and lifts $H_0^{\rm dr}\to 65.9$, but Buchert integrability simultaneously lowers $\bar\Omega_{M0}$ ($0.224\to 0.124$) and $\bar H_0$ ($50.6\to 45.8$), nearly cancelling the $\bar\gamma_0^3$ gain while over-bending the SN Hubble diagram ($\Delta\chi^2_{\rm SN}=+14.5$, $\chi^2_{\rm DESI}=132.2$, $\chi^2_{\rm CMB}=1131.7/215$). Late-onset virialization ($p=2,4$) collapses back to $\alpha_{\rm vir}=0$.
+
+### 4.6 Growth of structure (`results/task5_phase_b_growth_buchert.json`)
 
 Perturbations evolved on the volume-averaged bare background are starved of growth ($S_8=0.49$, $\chi^2_{\rm RSD}=331$), reproducing the concern raised by Galoppo & Mourier. Evolved in the wall frame with the lapse-weighted source, $\ddot D+\ldots-\tfrac32\bar\gamma\,\Omega^{\rm dressed}_M D=0$, anchored to Planck's $A_s$ with no free parameter, the model gives $S_8=0.79$ and $\chi^2_{\rm RSD}=11.2$ for 8 points ($\Lambda$CDM: 7.3).
 
-### 4.6 Local structure (`results/task4_environmental_lapse.json`, `task5_*`, Fig. 4)
+### 4.7 Local structure (`results/task4_environmental_lapse.json`, `task5_*`, Fig. 4)
 
 Spherical averaging of 2MRS to 200 Mpc gives $f_v\approx0.68$ and $|\Omega_{\mathcal R}/\Omega_{\mathcal Q}|\approx25$–$31$. In 626 low-redshift supernovae, a generalized-least-squares fit with the full SN covariance and a free host-mass step ($-0.080$ mag) finds a void-versus-wall offset of $+0.049\pm0.013$ mag ($3.8\sigma$, $\Delta{\rm BIC}=-8.0$).
 
-### 4.7 Numerical relativity pilot (`results/task6_phase_c_toybox.json`, Fig. 5)
+### 4.8 Numerical relativity pilot (`results/task6_phase_c_toybox.json`, Fig. 5)
 
 A $32^3$ periodic box ($24$ Mpc) is initialized with a Lichnerowicz–York solver (Hamiltonian constraint $3.6\times10^{-12}$), segmented into 8 voids by a watershed finder, and evolved with the tracker. It reaches $f_{v0}=0.739$, $\bar\gamma_0=1.370$. This checks internal consistency of the initial data; it is **not** a full 3+1 evolution.
 
@@ -121,7 +134,7 @@ A $32^3$ periodic box ($24$ Mpc) is initialized with a Lichnerowicz–York solve
 
 Separating late-time from early-time observables yields a clean verdict:
 - **Late-time probes alone** (Pantheon+ SNe Ia, free-$H_0 r_d$ DESI BAO, 2MRS regional lapse, and wall-frame RSD growth) are mutually consistent around $f_{v0}\approx 0.74$.
-- **Early-universe CMB physics (`CAMB`)** breaks this concordance decisively along the dust tracker. Because $\omega_m^{\rm eff}=\tfrac12(1-f_{v0})(2+f_{v0})(H_0/[100\,\mathrm{hf}(f_{v0})])^2$, increasing $f_{v0}$ from $0.55\to0.74$ simultaneously lowers $\Omega_{M0}^{\rm dressed}$ and raises $\mathrm{hf}=H_0/\bar H_0$, crashing $\omega_m^{\rm eff}$ from $0.144\to 0.096$. Any future dark-energy-free backreaction model that hopes to survive Planck 2018 + DESI DR2 must decouple the late-time void fraction $f_{v0}\approx0.74$ from the early-universe physical matter density $\omega_m^{\rm eff}\approx0.142$ (e.g., via non-tracker late-time void evolution rather than the fixed $H_w/H_v=2/3$ dust tracker).
+- **Early-universe CMB physics (`CAMB`) + Buchert integrability** break this concordance decisively. Along the dust tracker, $\omega_m^{\rm eff}=\tfrac12(1-f_{v0})(2+f_{v0})(H_0/[100\,\mathrm{hf}(f_{v0})])^2$ crashes from $0.144\to 0.096$ as $f_{v0}$ rises from $0.55\to 0.74$. Relaxing the tracker via exact two-domain Buchert integrability with tidal-torque wall virialization ($h_r<2/3$, §4.5) still fails by $>10\sigma$ across CMB, DESI DR2, and Pantheon+ because the integrability condition lowers $\bar\Omega_{M0}$ whenever $|\Omega_{\mathcal Q}|$ and $\bar\gamma_0$ increase. Any dark-energy-free backreaction cosmology that survives Planck 2018 + DESI DR2 must therefore go beyond the two-domain Buchert uniform-Hubble ansatz altogether.
 
 ## 6. Limitations and Open Questions
 
@@ -146,7 +159,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/fetch_data.py            # downloads + SHA-256 verifies all datasets (incl. Planck 2018 binned spectra)
 .venv/bin/python src/task7_cmb_boltzmann.py       # builds exact CAMB 2D sound-horizon grid & Planck TT/TE/EE fits
 for t in 1_desi_dr2 2_pantheon_sweep 3_joint_sampler 4_environmental_lapse \
-         5_phase_b_growth_buchert 6_phase_c_toybox; do .venv/bin/python src/task$t.py; done
+         5_phase_b_growth_buchert 6_phase_c_toybox 8_nontracker_buchert; do .venv/bin/python src/task$t.py; done
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py
 .venv/bin/python scripts/build_compendium_pdf.py
 ```

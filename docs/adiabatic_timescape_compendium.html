@@ -1518,9 +1518,10 @@ hr {
 <li><strong>Lapse-Dressed Wall Growth ODE (<code>Mode D</code>):</strong> Anchored to Planck $A_s$ with zero free parameters, Mode D yields $S_8^{\mathrm{dressed}} = 0.792$ and $\chi^2_{\mathrm{RSD}} = 11.17$ across 8 SDSS/BOSS/eBOSS bins.</li>
 <li><strong>Where the Dust Tracker Fails Decisively (Early–Late Tension):</strong></li>
 <li><strong>Full Planck 2018 CMB $TT+TE+EE$ + Exact <code>CAMB</code> Sound Horizon:</strong> While the earlier heuristic fits (<code>TS_morphon_dnw</code> with a fitted $+2.20\%$ factor $\alpha = 1.02203$, and <code>TS_morphon_rs</code> using dressed $h^2$) achieved parity or better with $\Lambda\mathrm{CDM}$, the exact <code>CAMB</code> Boltzmann calculation proves that $\omega_m^{\mathrm{eff}} = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ drops to $0.0963$ at $f_{v0} = 0.737$, causing $\chi^2_{\mathrm{CMB}} = 2616.5/215$ and a $+9.7\%$ drag-horizon mismatch ($r_d = 161.4\text{ Mpc}$, joint $\Delta\ln Z = -55.3$ to $-134.1$). Matching Planck $TT+TE+EE$ ($\chi^2 = 228.9/215$) requires $(f_{v0}=0.549, H_0=56.45)$, $6.3\sigma$ below Pantheon+.</li>
-<li><strong>Remaining Frontier Items:</strong></li>
-<li>Non-tracker late-time void evolution that decouples $f_{v0} \approx 0.74$ from $\omega_m^{\mathrm{eff}} \approx 0.142$.</li>
-<li>$128^3\text{--}256^3$ HPC Einstein Toolkit + <code>Phantom</code> GR-SPH evolution past shell-crossing to measure the true non-perturbative void-growth curve $f_v(z)$.</li>
+<li><strong>Task 8 — Non-Tracker Two-Domain Buchert &amp; Wall Virialization No-Go (<code>results/task8_nontracker_buchert.json</code>):</strong></li>
+<li>Integrating the exact Buchert integrability ODE $E_2'(u) + [2 + 4\Omega_{\mathcal{Q}}(u)]E_2(u) = -\bar{\Omega}_{M0}e^{-3u}$ (verified to $2.9\times 10^{-5}$ on $D_M(z=1)$ against <code>distmod.py</code> at $\alpha_{\mathrm{vir}}=0$) proves that breaking the $H_w/H_v = 2/3$ dust tracker within the two-domain Buchert uniform-Hubble ansatz does <strong>not</strong> rescue the joint fit: matter-filled voids force $h_{r0} \ge 2/3$ (lowering $\bar{\gamma}_0$), while tidal-torque wall virialization ($h_r = \frac{2}{3}(1-\alpha_{\mathrm{vir}} f_v^p)$) gives at best $\chi^2_{\mathrm{CMB}} = 1131.7/215$, $\chi^2_{\mathrm{DESI}} = 132.16$ (vs. $\Lambda\mathrm{CDM}$ $11.62$), and $\Delta\chi^2_{\mathrm{SN}} = +14.52$ at $p=1$ ($\alpha_{\mathrm{vir}}=0.231, \bar{\gamma}_0=1.712, H_0^{\mathrm{dr}}=65.89$), and collapses back to $\alpha_{\mathrm{vir}}=0$ for $p=2,4$.</li>
+<li><strong>Remaining Frontier:</strong></li>
+<li>Full 3+1 numerical relativity ($128^3\text{--}256^3$ Einstein Toolkit + <code>Phantom</code> GR-SPH) with non-perturbative ray-tracing beyond the two-domain Buchert uniform-Hubble ansatz.</li>
 </ol>
 </body>
 </html>
