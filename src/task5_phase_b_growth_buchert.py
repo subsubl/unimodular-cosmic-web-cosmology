@@ -127,6 +127,58 @@ def solve_growth_audit(fv0=0.737, H0=65.3):
     fs8_B = f_B * (D_B_raw / D_eds_0) * norm_factor
     fs8_C = f_C * (D_C_raw / D_eds_0) * norm_factor
 
+    # Mode D: Lapse-Dressed Wall-Domain Poisson ODE in x = ln(a_dressed) = -ln(1+z) from z=500 -> 0:
+    # D'' + (2 + dlnH_dr/dx) D' - (3/2) * gamma(z) * Omega_M_dressed(z) * D = 0
+    z_init_d = 500.0
+    x_init_d = -np.log(1.0 + z_init_d)
+    x_eval_d = np.linspace(x_init_d, 0.0, 1000)
+    hdr_d = np.empty_like(x_eval_d)
+    omdr_d = np.empty_like(x_eval_d)
+    gam_d = np.empty_like(x_eval_d)
+    for i_x, xv in enumerate(x_eval_d):
+        zv = np.expm1(-xv)
+        tb = ts.t0 if zv <= 0 else optimize.brentq(lambda t: ts._z1(t) - (1.0 + zv), 1e-8, 1.1)
+        fv_x = fv0 if zv <= 0 else ts.fv_t(tb)
+        tp = tb / Hbar0
+        hdr_d[i_x] = (4.0 * fv_x**2 + fv_x + 4.0) / (6.0 * tp)
+        omdr_d[i_x] = 0.5 * (1.0 - fv_x) * (2.0 + fv_x)
+        gam_d[i_x] = 1.0 + 0.5 * fv_x
+    dlnH_d = np.gradient(np.log(hdr_d), x_eval_d)
+
+    sol_D = integrate.solve_ivp(
+        lambda x, y: [
+            y[1],
+            -(2.0 + np.interp(x, x_eval_d, dlnH_d)) * y[1]
+            + 1.5 * np.interp(x, x_eval_d, gam_d) * np.interp(x, x_eval_d, omdr_d) * y[0],
+        ],
+        (x_init_d, 0.0),
+        [np.exp(x_init_d), np.exp(x_init_d)],
+        t_eval=x_eval_d,
+        rtol=1e-9,
+        atol=1e-12,
+    )
+    # Anchor to Planck A_s via exact flat LCDM (Om0=0.315, sigma8=0.811) ODE from z=500 -> 0
+    sol_L = integrate.solve_ivp(
+        lambda x, y: [
+            y[1],
+            -(2.0 - 1.5 * 0.315 * np.exp(-3.0 * x) / (0.315 * np.exp(-3.0 * x) + 0.685)) * y[1]
+            + 1.5 * (0.315 * np.exp(-3.0 * x) / (0.315 * np.exp(-3.0 * x) + 0.685)) * y[0],
+        ],
+        (x_init_d, 0.0),
+        [np.exp(x_init_d), np.exp(x_init_d)],
+        t_eval=x_eval_d,
+        rtol=1e-9,
+        atol=1e-12,
+    )
+    g_D_0 = float(sol_D.y[0][-1])
+    g_L_0 = float(sol_L.y[0][-1])
+    sigma8_D_0 = 0.811 * (g_D_0 / g_L_0)
+    S8_D = sigma8_D_0 * np.sqrt(om_m0_dr / 0.3)
+    f_D = sol_D.y[1] / sol_D.y[0]
+    # Kaiser wall-to-dressed clock-lapse projection gamma(z)^(2/3)
+    fs8_D_rev = (f_D * (sol_D.y[0] / g_D_0) * sigma8_D_0 * (gam_d**(2.0 / 3.0)))[::-1]
+    z_D_rev = np.expm1(-x_eval_d)[::-1]
+
     # Sample at z_grid in [0, 1.6]
     z_out = np.linspace(0.0, 1.6, 65)
     # z_arr is decreasing with u, so reverse for np.interp
@@ -134,6 +186,7 @@ def solve_growth_audit(fv0=0.737, H0=65.3):
     fs8_A_out = np.interp(z_out, z_rev, fs8_A[::-1])
     fs8_B_out = np.interp(z_out, z_rev, fs8_B[::-1])
     fs8_C_out = np.interp(z_out, z_rev, fs8_C[::-1])
+    fs8_D_out = np.interp(z_out, z_D_rev, fs8_D_rev)
 
     # Evaluate chi2 against RSD_DATA
     def rsd_chi2(fs8_curve):
@@ -147,13 +200,17 @@ def solve_growth_audit(fv0=0.737, H0=65.3):
         'D_ratio_A_rel_EdS': float(D_A_raw[-1] / D_eds_0),
         'D_ratio_B_rel_A': float(D_B_raw[-1] / D_A_raw[-1]),
         'D_ratio_C_rel_A': float(D_C_raw[-1] / D_A_raw[-1]),
+        'g_D_0': g_D_0,
+        'g_LCDM_0': g_L_0,
         'mode_A_wall_EdS': {'sigma8_0': float(sigma8_A_0), 'S8': float(S8_A), 'f0': float(f_A[-1]), 'fs8_051': float(np.interp(0.51, z_out, fs8_A_out)), 'chi2_rsd': rsd_chi2(fs8_A_out)},
         'mode_B_bare_ODE': {'sigma8_0': float(sigma8_B_0), 'S8': float(S8_B), 'f0': float(f_B[-1]), 'fs8_051': float(np.interp(0.51, z_out, fs8_B_out)), 'chi2_rsd': rsd_chi2(fs8_B_out)},
         'mode_C_coupled_ODE': {'sigma8_0': float(sigma8_C_0), 'S8': float(S8_C), 'f0': float(f_C[-1]), 'fs8_051': float(np.interp(0.51, z_out, fs8_C_out)), 'chi2_rsd': rsd_chi2(fs8_C_out)},
+        'mode_D_lapse_wall_ODE': {'sigma8_0': float(sigma8_D_0), 'S8': float(S8_D), 'f0': float(f_D[-1]), 'fs8_051': float(np.interp(0.51, z_out, fs8_D_out)), 'chi2_rsd': rsd_chi2(fs8_D_out)},
         'z_grid': z_out.tolist(),
         'fs8_A': fs8_A_out.tolist(),
         'fs8_B': fs8_B_out.tolist(),
         'fs8_C': fs8_C_out.tolist(),
+        'fs8_D': fs8_D_out.tolist(),
         'rsd_data': RSD_DATA,
     }
 
@@ -226,7 +283,7 @@ def estimate_local_buchert_2mrs():
 def main():
     print("=== Task 5 (Phase B): Perturbation Linear Growth ODE Audit ===")
     growth = solve_growth_audit()
-    for key in ['mode_A_wall_EdS', 'mode_B_bare_ODE', 'mode_C_coupled_ODE']:
+    for key in ['mode_A_wall_EdS', 'mode_B_bare_ODE', 'mode_C_coupled_ODE', 'mode_D_lapse_wall_ODE']:
         v = growth[key]
         print(f"  {key:20s}: sigma8={v['sigma8_0']:.3f}, S8={v['S8']:.3f}, f(0)={v['f0']:.3f}, fs8(0.51)={v['fs8_051']:.3f}, chi2_RSD={v['chi2_rsd']:.2f} (8 pts)")
 

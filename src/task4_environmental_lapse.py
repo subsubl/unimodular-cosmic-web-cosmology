@@ -9,7 +9,7 @@ import sys
 import json
 import numpy as np
 import pandas as pd
-from scipy import spatial, optimize
+from scipy import spatial, optimize, linalg
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'data', 'SNe-PantheonPlus-Analysis'))
 from distmod import timescape as TS_distmod, flrw as FLRW_distmod
@@ -199,6 +199,70 @@ def main():
         print(f"  Q{i+1} (delta_10 in [{qs[i]:+6.2f}, {qs[i+1]:+6.2f}], N={np.sum(m):3d}): <delta>={mean_d:+6.2f} | <dmu>={mean_r:+.4f} +- {err_r:.4f} mag ({mean_r/err_r:+.2f} sigma)")
         bins_summary.append({'quartile': i + 1, 'N': int(np.sum(m)), 'mean_delta': mean_d, 'mean_dmu': mean_r, 'err_floor': err_r})
 
+    # Full-Covariance Schur-Complement GLS + Joint Host-Mass Marginalization (0.005 <= zCMB <= 0.055)
+    COVd = np.load('data/zenodo_12729746/PP_1690_COVd.npy')
+    mask_gls = (
+        (sne['zCMB'] >= 0.005) & (sne['zCMB'] <= 0.055) &
+        (np.abs(sne['b']) > 8.0) & (sne['HOST_LOGMASS'] > 0)
+    )
+    idx_gls = np.where(mask_gls)[0]
+    sub_g = sne.iloc[idx_gls].copy().reset_index(drop=True)
+    N_g = len(sub_g)
+    idx3_g = np.column_stack([3 * idx_gls, 3 * idx_gls + 1, 3 * idx_gls + 2]).ravel()
+    sub_cov_g = COVd[np.ix_(idx3_g, idx3_g)]
+    idx_A = np.arange(0, 3 * N_g, 3)
+    idx_B = np.sort(np.concatenate([np.arange(1, 3 * N_g, 3), np.arange(2, 3 * N_g, 3)]))
+    C_AA = sub_cov_g[np.ix_(idx_A, idx_A)]
+    C_AB = sub_cov_g[np.ix_(idx_A, idx_B)]
+    C_BB = sub_cov_g[np.ix_(idx_B, idx_B)]
+    chol_BB = linalg.cho_factor(C_BB, lower=True)
+    S_g = C_AA - C_AB @ linalg.cho_solve(chol_BB, C_AB.T)
+    S_tot_g = 0.5 * (S_g + S_g.T) + (10.0**(-1.665)) * np.eye(N_g)
+    inv_S_g = linalg.inv(S_tot_g)
+
+    d_sn_g = (C_KM_S / H0_ref) * sub_g['zCMB'].to_numpy()
+    xyz_sn_g = radec_dist_to_xyz(sub_g['RA'].to_numpy(), sub_g['DEC'].to_numpy(), d_sn_g)
+    nbrs_g = tree.query_ball_point(xyz_sn_g, r=10.0)
+    delta_10_g = np.array([
+        ((np.sum(weights_gal[n]) / vol_10) - mean_rho) / mean_rho if len(n) > 0 else -1.0
+        for n in nbrs_g
+    ])
+    zc_g = sub_g['zCMB'].to_numpy()
+    zh_g = sub_g['zHEL'].to_numpy()
+    mu_ts_g = np.array([5.0 * np.log10(ts.dL(zc) * (1 + zh) / (1 + zc)) + 25.0 for zc, zh in zip(zc_g, zh_g)])
+    y_g = sub_g['mB'].to_numpy() - mu_ts_g
+    x1_g = sub_g['x1'].to_numpy()
+    c_g = sub_g['c'].to_numpy()
+    mstep_g = (sub_g['HOST_LOGMASS'].to_numpy() >= 10.0).astype(float) - 0.5
+
+    # Baseline GLS with mass step only
+    X_base_g = np.column_stack([np.ones(N_g), -x1_g, c_g, mstep_g])
+    beta_base_g = linalg.inv(X_base_g.T @ inv_S_g @ X_base_g) @ (X_base_g.T @ inv_S_g @ y_g)
+    r_base_g = y_g - X_base_g @ beta_base_g
+    chi2_base_g = float(r_base_g @ inv_S_g @ r_base_g)
+
+    gls_results = {'N_gls': int(N_g), 'chi2_mass_baseline': chi2_base_g}
+    print(f"\n=== Task 4b: Full-Covariance Schur-GLS + Host-Mass Marginalized Regional Lapse (N={N_g}, 0.005<=z<=0.055) ===")
+    for reg_name, reg_vec in [
+        ('void_vs_wall_split', (delta_10_g < 0.5).astype(float) - 0.5),
+        ('regional_outflow_lapse', np.log1p(np.maximum(delta_10_g, -0.95)) / (zc_g / 0.02)),
+        ('log_1p_delta10', np.log1p(np.maximum(delta_10_g, -0.95))),
+    ]:
+        X_g = np.column_stack([np.ones(N_g), -x1_g, c_g, mstep_g, reg_vec])
+        cov_b = linalg.inv(X_g.T @ inv_S_g @ X_g)
+        b_g = cov_b @ (X_g.T @ inv_S_g @ y_g)
+        se_g = np.sqrt(np.diag(cov_b))
+        r_g = y_g - X_g @ b_g
+        chi2_g = float(r_g @ inv_S_g @ r_g)
+        dchi2_g = chi2_g - chi2_base_g
+        dbic_g = dchi2_g + np.log(N_g)
+        snr_g = float(b_g[4] / se_g[4])
+        print(f"  [{reg_name:24s}]: coef={b_g[4]:+.4f} +- {se_g[4]:.4f} ({snr_g:+.2f} sigma) | mass_step={b_g[3]:+.4f} | dchi2={dchi2_g:+.2f}, dBIC={dbic_g:+.2f}")
+        gls_results[reg_name] = {
+            'coef': float(b_g[4]), 'err': float(se_g[4]), 'snr': snr_g,
+            'mass_step': float(b_g[3]), 'dchi2_gls': float(dchi2_g), 'dBIC_gls': float(dbic_g),
+        }
+
     # Export 3D LCDM-vs-Timescape displacement vector field for 2MRS galaxies
     z_g = gals['z_cmb'].to_numpy()
     # Compute comoving distance D_M(z) in LCDM (H0=67.4, Om0=0.30) vs Timescape (H0=65.3, fv0=0.737)
@@ -229,6 +293,7 @@ def main():
         'linear_delta10': {'slope_mag': float(c_d10[3]), 'dBIC': float(bic_d10 - bic_base)},
         'log_1p_delta10': {'slope_mag': float(c_logd[3]), 'dBIC': float(bic_logd - bic_base)},
         'quartiles': bins_summary,
+        'gls_full_covariance': gls_results,
         'max_disp_Mpc': float(np.max(np.linalg.norm(disp_vec, axis=1))),
         'rms_disp_Mpc': float(np.sqrt(np.mean(np.sum(disp_vec**2, axis=1)))),
     }

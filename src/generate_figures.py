@@ -101,8 +101,8 @@ def fig2_pantheon_sweep(d2):
 
 
 def fig3_joint_evidence(d3):
-    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_morphon_perc', 'TS_H_bare_lapse_13', 'TS_H_dressed']
-    labels = [r'Flat $\Lambda$CDM', r'Curved $\Lambda$CDM', r'$w_0 w_a$CDM', r'TS Morphon Perc.', r'TS $H_{\mathrm{bare}}\,\bar{\gamma}^{1/3}$', r'TS $H_{\mathrm{dressed}}$']
+    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_morphon_dnw', 'TS_morphon_perc', 'TS_H_bare_lapse_13', 'TS_H_dressed']
+    labels = [r'Flat $\Lambda$CDM', r'Curved $\Lambda$CDM', r'$w_0 w_a$CDM', r'TS Morphon+DNW', r'TS Morphon Perc.', r'TS $H_{\mathrm{bare}}\,\bar{\gamma}^{1/3}$', r'TS $H_{\mathrm{dressed}}$']
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.6))
     x = np.arange(len(models))
@@ -157,15 +157,21 @@ def fig4_lapse_and_growth(d4, d5):
     ax1.set_xticks(q_x)
     ax1.set_xticklabels(q_lbl, fontsize=8.5)
     ax1.set_ylabel(r'Mean Hubble Residual $\langle\Delta\mu\rangle$ (mag)')
-    ax1.set_title(r'2MRS Regional Lapse Quartiles ($N=610$ Low-$z$ SNe)')
+    ax1.set_title(r'2MRS Regional Lapse Quartiles & Full-Cov GLS ($N=610/626$)')
+    if 'gls_full_covariance' in d4:
+        gls = d4['gls_full_covariance']
+        v_str = f"Full-Cov GLS Void-vs-Wall: {gls['void_vs_wall_split']['coef']:+.4f}±{gls['void_vs_wall_split']['err']:.4f} mag ({gls['void_vs_wall_split']['snr']:+.2f}σ)"
+        ax1.text(0.03, 0.05, v_str, transform=ax1.transAxes, fontsize=8.0, bbox=dict(boxstyle='round', facecolor='#eef6ff', alpha=0.85))
     ax1.legend(loc='upper right')
 
     # Right: Phase B f*sigma8(z)
     ga = d5['growth_audit']
     z_g = ga['z_grid']
-    ax2.plot(z_g, ga['fs8_A'], '-', color='#2ca02c', lw=2.0, label=r'Wall-Frame EdS ($S_8=0.789$)')
-    ax2.plot(z_g, ga['fs8_C'], '-.', color='#ff7f0e', lw=1.6, label=r'Coupled $\mathcal{Q}_{\mathcal{D}}$ ODE ($S_8=0.703$)')
-    ax2.plot(z_g, ga['fs8_B'], '--', color='#d62728', lw=1.6, label=r'Bare Volume ODE ($S_8=0.489$)')
+    if 'fs8_D' in ga:
+        ax2.plot(z_g, ga['fs8_D'], '-', color='#1f77b4', lw=2.2, label=rf"Lapse-Wall ODE+Kaiser ($S_8={ga['mode_D_lapse_wall_ODE']['S8']:.3f}, \chi^2={ga['mode_D_lapse_wall_ODE']['chi2_rsd']:.1f}$)")
+    ax2.plot(z_g, ga['fs8_A'], ':', color='#2ca02c', lw=1.7, label=r'Wall-Frame EdS ($S_8=0.789$)')
+    ax2.plot(z_g, ga['fs8_C'], '-.', color='#ff7f0e', lw=1.5, label=r'Coupled $\mathcal{Q}_{\mathcal{D}}$ ODE ($S_8=0.703$)')
+    ax2.plot(z_g, ga['fs8_B'], '--', color='#d62728', lw=1.5, label=r'Bare Volume ODE ($S_8=0.489$)')
     rsd = np.array(ga['rsd_data'])
     ax2.errorbar(rsd[:, 0], rsd[:, 1], yerr=rsd[:, 2], fmt='ko', ms=4.5, capsize=3, label='SDSS/BOSS/eBOSS RSD')
     ax2.set_xlabel(r'Redshift $z$')
