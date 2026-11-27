@@ -1,0 +1,44 @@
+{
+  "model": "Adiabatic Tidal-Torque Timescape (Route B)",
+  "tracker_closure": {
+    "h_r": 0.6666666666666666,
+    "fv0_fiducial": 0.737,
+    "fv0_sigma": 0.029,
+    "gamma0_fiducial": 1.3685,
+    "H0_dressed_km_s_Mpc": 65.3,
+    "H0_bare_km_s_Mpc": 51.73,
+    "rs_phys_Mpc": 144.43,
+    "rd_phys_Mpc": 147.09,
+    "z_star": 1089.92
+  },
+  "task1_desi_dr2": {
+    "dataset": "CobayaSampler/bao_data/desi_bao_dr2",
+    "radial_projection_default": "H_bare_lapse_13",
+    "decision_gate_delta_chi2": 25.0
+  },
+  "task2_pantheon_sweep": {
+    "dataset": "zenodo:12729746 (P+1690)",
+    "z_min_grid": [0.0, 0.1, 0.005],
+    "pv_sensitivity_km_s": 250.0,
+    "sampler": "dynesty",
+    "nlive": 250,
+    "dlogz": 0.1
+  },
+  "task3_joint_sampler": {
+    "z_min_cuts": [0.055, 0.075],
+    "theta_star_obs": 0.0104109,
+    "theta_star_err": 3e-06,
+    "sampler": "dynesty",
+    "sample": "rslice",
+    "slices": 3,
+    "bootstrap": 0,
+    "nlive": 200,
+    "dlogz": 0.15
+  },
+  "task4_environmental_lapse": {
+    "galaxy_catalog": "2MRS v2.4.0",
+    "z_cmb_range_sn": [0.005, 0.05],
+    "smoothing_radius_Mpc": 10.0,
+    "sibling_scatter_floor_mag": 0.199
+  }
+}
