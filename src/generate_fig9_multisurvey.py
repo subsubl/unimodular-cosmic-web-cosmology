@@ -86,9 +86,9 @@ def main():
     ax1.set_xticklabels(surveys, fontsize=9.2)
     ax1.set_ylabel(r"$\Delta{\rm BIC}$ vs. Flat $\Lambda$CDM (more negative = better)")
     ax1.set_title("A. Multi-Survey BIC Scorecard (SN + DESI DR2 + Planck)")
-    ax1.set_ylim(-23.0, 8.0)
+    ax1.set_ylim(-23.0, 12.8)
     ax1.grid(True, axis="y", alpha=0.25, ls=":")
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.9)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.95, fontsize=7.9)
 
     # ------------------------------------------------------------------
     # Panel B: 32 Cosmic Chronometers H(z)
