@@ -16,6 +16,8 @@ EXPECTED_SHA256 = {
     "data/planck2018/COM_PowerSpect_CMB-TT-binned_R3.01.txt": "ed2b8b51b033e668e661f6cf4eb7705f15bcaf358189dfc4a4481cc7020130cd",
     "data/planck2018/COM_PowerSpect_CMB-TE-binned_R3.02.txt": "191a588f9000885e931739ddb4f88717c29f79a45abd337837dac8032aed0137",
     "data/planck2018/COM_PowerSpect_CMB-EE-binned_R3.02.txt": "bd30fc1121c0d1c2e1a6ac997b30ac14ea1fdd42bc91ecc40d594c00463ffdb2",
+    "data/union3/lcparam_full.txt": "a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7",
+    "data/union3/mag_covmat.txt": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
 }
 
 DOWNLOADS = [
@@ -42,6 +44,14 @@ DOWNLOADS = [
     (
         "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-EE-binned_R3.02.txt",
         "data/planck2018/COM_PowerSpect_CMB-EE-binned_R3.02.txt",
+    ),
+    (
+        "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/Union3/lcparam_full.txt",
+        "data/union3/lcparam_full.txt",
+    ),
+    (
+        "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/Union3/mag_covmat.txt",
+        "data/union3/mag_covmat.txt",
     ),
 ]
 
