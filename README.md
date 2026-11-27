@@ -139,13 +139,14 @@ Because Planck 2018 + DESI DR2 + Pantheon+ simultaneously demand an exact flat e
 | Flat $\Lambda$CDM ($\Lambda\neq 0$) | 6 | $0 / 0$ | $0 / 0$ | 250.1 | 14.84 | 0.817 (7.0) | $\Omega_m=0.303, H_0=68.1$ |
 | $w_0w_a$CDM (phantom) | 8 | **+7.28 / +10.66** | −8.34 / −15.96 | **237.2** | **8.46** | 0.860 (6.8) | $w_0=-0.66, w_a=-1.02$ |
 | **CCBH ($k=2.27$, MD14 SFRD, $\Lambda=0$)** | **7** | **+7.73 / +10.00** | **−12.96 / −17.15** | **243.0** | **9.57** | 0.680 (18.4) | $k=2.27, H_0=66.2, f_{\rm dep}=20.9\%$ |
+| **CCBH baryon-only ($k=2.47, z_p=2.37, \Lambda=0$)** | **8** | **+4.84 / +4.99** | **−4.90 / −7.64** | **239.4** | **10.24** | 0.728 (14.5) | $f_{\rm dep}=11.0\% \le 15.7\%, H_0=66.4$ |
 | CCBH ($k=3$, free $z_{\rm peak}$, $\Lambda=0$) | 7 | −0.45 / −0.66 | +5.93 / +6.04 | 236.3 | 12.97 | 0.765 (9.2) | $z_p=4.85, H_0=68.6, f_{\rm dep}=1.1\%$ |
 | CCBH ($k=3$, MD14 SFRD, $\Lambda=0$) | 6 | −7.53 / −7.35 | +15.47 / +15.98 | 238.5 | 18.22 | 0.732 (8.9) | $\Omega_{m,{\rm e}}=0.294, f_{\rm dep}=7.7\%$ |
 | Collapse Morphon ($\Lambda=0$) | 7 | −8.25 / −8.19 | +13.55 / +13.71 | 233.3 | 15.31 | 0.770 (8.2) | $\nu_0=0.111, H_0=69.2$ |
 
 - **Flat $\Lambda$CDM is strongly disfavoured** by both $w_0w_a$CDM ($\Delta\ln Z=+7.28 / +10.66$, Bayes factor up to $42\,600:1$) and **Cosmologically Coupled Black Holes with general coupling $k=2.27$** ($\Delta\ln Z=+7.73 / +10.00$, $\Delta{\rm BIC}=-12.96 / -17.15$, beating even $w_0w_a$CDM on BIC with 1 fewer parameter and $\Lambda_{\rm bare}=0$).
 - **Physical mechanism:** With fixed Madau–Dickinson (2014) star formation and $k=2.27 < 3$ (NEC-satisfying, no phantom ghost), rapid BH formation at $z\sim 2$ drives an apparent phantom rise ($w_{\rm eff}(2)=-1.21$), while SFRD shutoff at $z<1$ lets $(1+z)^{3-k}$ dilution produce thawing ($w_{\rm eff}(0)=-0.77$).
-- **Honest caveats for `CCBH_general_k`:** Generating $\Omega_{\rm BH,0}\approx 0.74$ at $k=2.27$ converts $f_{\rm dep}=20.9\%$ of total matter (exceeding the $15.7\%$ baryon fraction, requiring dark-matter participation or higher-redshift BH formation) and suppresses linear growth to $S_8=0.680$ ($\chi^2_{\rm RSD}=18.4$ vs. $7.0$ for $\Lambda$CDM).
+- **Honest caveats for general-$k$ CCBH:** Unconstrained `CCBH_general_k` ($k=2.27$) converts $f_{\rm dep}=20.9\%$ of total matter (above the $15.7\%$ baryon fraction) and lowers $S_8=0.680$ ($\chi^2_{\rm RSD}=18.4$). Enforcing the baryon-only cap ($f_{\rm dep}\le 15.7\%$, `task10_ccbh_kz_joint.py`) yields `CCBH_kz_baryon` ($k=2.47, z_p=2.37, f_{\rm dep}=11.0\%$), which still decisively beats Flat $\Lambda$CDM ($\Delta\ln Z=+4.84 / +4.99$, $\Delta{\rm BIC}=-4.90 / -7.64$, $\chi^2_{\rm CMB}=239.4/215$, $\chi^2_{\rm DESI}=10.24$, $S_8=0.728$, $\chi^2_{\rm RSD}=14.5$), though converting $\sim 70\%$ of cosmic baryons into BHs remains a strong astrophysical constraint to test against the low-$z$ baryon census.
 
 ## 5. Discussion
 
