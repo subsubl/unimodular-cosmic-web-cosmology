@@ -168,11 +168,12 @@ def verify_cheb_accuracy(zcmb, zhel):
 
 
 def build_ts_bao_cmb_grids(z_bao, qty_bao):
-    """Precompute Timescape BAO predictions (at H0=61.7, rs=1.0) and DM(z_*) (at H0=61.7) on fv_grid."""
+    """Precompute Timescape BAO predictions (at H0=61.7, rs=1.0), fv(z_bao), and DM(z_*) on fv_grid."""
     fv_grid = np.linspace(0.45, 0.85, 201)
     bao_hd = np.empty((len(fv_grid), len(z_bao)))
     bao_hb = np.empty((len(fv_grid), len(z_bao)))
     bao_hb_lapse = np.empty((len(fv_grid), len(z_bao)))
+    fv_bao_grid = np.empty((len(fv_grid), len(z_bao)))
     dm_zstar_617 = np.empty(len(fv_grid))
     for j, fv in enumerate(fv_grid):
         bao_hd[j] = timescape_predictions(z_bao, qty_bao, fv, 61.7, 1.0, dh_mode='H_dressed')
@@ -181,13 +182,14 @@ def build_ts_bao_cmb_grids(z_bao, qty_bao):
         ts = TS_distmod(om0=None, fv0=fv, H0=61.7)
         ts.c = C_KM_S
         ts.dH = C_KM_S / 61.7
+        fv_bao_grid[j] = [ts.fv_z(zi) for zi in z_bao]
         t_cmb = optimize.brentq(lambda t: ts._z1(t) - (1.0 + Z_STAR), 1e-8, 1.1, maxiter=400)
         ya_cmb = t_cmb**(1.0 / 3.0)
         dA_cmb = ya_cmb**2 * (ts._yint(ts._y0) - ts._yint(ya_cmb))
         dm_bare = ts.dH * ts._hf * (1.0 + Z_STAR) * dA_cmb
         gamma0 = 1.0 + 0.5 * fv
         dm_zstar_617[j] = dm_bare * (gamma0**(-1.0 / 3.0))
-    return fv_grid, bao_hd, bao_hb, bao_hb_lapse, dm_zstar_617
+    return fv_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617
 
 
 def compute_tau_reio_check(fv0=0.737, z_reio=7.67):
@@ -205,11 +207,12 @@ def compute_tau_reio_check(fv0=0.737, z_reio=7.67):
 _G = {}
 
 
-def _init_worker(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao):
+def _init_worker(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao):
     _G.update({
         'zcmb': zcmb, 'zhel': zhel, 'mB': mB, 'x1': x1, 'c': c, 'COVd': COVd,
         'fv_grid': fv_grid, 'mu_ts_grid': mu_ts_grid,
-        'bao_hd': bao_hd, 'bao_hb': bao_hb, 'bao_hb_lapse': bao_hb_lapse, 'dm_zstar_617': dm_zstar_617,
+        'bao_hd': bao_hd, 'bao_hb': bao_hb, 'bao_hb_lapse': bao_hb_lapse,
+        'fv_bao_grid': fv_bao_grid, 'dm_zstar_617': dm_zstar_617,
         'z_bao': z_bao, 'obs_bao': obs_bao, 'qty_bao': qty_bao, 'cov_bao': cov_bao
     })
 
@@ -373,6 +376,28 @@ def _run_one_task(args):
             q_mu = q_mu_ts_interp(fv0) + 5.0 * np.log10(61.7 / H0) * q_1
             return sn_ll_from_qmu(q_mu, alpha, beta, M, log10_VM) + ll_bao + ll_cmb
 
+    elif model_name == 'TS_morphon_perc':
+        names = ['fv0', 'eta_Q', 'H0', 'alpha', 'beta', 'M', 'log10_VM']
+        bounds = [(0.500, 0.799), (-0.15, 0.20), (55.0, 80.0), (0.0, 1.0), (0.0, 7.0), (-20.3, -18.3), (-10.0, 4.0)]
+        bao_interp = FastMuInterp(fv_grid, _G['bao_hb_lapse'])
+        fv_bao_interp = FastMuInterp(fv_grid, _G['fv_bao_grid'])
+        dm_cmb_grid = _G['dm_zstar_617']
+        idx_dv = [i for i, q in enumerate(qty_bao) if q == 'DV_over_rs']
+
+        def ll_fn(theta):
+            fv0, eta_Q, H0, alpha, beta, M, log10_VM = theta
+            pred_bao = bao_interp(fv0) * (61.7 / H0) / RD_PHYS_PLANCK
+            fv_z_arr = fv_bao_interp(fv0)
+            mod = 1.0 - eta_Q * np.exp(-0.5 * ((fv_z_arr - 0.53) / 0.065)**2)
+            pred_bao[idx_rad] /= mod[idx_rad]
+            pred_bao[idx_dv] /= (mod[idx_dv]**(1.0 / 3.0))
+            d_bao = obs_bao - pred_bao
+            ll_bao = -0.5 * float(d_bao @ inv_cov_bao @ d_bao)
+            dm_cmb = np.interp(fv0, fv_grid, dm_cmb_grid) * (61.7 / H0)
+            ll_cmb = -0.5 * ((RS_PHYS_PLANCK / dm_cmb - THETA_STAR_OBS) / THETA_STAR_ERR)**2
+            q_mu = q_mu_ts_interp(fv0) + 5.0 * np.log10(61.7 / H0) * q_1
+            return sn_ll_from_qmu(q_mu, alpha, beta, M, log10_VM) + ll_bao + ll_cmb
+
     ndim = len(bounds)
     lo = np.array([b[0] for b in bounds])
     span = np.array([b[1] - b[0] for b in bounds])
@@ -430,16 +455,16 @@ def main():
 
     fv_grid, mu_ts_grid, _, _ = build_mu_grids(zcmb, zhel)
     z_bao, obs_bao, qty_bao, cov_bao = load_desi_dr2()
-    _, bao_hd, bao_hb, bao_hb_lapse, dm_zstar_617 = build_ts_bao_cmb_grids(z_bao, qty_bao)
+    _, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617 = build_ts_bao_cmb_grids(z_bao, qty_bao)
 
-    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_H_dressed', 'TS_H_bare', 'TS_H_bare_radial6', 'TS_H_bare_lapse_13']
+    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_H_dressed', 'TS_H_bare', 'TS_H_bare_radial6', 'TS_H_bare_lapse_13', 'TS_morphon_perc']
     tasks = [(zc, m) for zc in [0.055, 0.075] for m in models]
 
     print(f"Running {len(tasks)} joint slice-sampling tasks across 10 workers (bootstrap=0, sample='rslice')...")
     with ProcessPoolExecutor(
         max_workers=10,
         initializer=_init_worker,
-        initargs=(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao)
+        initargs=(zcmb, zhel, mB, x1, c, COVd, fv_grid, mu_ts_grid, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617, z_bao, obs_bao, qty_bao, cov_bao)
     ) as ex:
         results_list = list(ex.map(_run_one_task, tasks))
 

@@ -68,13 +68,14 @@ def flrw_predictions(z_arr, qty_list, om0, w0, wa, hrd):
     return preds
 
 
-def timescape_predictions(z_arr, qty_list, fv0, H0, rs_eff, dh_mode='H_dressed'):
+def timescape_predictions(z_arr, qty_list, fv0, H0, rs_eff, dh_mode='H_dressed', eta_Q=0.0):
     """
     Compute Timescape predictions for DM/rs, DH/rs, DV/rs.
     Supported dh_mode values:
       - 'H_dressed': c / H_dressed(z_wall)
       - 'H_bare': c / H_bar(z_wall)
       - 'H_bare_lapse_13': c / (gamma(z)^(1/3) * H_bar(z_wall))
+      - 'H_bare_morphon_perc': H_bare_lapse_13 with percolation pulse eta_Q at f_v=0.53
       - 'H_bare_pure_buchert': c / H_bar(z_bar=z) using 1+z_bar = a_bar0/a_bar
       - 'dDM_dz': flat-FLRW derivative trap dD_M/dz
       - 'null_cone_gamma_z_over_0': (c / H_dressed) * (gamma_z / gamma_0)
@@ -107,6 +108,10 @@ def timescape_predictions(z_arr, qty_list, fv0, H0, rs_eff, dh_mode='H_dressed')
             dh = C_KM_S / H_bare_z
         elif dh_mode == 'H_bare_lapse_13':
             dh = C_KM_S / (H_bare_z * (gamma_z**(1.0 / 3.0)))
+        elif dh_mode == 'H_bare_morphon_perc':
+            pulse = np.exp(-0.5 * ((fv_z - 0.53) / 0.065)**2)
+            H_morph = H_bare_z * (1.0 - eta_Q * pulse)
+            dh = C_KM_S / (H_morph * (gamma_z**(1.0 / 3.0)))
         elif dh_mode == 'H_bare_pure_buchert':
             # Solve f_v^(2/3) / (1 - f_v) = A0 / (1 + z) directly in bare redshift
             rhs = A0 / (1.0 + z)
@@ -221,6 +226,39 @@ def run_suite(z_arr, obs, qty_list, cov, label):
             'pulls': pulls,
         }
         print(f"TS 0.737 [{mode:24s}]: chi2={res_fix.fun:7.3f} | fv0=0.7370, h*rs={hrd_fix:6.2f} | dchi2_LCDM={res_fix.fun-chi2_lcdm:+7.2f}, dchi2_w0wa={res_fix.fun-chi2_w0wa:+7.2f}")
+
+    # 1-parameter Percolation-Morphon extension (eta_Q at f_v=0.53, sigma=0.065)
+    res_m_free = optimize.minimize(
+        lambda p: chi2_from_pred(timescape_predictions(z_arr, qty_list, p[0], 65.3, p[1], dh_mode='H_bare_morphon_perc', eta_Q=p[2])),
+        x0=[0.737, 147.09, 0.05],
+        bounds=[(0.50, 0.85), (100.0, 200.0), (-0.4, 0.4)],
+        method='L-BFGS-B'
+    )
+    hrd_mf = (65.3 / 100.0) * float(res_m_free.x[1])
+    pred_mf = timescape_predictions(z_arr, qty_list, res_m_free.x[0], 65.3, res_m_free.x[1], dh_mode='H_bare_morphon_perc', eta_Q=res_m_free.x[2])
+    out['TS_free']['H_bare_morphon_perc'] = {
+        'chi2': float(res_m_free.fun), 'dof': len(obs) - 3,
+        'fv0': float(res_m_free.x[0]), 'hrs': hrd_mf, 'eta_Q': float(res_m_free.x[2]),
+        'dchi2_lcdm': float(res_m_free.fun - chi2_lcdm), 'dchi2_w0wa': float(res_m_free.fun - chi2_w0wa),
+        'pulls': [{'z': float(z), 'qty': q, 'obs': float(o), 'err': float(e), 'pred': float(p), 'pull_sigma': float((p - o) / e)} for z, q, o, p, e in zip(z_arr, qty_list, obs, pred_mf, err_diag)]
+    }
+    print(f"TS free  [H_bare_morphon_perc     ]: chi2={res_m_free.fun:7.3f} | fv0={res_m_free.x[0]:.4f}, h*rd={hrd_mf:6.2f}, eta_Q={res_m_free.x[2]:+.4f} | dchi2_LCDM={res_m_free.fun-chi2_lcdm:+7.2f}, dchi2_w0wa={res_m_free.fun-chi2_w0wa:+7.2f}")
+
+    res_m_fix = optimize.minimize(
+        lambda p: chi2_from_pred(timescape_predictions(z_arr, qty_list, 0.737, 65.3, p[0], dh_mode='H_bare_morphon_perc', eta_Q=p[1])),
+        x0=[147.09, 0.05],
+        bounds=[(100.0, 200.0), (-0.4, 0.4)],
+        method='L-BFGS-B'
+    )
+    hrd_mfix = (65.3 / 100.0) * float(res_m_fix.x[0])
+    pred_mfix = timescape_predictions(z_arr, qty_list, 0.737, 65.3, res_m_fix.x[0], dh_mode='H_bare_morphon_perc', eta_Q=res_m_fix.x[1])
+    out['TS_fixed_0737']['H_bare_morphon_perc'] = {
+        'chi2': float(res_m_fix.fun), 'dof': len(obs) - 2,
+        'fv0': 0.737, 'hrs': hrd_mfix, 'eta_Q': float(res_m_fix.x[1]),
+        'dchi2_lcdm': float(res_m_fix.fun - chi2_lcdm), 'dchi2_w0wa': float(res_m_fix.fun - chi2_w0wa),
+        'pulls': [{'z': float(z), 'qty': q, 'obs': float(o), 'err': float(e), 'pred': float(p), 'pull_sigma': float((p - o) / e)} for z, q, o, p, e in zip(z_arr, qty_list, obs, pred_mfix, err_diag)]
+    }
+    print(f"TS 0.737 [H_bare_morphon_perc     ]: chi2={res_m_fix.fun:7.3f} | fv0=0.7370, h*rd={hrd_mfix:6.2f}, eta_Q={res_m_fix.x[1]:+.4f} | dchi2_LCDM={res_m_fix.fun-chi2_lcdm:+7.2f}, dchi2_w0wa={res_m_fix.fun-chi2_w0wa:+7.2f}")
 
     return out
 
