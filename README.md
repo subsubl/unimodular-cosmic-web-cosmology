@@ -130,6 +130,23 @@ Spherical averaging of 2MRS to 200 Mpc gives $f_v\approx0.68$ and $|\Omega_{\mat
 
 A $32^3$ periodic box ($24$ Mpc) is initialized with a Lichnerowicz–York solver (Hamiltonian constraint $3.6\times10^{-12}$), segmented into 8 voids by a watershed finder, and evolved with the tracker. It reaches $f_{v0}=0.739$, $\bar\gamma_0=1.370$. This checks internal consistency of the initial data; it is **not** a full 3+1 evolution.
 
+### 4.9 Beyond Two-Domain Timescape: $\Lambda=0$ Challengers vs. Flat $\Lambda$CDM (`results/task9_beyond_lcdm_challengers.json`, Fig. 7)
+
+Because Planck 2018 + DESI DR2 + Pantheon+ simultaneously demand an exact flat early universe ($\omega_m=0.1424, r_d=147.1$ Mpc) **and** a late-time dark-energy density that rises toward $z\approx 0.5$ and then decays toward $z=0$ ($w_0>-1, w_a<0$), we tested three $\Lambda_{\rm bare}=0$ physical models that preserve the exact Planck early universe against Flat $\Lambda$CDM and $w_0w_a$CDM using full `dynesty` nested sampling (`P+1690` + DESI DR2 13-pt + Planck $\theta_*$ & $\omega_m$) plus exact `CAMB 2.0.5` 215-bin $TT+TE+EE$ and 8-pt RSD verification:
+
+| Model ($\Lambda_{\rm bare}=0$ unless noted) | $k$ | $\Delta\ln Z$ ($z_{\min}=0.055 / 0.075$) | $\Delta{\rm BIC}$ | $\chi^2_{\rm CMB}/215$ | $\chi^2_{\rm DESI}$ (13 pt) | $S_8$ ($\chi^2_{\rm RSD}$) | Key Parameters |
+|---|---|---|---|---|---|---|---|
+| Flat $\Lambda$CDM ($\Lambda\neq 0$) | 6 | $0 / 0$ | $0 / 0$ | 250.1 | 14.84 | 0.817 (7.0) | $\Omega_m=0.303, H_0=68.1$ |
+| $w_0w_a$CDM (phantom) | 8 | **+7.28 / +10.66** | −8.34 / −15.96 | **237.2** | **8.46** | 0.860 (6.8) | $w_0=-0.66, w_a=-1.02$ |
+| **CCBH ($k=2.27$, MD14 SFRD, $\Lambda=0$)** | **7** | **+7.73 / +10.00** | **−12.96 / −17.15** | **243.0** | **9.57** | 0.680 (18.4) | $k=2.27, H_0=66.2, f_{\rm dep}=20.9\%$ |
+| CCBH ($k=3$, free $z_{\rm peak}$, $\Lambda=0$) | 7 | −0.45 / −0.66 | +5.93 / +6.04 | 236.3 | 12.97 | 0.765 (9.2) | $z_p=4.85, H_0=68.6, f_{\rm dep}=1.1\%$ |
+| CCBH ($k=3$, MD14 SFRD, $\Lambda=0$) | 6 | −7.53 / −7.35 | +15.47 / +15.98 | 238.5 | 18.22 | 0.732 (8.9) | $\Omega_{m,{\rm e}}=0.294, f_{\rm dep}=7.7\%$ |
+| Collapse Morphon ($\Lambda=0$) | 7 | −8.25 / −8.19 | +13.55 / +13.71 | 233.3 | 15.31 | 0.770 (8.2) | $\nu_0=0.111, H_0=69.2$ |
+
+- **Flat $\Lambda$CDM is strongly disfavoured** by both $w_0w_a$CDM ($\Delta\ln Z=+7.28 / +10.66$, Bayes factor up to $42\,600:1$) and **Cosmologically Coupled Black Holes with general coupling $k=2.27$** ($\Delta\ln Z=+7.73 / +10.00$, $\Delta{\rm BIC}=-12.96 / -17.15$, beating even $w_0w_a$CDM on BIC with 1 fewer parameter and $\Lambda_{\rm bare}=0$).
+- **Physical mechanism:** With fixed Madau–Dickinson (2014) star formation and $k=2.27 < 3$ (NEC-satisfying, no phantom ghost), rapid BH formation at $z\sim 2$ drives an apparent phantom rise ($w_{\rm eff}(2)=-1.21$), while SFRD shutoff at $z<1$ lets $(1+z)^{3-k}$ dilution produce thawing ($w_{\rm eff}(0)=-0.77$).
+- **Honest caveats for `CCBH_general_k`:** Generating $\Omega_{\rm BH,0}\approx 0.74$ at $k=2.27$ converts $f_{\rm dep}=20.9\%$ of total matter (exceeding the $15.7\%$ baryon fraction, requiring dark-matter participation or higher-redshift BH formation) and suppresses linear growth to $S_8=0.680$ ($\chi^2_{\rm RSD}=18.4$ vs. $7.0$ for $\Lambda$CDM).
+
 ## 5. Discussion
 
 Separating late-time from early-time observables yields a clean verdict:
@@ -159,8 +176,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/fetch_data.py            # downloads + SHA-256 verifies all datasets (incl. Planck 2018 binned spectra)
 .venv/bin/python src/task7_cmb_boltzmann.py       # builds exact CAMB 2D sound-horizon grid & Planck TT/TE/EE fits
 for t in 1_desi_dr2 2_pantheon_sweep 3_joint_sampler 4_environmental_lapse \
-         5_phase_b_growth_buchert 6_phase_c_toybox 8_nontracker_buchert; do .venv/bin/python src/task$t.py; done
-.venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py
+         5_phase_b_growth_buchert 6_phase_c_toybox 8_nontracker_buchert \
+         9_beyond_lcdm_challengers; do .venv/bin/python src/task$t.py; done
+.venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py && .venv/bin/python src/generate_fig7_challengers.py
 .venv/bin/python scripts/build_compendium_pdf.py
 ```
 
