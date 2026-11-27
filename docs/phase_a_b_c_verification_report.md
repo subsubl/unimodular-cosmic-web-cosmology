@@ -33,6 +33,9 @@ With the three Phase A/B empirical challenges resolved, **Adiabatic Tidal-Torque
 
 ---
 
+### Update: derived sound horizon (`TS_morphon_rs`)
+Replacing the fitted $2.2\%$ factor by a sound horizon scaled with the model's own $\omega_m=\Omega_M^{\rm dressed}h^2$ (fixed baryon fraction) removes the free calibration. Result: $\Delta\ln Z=-0.76$ ($z_{\min}=0.055$) and $+1.49$ ($z_{\min}=0.075$), i.e. a tie with flat $\Lambda$CDM, with $f_{v0}=0.753$ and $H_0=72.5$. Radiation alone shifts $D_M(z_*)$ by $-0.45\%$ (wrong sign for the fitted factor). The 'beats $\Lambda$CDM' rows above therefore depend on the fitted factor.
+
 ## 3. Remaining Frontier Items (Phases B–C)
 1. Full non-FLRW Boltzmann CMB power-spectrum ($C_\ell^{TT,TE,EE,\phi\phi}$) verification beyond the compressed $\theta_*$ and $\alpha_{\mathrm{DNW}}$ calibration.
 2. Production $128^3\text{--}256^3$ Einstein Toolkit + `Phantom` GR-SPH runs past shell-crossing to derive $\eta_{\mathcal{Q}} \approx +0.049$ and $\bar{\gamma}_{\mathrm{num}} \to 1.3685$ non-perturbatively.

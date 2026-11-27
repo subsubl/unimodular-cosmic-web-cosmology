@@ -376,19 +376,27 @@ def _run_one_task(args):
             q_mu = q_mu_ts_interp(fv0) + 5.0 * np.log10(61.7 / H0) * q_1
             return sn_ll_from_qmu(q_mu, alpha, beta, M, log10_VM) + ll_bao + ll_cmb
 
-    elif model_name in ('TS_morphon_perc', 'TS_morphon_dnw'):
+    elif model_name in ('TS_morphon_perc', 'TS_morphon_dnw', 'TS_morphon_rs'):
         names = ['fv0', 'eta_Q', 'H0', 'alpha', 'beta', 'M', 'log10_VM']
         bounds = [(0.500, 0.799), (-0.15, 0.20), (55.0, 80.0), (0.0, 1.0), (0.0, 7.0), (-20.3, -18.3), (-10.0, 4.0)]
         bao_interp = FastMuInterp(fv_grid, _G['bao_hb_lapse'])
         fv_bao_interp = FastMuInterp(fv_grid, _G['fv_bao_grid'])
         dm_cmb_grid = _G['dm_zstar_617']
         idx_dv = [i for i, q in enumerate(qty_bao) if q == 'DV_over_rs']
-        # Duley, Nazer & Wiltshire (2013) early-universe radiation-era acoustic calibration factor (+2.20%)
+        # TS_morphon_dnw: fitted +2.2% acoustic factor (matched to theta_*; NOT derived).
+        # TS_morphon_rs : no free calibration; sound horizons scale with the model's own early matter
+        #                 density omega_m = Omega_M^dressed(fv0) h^2 at fixed baryon/matter ratio
+        #                 (r_s, r_d ~ omega_m^-0.3816, normalised to Planck omega_m = 0.1430).
         alpha_dnw = 1.02203 if model_name == 'TS_morphon_dnw' else 1.0
 
         def ll_fn(theta):
             fv0, eta_Q, H0, alpha, beta, M, log10_VM = theta
-            pred_bao = bao_interp(fv0) * (61.7 / H0) / RD_PHYS_PLANCK
+            if model_name == 'TS_morphon_rs':
+                omm = 0.5 * (1.0 - fv0) * (2.0 + fv0) * (H0 / 100.0)**2
+                sc = (omm / 0.1430)**(-(0.25351 + 0.12807))
+            else:
+                sc = 1.0
+            pred_bao = bao_interp(fv0) * (61.7 / H0) / (RD_PHYS_PLANCK * sc)
             fv_z_arr = fv_bao_interp(fv0)
             mod = 1.0 - eta_Q * np.exp(-0.5 * ((fv_z_arr - 0.53) / 0.065)**2)
             pred_bao[idx_rad] /= mod[idx_rad]
@@ -396,7 +404,7 @@ def _run_one_task(args):
             d_bao = obs_bao - pred_bao
             ll_bao = -0.5 * float(d_bao @ inv_cov_bao @ d_bao)
             dm_cmb = np.interp(fv0, fv_grid, dm_cmb_grid) * (61.7 / H0) * alpha_dnw
-            ll_cmb = -0.5 * ((RS_PHYS_PLANCK / dm_cmb - THETA_STAR_OBS) / THETA_STAR_ERR)**2
+            ll_cmb = -0.5 * ((RS_PHYS_PLANCK * sc / dm_cmb - THETA_STAR_OBS) / THETA_STAR_ERR)**2
             q_mu = q_mu_ts_interp(fv0) + 5.0 * np.log10(61.7 / H0) * q_1
             return sn_ll_from_qmu(q_mu, alpha, beta, M, log10_VM) + ll_bao + ll_cmb
 
@@ -459,7 +467,7 @@ def main():
     z_bao, obs_bao, qty_bao, cov_bao = load_desi_dr2()
     _, bao_hd, bao_hb, bao_hb_lapse, fv_bao_grid, dm_zstar_617 = build_ts_bao_cmb_grids(z_bao, qty_bao)
 
-    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_H_dressed', 'TS_H_bare', 'TS_H_bare_radial6', 'TS_H_bare_lapse_13', 'TS_morphon_perc', 'TS_morphon_dnw']
+    models = ['Flat_LCDM', 'Curved_LCDM', 'w0waCDM', 'TS_H_dressed', 'TS_H_bare', 'TS_H_bare_radial6', 'TS_H_bare_lapse_13', 'TS_morphon_perc', 'TS_morphon_dnw', 'TS_morphon_rs']
     tasks = [(zc, m) for zc in [0.055, 0.075] for m in models]
 
     print(f"Running {len(tasks)} joint slice-sampling tasks across 10 workers (bootstrap=0, sample='rslice')...")

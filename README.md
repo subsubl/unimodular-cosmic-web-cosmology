@@ -10,7 +10,7 @@
 
 We test the hypothesis that the late-time acceleration of the Universe is not caused by dark energy ($\Lambda = 0$) but is an apparent effect produced by structure formation. In the proposed picture, adiabatic primordial perturbations form $2$–$3\sigma$ filamentary ridges; quadrupolar tidal torque converts radial infall into tangential orbits, virializing the walls at $z_{\rm vir}\approx 8$–$12$ and fixing their spatial curvature to zero. The hollowed-out voids then expand freely with negative curvature and come to fill $\sim 74\%$ of the volume. Wall observers' clocks run slower than void clocks by a factor $\bar\gamma_0 = 1+\tfrac12 f_{v0}\approx 1.37$, and distances inferred under a smooth-FLRW assumption mimic acceleration.
 
-Using the exact Buchert–Wiltshire tracker solution with a single structural parameter, the void fraction $f_{v0}$, we confront the model with the full Pantheon+ SALT2 covariance, the 13-point DESI DR2 BAO vector, the Planck acoustic scale $\theta_*$, RSD growth data, and the local 2MRS galaxy distribution. We find (i) a Bayes factor $\ln B=+5.19$ in favour of the model over flat $\Lambda$CDM from supernovae alone; (ii) independent probes converging on $f_{v0}\approx0.74$; (iii) after two physically motivated refinements, a joint BAO+SN+CMB fit that matches or exceeds flat $\Lambda$CDM ($\Delta\ln Z=+3.96$ to $+5.59$); and (iv) a $3.8\sigma$ void-versus-wall residual in nearby supernovae. We also document, in §6, which of these results rest on adjustable ingredients and which are parameter-free. The model is not yet a replacement for $\Lambda$CDM: it has not been confronted with the full CMB power spectrum.
+Using the exact Buchert–Wiltshire tracker solution with a single structural parameter, the void fraction $f_{v0}$, we confront the model with the full Pantheon+ SALT2 covariance, the 13-point DESI DR2 BAO vector, the Planck acoustic scale $\theta_*$, RSD growth data, and the local 2MRS galaxy distribution. We find (i) a Bayes factor $\ln B=+5.19$ in favour of the model over flat $\Lambda$CDM from supernovae alone; (ii) independent probes converging on $f_{v0}\approx0.74$; (iii) after two physically motivated refinements, a joint BAO+SN+CMB fit that ties flat $\Lambda$CDM ($\Delta\ln Z=-0.8$ to $+1.5$) when the sound horizon is derived from the model's own matter density, and exceeds it ($\Delta\ln Z=+4.0$ to $+5.6$) only when a fitted $2.2\%$ calibration is allowed; and (iv) a $3.8\sigma$ void-versus-wall residual in nearby supernovae. We also document, in §6, which of these results rest on adjustable ingredients and which are parameter-free. The model is not yet a replacement for $\Lambda$CDM: it has not been confronted with the full CMB power spectrum.
 
 ---
 
@@ -77,9 +77,10 @@ The Ly-$\alpha$ Alcock–Paczyński ratio, independent of $r_d$, is $F_{\rm AP}(
 | $w_0w_a$CDM | 8 | +7.38 / +9.21 | −5.46 / −13.69 | – | 65.5 |
 | TS, lapse-dressed | 6 | −5.21 / −3.76 | +10.0 / +4.1 | 0.749 | 66.1 |
 | TS + percolation | 7 | −2.14 / −0.36 | +5.2 / −0.5 | 0.753 | 66.6 |
-| **TS + percolation + acoustic calibration** | 7 | **+3.96 / +5.59** | **−5.6 / −11.8** | **0.737** | 66.4 |
+| **TS + percolation, sound horizon derived from model $\omega_m$** (no free calibration) | 7 | **−0.76 / +1.49** | +5.0 / −0.5 | 0.753 | 72.5 |
+| TS + percolation + *fitted* $2.2\%$ acoustic factor | 7 | +3.96 / +5.59 | −5.6 / −11.8 | 0.737 | 66.4 |
 
-The last row matches flat $\Lambda$CDM or better, and on BIC at $z_{\min}=0.055$ it is level with $w_0w_a$CDM with one fewer parameter. See §6 for what this row assumes.
+The honest comparison is the fifth row: with the sound horizon scaled by the model's own early matter density ($\omega_m=\Omega_M^{\rm dressed}h^2$, fixed baryon fraction, $r_{s,d}\propto\omega_m^{-0.38}$) and no tuning, the model ties flat $\Lambda$CDM. The sixth row, which beats it, uses a factor fitted to $\theta_*$ (§6, item 1). The derived fit also prefers $H_0=72.5$, because $\omega_m\propto H_0^2$ couples the sound horizon to $H_0$; this is far from the $H_0\approx66$ of the other rows and is itself a prediction to be checked, not yet a result.
 
 ### 4.4 Growth of structure (`results/task5_phase_b_growth_buchert.json`)
 
@@ -100,7 +101,7 @@ Three results are robust to modelling choices: the supernova Bayes factor (§4.1
 ## 6. Limitations and Open Questions
 
 These must be read alongside §4.
-1. **The acoustic calibration is fitted, not derived.** The $+2.2\%$ factor used in the best joint row was set by requiring $\theta_*$ to match at the fiducial point. It is of the size expected from radiation-era corrections but has not been derived from a Boltzmann calculation. Without it (row "TS + percolation") the model only ties $\Lambda$CDM.
+1. **The acoustic calibration is not derived.** The $+2.2\%$ factor in the best-fitting row was set by requiring $\theta_*$ to match at the fiducial point. It cannot be attributed to radiation: including radiation in $D_M(z_*)$ changes it by $-0.45\%$, the *opposite* sign. The model's larger matter density does shrink the sound horizon in the right direction ($-2.7\%$ to $-3.9\%$ for $\omega_m=0.153$–$0.159$), and using that physically motivated scaling with no free factor gives a tie with $\Lambda$CDM, not a win (§4.3). The scaling assumes the early-universe density equals the wall-frame dressed density at fixed baryon fraction; this assumption is untested, and a Boltzmann treatment of the early universe in the timescape frame is required to settle it.
 2. **The percolation pulse is phenomenological.** Its centre ($f_v=0.53$) and width were chosen after inspecting the BAO residuals; only its amplitude is fitted. Its $\sim5\sigma$ significance is model-conditional and not a detection of backreaction. A first-principles Buchert closure that predicts it is needed.
 3. **$w_0w_a$CDM still fits the data as well or better** in the first two joint cuts. The model's advantage is physical parsimony ($\Lambda=0$, no phantom crossing), not a better fit.
 4. **The RSD compilation is approximate** (8 representative points, diagonal errors), and the Kaiser $\bar\gamma^{2/3}$ projection is argued, not derived.
