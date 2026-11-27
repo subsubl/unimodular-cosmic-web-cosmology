@@ -1,15 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this software or compendium, please cite it as below."
-title: "Adiabatic Tidal-Torque Timescape Cosmology (Route B)"
+title: "From Two-Domain Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes"
 version: "0.1.0-pre"
 date-released: "2026-11-27"
 authors:
-  - name: "Adiabatic Timescape Working Group"
+  - family-names: "Šubelj"
+    given-names: "Matic"
 license: "MIT"
 keywords:
   - cosmology
+  - dark-energy
+  - cosmologically-coupled-black-holes
   - timescape
   - backreaction
-  - buchert-equations
   - desi-dr2
   - pantheon-plus
+  - des-sn5yr
+  - planck-2018
