@@ -21,6 +21,7 @@ Full theoretical derivations, literature audit, and Phase A/B numerical verifica
 
 * `docs/adiabatic_timescape_compendium.pdf` — Compiled PDF of the Master Compendium (with embedded KaTeX equations and figures).
 * `docs/adiabatic_timescape_master_compendium.md` — Complete Master Compendium & Phase A/B/C audit (Section 12).
+* `docs/phase_a_b_c_verification_report.md` — Standalone empirical assessment, task-by-task summary, and referee audit.
 * `src/task1_desi_dr2.py` — DESI DR2 13-point anisotropic and 6-bin radial-only BAO likelihood audit.
 * `src/task2_pantheon_sweep.py` — Exact Schur-eigenbasis 5-parameter Dirac-delta SALT2 `P+1690` $z_{\min}$ sweep + PV check.
 * `src/task3_joint_sampler.py` — Joint `P+1690` + DESI DR2 + Planck $\theta_*$ slice nested sampler (`dynesty` `rslice`, `bootstrap=0`).

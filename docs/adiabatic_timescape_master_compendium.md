@@ -437,3 +437,15 @@ Executed on a $32^3$ periodic 3-torus lattice ($L_{\mathrm{box}} = 24.0\text{ Mp
 * **Multi-Domain Box Evolution ($z = 10 \to 0$):** Quadrupolar tidal shear across wall cells yields $\lambda_{\mathrm{spin}}^{\mathrm{wall}} = \mathbf{0.0396}$; evolving from $z_{\mathrm{vir}} = 10$ ($\bar{a}_0/\bar{a}_{\mathrm{vir}} = 14.43$) produces **$f_{v0} = 0.7389$**, **$\bar{\gamma}_0 = 1.3695$**, $\Omega_{\mathcal{M}0} = 0.1392$, $\Omega_{\mathcal{R}0} = 0.8865$, and $\Omega_{\mathcal{Q}0} = -0.0257$.
 
 ![Phase C 32-Cubed Toy-Box Diagnostics](../results/figures/fig5_phase_c_toybox_diagnostics.png)
+
+### 12.7 Overall Empirical Assessment & Referee Audit (`docs/phase_a_b_c_verification_report.md`)
+
+1. **Where the Data Strongly Supports Route B ($\Lambda = 0$):**
+   * **Pantheon+ `P+1690`:** $\ln B = +5.19$ ($z_{\min}=0$, dropping only to $+4.85$ with $\sigma_v = 250\text{ km s}^{-1}$ PV variance), and $\ln B = +0.98\text{ to }+2.46$ above $\mathrm{SHS}_\alpha = 0.054$.
+   * **Four-Way $f_{v0}$ Convergence:** Pantheon+ ($0.7372^{+0.0297}_{-0.0324}$), DESI DR2 13-pt anisotropic BAO (`H_bare_lapse_13`: $0.7367$), strong lensing ($0.736 \pm 0.099$), and Planck CMB ($0.695^{+0.041}_{-0.051}$), with Ly-$\alpha$ $F_{\mathrm{AP}}(2.33) = 4.507$ vs. $4.517 \pm 0.052$ ($-0.19\sigma$).
+   * **2MRS Local Curvature Dominance:** $|\Omega_{\mathcal{R}}/\Omega_{\mathcal{Q}}| \approx 25.1\text{--}30.6$ out to $200\text{ Mpc}$, plus a $\sim 0.04\text{ mag}$ void-to-filament residual sign flip across $610$ low-$z$ SNe.
+   * **Percolation Morphon Extension (`TS_morphon_perc`):** Ties flat $\Lambda\mathrm{CDM}$ in joint BAO+SN+$\theta_*$ evidence ($\Delta\ln Z = -0.36$, $\Delta\mathrm{BIC} = -0.53$ at $z_{\min}=0.075$) with $\eta_{\mathcal{Q}} = +0.0347 \pm 0.0104$ ($3.4\sigma$).
+2. **Remaining Empirical Challenges:**
+   * **$w_0 w_a\mathrm{CDM}$ Margin:** `w0waCDM` leads flat $\Lambda\mathrm{CDM}$ by $\Delta\ln Z = +7.38\text{ to }+9.21$ in the joint fit via two extra phantom-crossing parameters.
+   * **Perturbation Growth Split:** Wall-frame EdS gives $S_8 = 0.789$ ($\chi^2_{\mathrm{RSD}} = 25.48$), whereas bare volume-averaged background ODEs starve to $S_8 = 0.489$ (coupled $\mathcal{Q}_{\mathcal{D}}$ reaches $0.703$).
+   * **Intra-Host Sibling Floor ($0.199\text{ mag}$):** Restricts 2MRS density quartiles to $< 1.6\sigma$ per bin ($N \approx 152$) pending larger low-$z$ SN surveys.
