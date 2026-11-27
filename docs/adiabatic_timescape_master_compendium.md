@@ -477,5 +477,7 @@ Implementing the exact early-universe Timescape-to-FLRW mapping (Duley, Nazer & 
 
 ![Beyond-LCDM Challengers Leaderboard and Emergent w_eff(z)](../results/figures/fig7_beyond_lcdm_challengers.png)
 
-5. **Remaining Frontier:**
-   * Testing high-$z$ Pop III / dark-matter-coupled BH formation to reconcile `CCBH_general_k`'s $f_{\mathrm{dep}}$ and $S_8$ with weak lensing, and $128^3\text{--}256^3$ Einstein Toolkit + `Phantom` GR-SPH ray-tracing beyond the two-domain Buchert ansatz.
+5. **Task 11 — Virialization-Decoupled CCBH & PBHs (`results/task11_virial_decoupled_ccbh.json`):**
+   * Unifying adiabatic tidal-torque wall virialization ($k(z) = 3 - \Delta k/[1+(z/z_v)^2]$, NEC-satisfying, $\Lambda_{\mathrm{bare}}=0$) with cosmologically coupled BHs resolves both the CMB failure of two-domain Timescape and the $f_{\mathrm{dep}}/S_8$ tension of constant-$k$ CCBH: `VD_CCBH_7p` ($k=7$) achieves **$\Delta\ln Z = +8.59 / +10.81$**, **$\Delta\mathrm{BIC} = -14.54 / -19.22$** (beating both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ with 1 fewer parameter), $\chi^2_{\mathrm{CMB}} = 242.2/215$, $\chi^2_{\mathrm{DESI}} = 8.65$ (`VD_CCBH_8p`: $\chi^2_{\mathrm{CMB}} = 233.8/215, \chi^2_{\mathrm{DESI}} = 8.33$). With high-$z$ Pop III / JWST BH formation ($z_p=3.5$, `VD_CCBH_hiZ`), total matter depletion drops to **$f_{\mathrm{dep}} = 2.47\%$** ($\approx 15.7\%$ of baryons) while hitting **$S_8 = 0.787$** ($\chi^2_{\mathrm{RSD}} = 10.55$) and $\Delta\ln Z = +7.06 / +9.46$. Pure primordial BHs (`VD_PBH_8p`, $f_{\mathrm{dep}} = 0\%$) also beat Flat $\Lambda\mathrm{CDM}$ ($\Delta\ln Z = +3.23 / +8.41$, $S_8 = 0.787$).
+6. **Remaining Frontier:**
+   * Direct SMBH mass–redshift $k(z)$ measurements across virialized vs. field environments, Euclid/DESI full-shape RSD ($S_8 \approx 0.75\text{--}0.79$), and GRMHD / Einstein-Toolkit simulations of cosmological BH coupling in virialized walls.
