@@ -155,6 +155,8 @@ Unifying our tidal-torque wall-virialization mechanism with cosmologically coupl
 
 - **Independent multi-survey stress test (`results/task13_des5yr_chronometers.json`, Fig. 9):** Repeating the full nested-sampling confrontation on the completely independent **2025 recalibrated DES-SN5YR Dovekie** release ($N=1\,820$ SNe Ia, full `STAT+SYS` covariance) + DESI DR2 + Planck 2018 + 32 model-independent Cosmic Chronometers $H(z)$ shows that while $w_0w_a$CDM drops to a tie with Flat $\Lambda$CDM on Dovekie ($\Delta\ln Z=+0.16, \Delta{\rm BIC}=+4.17$), **`PS_VD_CCBH_MD14` ($\Lambda=0$, 1 fewer parameter) still decisively beats both Flat $\Lambda$CDM and $w_0w_a$CDM**: **$\Delta\ln Z=+2.98$** ($20:1$), **$\Delta{\rm BIC}=-3.83$** ($\Delta{\rm BIC}=-8.00$ vs. $w_0w_a$CDM), **$\chi^2_{\rm CMB}=235.7/215$** (vs. $\Lambda$CDM $251.4$), **$\chi^2_{\rm DESI}=9.83$** (vs. $14.45$), $\chi^2_{\rm CC}=15.08$ (32 pts), and independently recovers $M_{\rm vir}=3.81\times 10^{13}\,M_\odot$ (`PS_VD_CCBH_hiZ`: $\Delta\ln Z=+2.11, \Delta{\rm BIC}=-2.49, S_8=0.768$).
 
+- **6-probe lensing & radiation-consistent growth audit (`results/task14_six_probe_grand_audit.json`):** Including radiation consistently at $z=500$ across all models eliminates the apparent RSD penalty: `PS_VD_CCBH_MD14` matches 8-pt RSD identically to Flat $\Lambda$CDM (**$\chi^2_{\rm RSD}=7.1$** vs. $7.1$) and lands **dead-on DES-Y3 weak lensing** (**$S_8=0.776$**, $\chi^2_{\rm DES-Y3}=0.0$, $\chi^2_{\rm KiDS}=0.5$; whereas $w_0w_a$CDM worsens weak lensing to $S_8=0.827$, $\chi^2_{\rm DES+KiDS}=17.2$). Under a smooth-fluid assumption ($\delta_{\rm BH}=0$), Limber CMB lensing drops to $A_{\phi\phi}=0.898$ (MD14) / $0.939$ (high-$z$) vs. Planck+ACT $1.012\pm 0.018$, identifying $A_{\phi\phi}$ as a decisive perturbation-level test of whether coupled BHs cluster ($c_s^2=0$) or behave as a smooth fluid ($c_s^2=1$).
+
 ## 5. Discussion
 
 Separating late-time from early-time observables yields a clean verdict:
@@ -192,9 +194,10 @@ for t in 1_desi_dr2 2_pantheon_sweep 3_joint_sampler 4_environmental_lapse \
 
 | Path | Content |
 |---|---|
+| `paper/main.tex` & `paper/references.bib` | Submission-ready LaTeX manuscript (arXiv / JCAP style) |
 | `docs/adiabatic_timescape_compendium.pdf` | Full derivations, literature review, all tables and figures |
 | `docs/phase_a_b_c_verification_report.md` | Task-by-task numerical report |
-| `src/` | Analysis code (tasks 1–7, figures) |
+| `src/` | Analysis code (tasks 1–14, figures 1–9) |
 | `results/` | JSON outputs, CAMB spectra cache, and figures |
 | `configs/` | Parameter manifests, Einstein-Toolkit template |
 
