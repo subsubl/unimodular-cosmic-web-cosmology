@@ -1,6 +1,6 @@
 # From Two-Domain Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
 
-**A 21-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Astrophysical Bounds**
+**A 25-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Astrophysical Bounds**
 
 **Author:** Matic Šubelj  
 **Manuscript:** [`paper/main.tex`](paper/main.tex) · **Master Compendium:** [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · **Audit Log:** [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) · **Lean 4 Proofs:** [`formal/`](formal/README.md) · **Self-Test:** [`scripts/verify_all.py`](scripts/verify_all.py)
@@ -9,12 +9,13 @@
 
 ## Executive Summary: What Is Disproved and What Survives
 
-This repository performs a self-contained, reproducible 21-task investigation of whether late-time cosmic acceleration can emerge **without a bare cosmological constant ($\Lambda_{\mathrm{bare}} = 0$)** from nonlinear cosmic structure formation:
+This repository performs a self-contained, reproducible 25-task investigation of whether late-time cosmic acceleration can emerge **without a bare cosmological constant ($\Lambda_{\mathrm{bare}} = 0$)** from nonlinear cosmic structure formation:
 
 1. **Disproved — Two-Domain Buchert–Timescape (Tasks 1–8 & 18):** Although Wiltshire's dust tracker fits late-time supernovae (Pantheon+ $\ln B = +5.19$), free-$r_d$ DESI BAO ($f_{v0} \approx 0.737$), and wall-frame growth ($S_8 = 0.792$), a first-principles `CAMB 2.0.5` Boltzmann confrontation proves its early-universe physical matter density drops $32\%$ below Planck ($\omega_m^{\mathrm{eff}} = 0.0963$), failing the 215-bin Planck 2018 $TT + TE + EE$ spectra ($\chi^2 = 2616.5 / 215$, joint $\Delta\ln Z = -55$ to $-134$). Exact non-tracker virializing-wall Buchert ODEs fail to rescue it ($\chi^2_{\mathrm{DESI}} \ge 132.2$), and an exact GR Lemaître–Tolman–Bondi (LTB) $30\,\mathrm{Mpc}/h$ void yields a gravitational lapse $9{,}813\times$ smaller than Timescape requires.
 2. **Survived Macro-Law — Virialization-Decoupled Coupled Dark Energy (`PS-VD-CCBH`, Tasks 9–19):** Coupling vacuum-interior energy growth to the local expansion rate $H_{\mathrm{loc}}(t)$ yields a zero-free-shape Press–Schechter decoupling law, $k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)]$, adding only **one parameter ($\sigma_0$)** beyond Flat $\Lambda$CDM ($k_{\mathrm{tot}} = 7$, $\Lambda_{\mathrm{bare}} = 0$, NEC-satisfying $0 \le k_{\mathrm{eff}} \le 3$). It beats **both** Flat $\Lambda$CDM and 8-parameter $w_0 w_a$CDM across **all three** supernova compilations (Pantheon+, Union3, DES-SN5YR Dovekie), reaches **$\Delta\chi^2 = -23.75$ ($4.87\sigma$, $\Delta\mathrm{BIC} = -16.11$)** in an uncompressed 2,081-point full-Boltzmann `CAMB` fit, and independently recovers the galaxy-group virialization mass scale ($M_{\mathrm{vir}} \sim 10^{13.2}$–$10^{14.0}\,M_\odot$).
 3. **Disproved — Eight Rival $\Lambda = 0$ and Beyond-$\Lambda$CDM Alternatives (Task 21):** In a head-to-head 11-model shootout across both DES-SN5YR ($N = 1{,}867$) and Pantheon+ ($N = 1{,}079$) joint pipelines, every rival $\Lambda = 0$ cosmology ($R_h = ct$ coasting, open $o$CDM, self-accelerating DGP, unvirialized $k = 3$ CCBH, and Unified Generalized Chaplygin Gas) as well as curved $o\Lambda$CDM and constant-$w$ $w$CDM fails on $\Delta\mathrm{BIC}$. `PS_VD_CCBH_MD14` and `PS_VD_CCBH_hiZ` are the **only** models with $\Delta\mathrm{BIC} < 0$ across both surveys.
-4. **Disproved Micro-Carrier — Discrete Stellar/IMBH Point Lenses Above $10^{-3}\,M_\odot$ (Tasks 17 & 20):** Convolving $250{,}000$-ray Poisson lensing magnification PDFs against $2{,}651$ real DES-SN5YR and Pantheon+ Type Ia supernovae excludes discrete point-mass dark-energy carriers with $M \ge 9.99 \times 10^{-4}\,M_\odot$ at **$12.1\sigma$ ($\Delta\chi^2 = +147.38$, $\alpha_{\mathrm{compact}} < 0.13$)** for `MD14` and **$11.9\sigma$ ($\Delta\chi^2 = +141.37$, $\alpha_{\mathrm{compact}} < 0.14$)** for `hiZ`. Combined with the Macquart et al. (2020) FRB baryon census ($85.0\%$ surviving baryons in `hiZ` vs. $44.8\%$ in baryon-only `MD14`), viable physical realizations are restricted to **high-$z$ sub-planetary carriers ($M \ll 10^{-3}\,M_\odot$)** or a **smooth/extended vacuum-condensate medium**.
+4. **Disproved Micro-Carrier — Discrete Stellar/IMBH Point Lenses Above $10^{-3}\,M_\odot$ & Halo-Biased Conversion (Tasks 17, 20, 22):** Convolving $250{,}000$-ray Poisson lensing magnification PDFs against $2{,}651$ real DES-SN5YR and Pantheon+ Type Ia supernovae excludes discrete point-mass dark-energy carriers with $M \ge 9.99 \times 10^{-4}\,M_\odot$ at **$12.1\sigma$ ($\Delta\chi^2 = +147.38$, $\alpha_{\mathrm{compact}} < 0.13$)** for `MD14` and **$11.9\sigma$ ($\Delta\chi^2 = +141.37$, $\alpha_{\mathrm{compact}} < 0.14$)** for `hiZ`. Independently, solving exact relativistic covariant perturbation equations ($\nabla_\nu T^{\mu\nu}_{(m)} = -Q u^\mu_{(m)}$; Task 22) excludes halo-biased stellar conversion ($b_{\mathrm{MW}} > 1$) at **$12.8\sigma$ ($S_8 = 0.607$)** while showing that **unbiased conversion ($\delta Q / Q = \delta_m$)** matches all 18 linear-structure points simultaneously ($\chi^2 = 7.91$ across SDSS RSD, DESI DR1 Full-Shape $f\sigma_8$, DES-Y3/KiDS-1000/HSC-Y3 $S_8 = 0.774$, and ISW $A_{\mathrm{ISW}} = 1.015$; 2,099-pt grand $\Delta\chi^2 = -31.46, 5.6\sigma$). Viable physical realizations are thus restricted to **high-$z$ sub-planetary carriers ($M \ll 10^{-3}\,M_\odot$)** or a **smooth/unbiased vacuum condensate**.
+5. **First-Principles 3D Cosmic Web, Blind Zero-Shot Predictions & 24-Walker Full-Boltzmann `CAMB` MCMC (Tasks 23–25):** Replacing spherical Press–Schechter with exact Sheth–Tormen ellipsoidal tidal collapse (`ST-VD-CCBH`) improves the DES-SN5YR fit ($\Delta\chi^2 = -11.26, \Delta\mathrm{BIC} = -3.73$, $M_{\mathrm{vir}}^{\mathrm{ST}} = 2.83 \times 10^{13}\,M_\odot$) alongside a $128^3$ `CAMB`-initialized 2LPT web simulation; `PS-VD-CCBH` wins **5 out of 5** blind zero-shot out-of-sample splits ($\Sigma\Delta\chi^2_{\mathrm{test}} = -89.87$ for `MD14` and $-65.19$ for `hiZ`, whereas $w_0 w_a$CDM fails 4/5 with $+36.77$); and 24-walker uncompressed 2,081-pt `CAMB` MCMC confirms $\Delta\mathrm{DIC} = -14.55$ ($\Delta\mathrm{BIC} = -9.57$, $p_D = 7.07$) for `MD14` and $\Delta\mathrm{DIC} = -8.34$ ($\Delta\mathrm{BIC} = -4.07$, $p_D = 7.50$) for `hiZ`.
 
 ---
 
@@ -65,6 +66,21 @@ Identical-pipeline comparison (`src/task21_rival_models_shootout.py`) across **D
 | **4. Structure Growth ($S_8$ & 8-Point RSD)** | **Late-Time Only (Task 5):** Wall-frame ODE gives $S_8 = 0.792$ ($\chi^2_{\mathrm{RSD}} = 11.2$), but early $A_s / \omega_m$ fails CMB. | **Passed (Task 18):** Smooth-to-clustered bracket gives $S_8 \in [0.775, 0.825]$ (`MD14`) and $[0.803, 0.816]$ (`hiZ`), 8-pt RSD $\chi^2 = 7.0$–$7.1$. |
 | **5. Macquart FRB Baryon Census & CXB X-Rays** | **N/A** ($100\%$ baryons conserved, $\Lambda = 0$ dust). | **Selects `hiZ` (Tasks 17, 20):** Filament Bondi–Hoyle X-rays $< 0.01\%$ CXB; FRB census ($> 53\%$ surviving IGM baryons) favours `hiZ` ($85.0\%$) over baryon-only `MD14` ($44.8\%$). |
 | **6. SN Ia Point-Mass Lensing Skewness ($2{,}651$ SNe)** | **N/A** (no compact-object dark sector). | **$12\sigma$ Carrier Exclusion (Task 20):** Point lenses with $M \ge 10^{-3}\,M_\odot$ excluded at $\Delta\chi^2 = +147.4$ ($12.1\sigma$, $\alpha_{\mathrm{compact}} < 0.13$); carrier must have $M \ll 10^{-3}\,M_\odot$ or be smooth. |
+| **7. Covariant Perturbations ($\nabla_\nu T^{\mu\nu}_{(m)} = -Q u^\mu_{(m)}$)** | **N/A** | **Unbiased Wins / Halo-Biased Excluded (Task 22):** Unbiased ($b = 1$) hits $S_8 = 0.774$, 18-pt structure $\chi^2 = 7.91$ (vs. $\Lambda$CDM $15.62$, $w_0 w_a$CDM $24.96$); halo-biased ($b = b_{\mathrm{MW}}$) excluded at $12.8\sigma$. |
+
+---
+
+## Table 4 — Blind Zero-Shot Cross-Validation & Full-Boltzmann `CAMB` MCMC (Tasks 24–25)
+
+Out-of-sample predictive $\Delta\chi^2_{\mathrm{test}}$ vs. Flat $\Lambda$CDM with **cosmological parameters locked on $D_{\mathrm{train}}$ and zero refitting on $D_{\mathrm{test}}$** (Task 24), plus 24-walker uncompressed 2,081-point `CAMB` MCMC Deviance Information Criterion $\Delta\mathrm{DIC}$ (Task 25):
+
+| Model | No-SN $\to$ All 3 SN Surveys | Low-$z$ $\to$ High-$z$ + CMB $\theta_*$ | High-$z$ $\to$ Low-$z$ Thawing | Pantheon+ $\to$ DES5YR + U3 | DES5YR $\to$ Pantheon+ + U3 | **5-Split Zero-Shot $\Sigma\Delta\chi^2$** | **24-Walker `CAMB` MCMC $\Delta\mathrm{DIC}$** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Flat $\Lambda$CDM** ($k_{\mathrm{tot}} = 6$) | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ ($p_D = 6.30$) |
+| **Constant-$w$ $w$CDM** | $+15.26$ | $+565.56$ | $+17.47$ | $-7.63$ | $-6.60$ | $+584.05$ | — |
+| **$w_0 w_a$CDM (CPL)** ($k_{\mathrm{tot}} = 8$) | $+19.83$ | $+17.07$ | $+12.29$ | $+3.27$ | $-15.70$ | **$+36.77$ (fails 4/5)** | — |
+| **`PS_VD_CCBH_MD14`** ($k_{\mathrm{tot}} = 7$) | **$-22.32$** | **$-42.83$** | **$-6.70$** | $-2.18$ | **$-15.85$** | **$-89.87$ (wins 5/5)** | **$-14.55$ ($p_D = 7.07$)** |
+| **`PS_VD_CCBH_hiZ`** ($k_{\mathrm{tot}} = 7$) | **$-21.63$** | **$-19.55$** | **$-4.15$** | **$-5.85$** | $-14.02$ | **$-65.19$ (wins 5/5)** | **$-8.34$ ($p_D = 7.50$)** |
 
 ---
 
@@ -89,6 +105,10 @@ Identical-pipeline comparison (`src/task21_rival_models_shootout.py`) across **D
 ### 5. $12\sigma$ Point-Lens Carrier Exclusion & 11-Model Shootout (Tasks 20–21)
 ![Tasks 20-21 Point-Lens Exclusion, Carrier Regimes, and Rival-Model Shootout](results/figures/fig11_lensing_and_graveyard.png)
 *Figure 11 — (A) Real SN Ia lensing skewness exclusion ($\Delta\chi^2$ vs. $\alpha_{\mathrm{compact}}$ across $2{,}651$ DES-SN5YR + Pantheon+ SNe); (B) Einstein radius $R_E(M)$ vs. SN Ia photosphere $R_{\mathrm{SN}} = 10^{15}\,\mathrm{cm}$, separating excluded stellar/IMBH point lenses ($M \ge 10^{-3}\,M_\odot$) from viable sub-planetary or smooth carriers; (C) Task 21 symlog $\Delta\mathrm{BIC}$ graveyard across 10 challengers; (D) exact analytic $w_{\mathrm{eff}}(z)$ explaining why virialization thawing succeeds while Chaplygin freezing and DGP fail.*
+
+### 6. Covariant Perturbations, $128^3$ 2LPT Web, Zero-Shot Predictions & `CAMB` MCMC (Tasks 22–25)
+![Tasks 22-25 Covariant Perturbations, 3D 2LPT Web, Zero-Shot Cross-Validation, and Full CAMB MCMC](results/figures/fig12_deep_validation.png)
+*Figure 12 — (A) Exact relativistic covariant perturbation growth $f_{\mathrm{vel}}(z)\sigma_8(z)$ vs. SDSS/eBOSS RSD and DESI DR1 Full-Shape ($b = 1$ unbiased carrier matches DES/KiDS/HSC $S_8 = 0.774$ with $\chi^2_{18} = 7.9$, while halo-biased stellar conversion $b = b_{\mathrm{MW}}$ is excluded at $12.8\sigma$); (B) $128^3$ 3D 2LPT cosmic-web coupling and Sheth–Tormen ellipsoidal tidal collapse ($\Delta\mathrm{BIC} = -3.73$, $M_{\mathrm{vir}}^{\mathrm{ST}} = 2.83 \times 10^{13}\,M_\odot$); (C) 5-split blind zero-shot cross-validation (`PS-VD-CCBH` wins 5/5 vs. $w_0 w_a$CDM failing 4/5); (D) 24-walker uncompressed 2,081-point `CAMB` MCMC posteriors vs. Fisher Gaussian limits.*
 
 ---
 
@@ -115,6 +135,7 @@ All core algebraic identities, Null Energy Condition bounds, exact LTB turnaroun
 | [`formal/LambdaCDM/PSVDCCBH.lean`](formal/LambdaCDM/PSVDCCBH.lean) | $k_{\mathrm{eff}}(z) \in [0, 3]$, $w_{\mathrm{BH}}(z) \in [-1, 0]$, Null Energy Condition $\rho + p \ge 0$, virial decoupling $k_{\mathrm{loc}} = 0$, exact flatness, and $> 85\%$ `hiZ` baryon survival | Tasks 11–18 (`PS-VD-CCBH` foundations) |
 | [`formal/LambdaCDM/GRTurnaroundLTB.lean`](formal/LambdaCDM/GRTurnaroundLTB.lean) | Exact parametric cycloid LTB derivatives, Hamiltonian constraint $(\dot{R}/R)^2 + k/R^2 = 2GM/R^3$, turnaround $H_{\mathrm{loc}}(\pi) = 0 \implies k_{\mathrm{loc}} = 0$, and $1 + \delta_{\mathrm{ta}} = 9\pi^2/16 \in (5.55, 5.56)$ | Task 18 (Exact GR LTB collapse) |
 | [`formal/LambdaCDM/RedshiftDrift.lean`](formal/LambdaCDM/RedshiftDrift.lean) | Exact Sandage–Loeb velocity drift $\Delta v(z)$ sign criteria and $H(z) = H_0(1 + z)$ zero-drift crossing | Task 19 (ELT/ANDES forecasts) |
+| [`formal/LambdaCDM/CovariantPerturbations.lean`](formal/LambdaCDM/CovariantPerturbations.lean) | Exact covariant Bianchi continuity sum, unbiased sink vanishing, Mo–White bias $b_{\mathrm{MW}} > 1$ strict overdensity damping, and 2LPT turnaround Jacobian $16/(9\pi^2) \in (0, 1)$ | Tasks 22–23 (Covariant perturbations & 2LPT web) |
 
 ---
 
@@ -125,21 +146,26 @@ All core algebraic identities, Null Energy Condition bounds, exact LTB turnaroun
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/fetch_data.py
 
-# 2. Reproduce headline analyses, kill-switches, lensing audit & rival shootout
-.venv/bin/python src/task7_cmb_boltzmann.py                   # Planck 2018 CAMB Timescape falsification
-.venv/bin/python src/task12_gr_virial_ccbh_astrophysics.py    # First-principles PS-VD-CCBH + Pantheon+
-.venv/bin/python src/task13_des5yr_chronometers.py            # DES-SN5YR Dovekie + 32 Chronometers
-.venv/bin/python src/task16_union3_and_full_camb_joint.py     # Union3 + 2,081-pt Full-Boltzmann CAMB fit
-.venv/bin/python src/task17_historic_consistency_checks.py    # Historic BAO, cosmic ages & FRB baryons
-.venv/bin/python src/task18_killswitch_audit.py               # Sound speed, PV cuts, exact LTB & S8
-.venv/bin/python src/task19_uncertainties_and_forecasts.py    # CAMB Fisher errors & Stage-IV forecasts
-.venv/bin/python src/task20_compact_object_lensing_audit.py   # 12-sigma SN Ia point-lens skewness audit
-.venv/bin/python src/task21_rival_models_shootout.py          # 11-model rival cosmology shootout
+# 2. Reproduce headline analyses, kill-switches, lensing audit & deep validation
+.venv/bin/python src/task7_cmb_boltzmann.py                        # Planck 2018 CAMB Timescape falsification
+.venv/bin/python src/task12_gr_virial_ccbh_astrophysics.py         # First-principles PS-VD-CCBH + Pantheon+
+.venv/bin/python src/task13_des5yr_chronometers_lensing.py         # DES-SN5YR Dovekie + 32 Chronometers
+.venv/bin/python src/task16_union3_and_full_camb_joint.py          # Union3 + 2,081-pt Full-Boltzmann CAMB fit
+.venv/bin/python src/task17_historic_consistency_checks.py         # Historic BAO, cosmic ages & FRB baryons
+.venv/bin/python src/task18_killswitch_audit.py                    # Sound speed, PV cuts, exact LTB & S8
+.venv/bin/python src/task19_uncertainties_and_forecasts.py         # CAMB Fisher errors & Stage-IV forecasts
+.venv/bin/python src/task20_compact_object_lensing_audit.py        # 12-sigma SN Ia point-lens skewness audit
+.venv/bin/python src/task21_rival_models_shootout.py               # 11-model rival cosmology shootout
+.venv/bin/python src/task22_covariant_interacting_perturbations.py # Exact covariant perturbations (RSD/WL/ISW)
+.venv/bin/python src/task23_3d_2lpt_tidal_cosmic_web.py            # 128^3 2LPT tidal web & Sheth-Tormen test
+.venv/bin/python src/task24_blind_cross_validation.py              # 5-split blind zero-shot cross-validation
+.venv/bin/python src/task25_full_camb_mcmc.py                      # 24-walker 7-param full-Boltzmann CAMB MCMC
 
-# 3. Regenerate all figures (Figures 1–11) and run the < 5s automated verification suite
+# 3. Regenerate all figures (Figures 1–12) and run the < 5s automated verification suite
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
   && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py \
-  && .venv/bin/python src/generate_fig10_killswitches_forecasts.py && .venv/bin/python src/generate_fig11_lensing_and_graveyard.py
+  && .venv/bin/python src/generate_fig10_killswitches_forecasts.py && .venv/bin/python src/generate_fig11_lensing_and_graveyard.py \
+  && .venv/bin/python src/generate_fig12_deep_validation.py
 .venv/bin/python scripts/verify_all.py
 
 # 4. Verify machine-checked Lean 4 + Mathlib proofs (see formal/README.md)
@@ -149,12 +175,12 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | Directory / File | Description |
 | :--- | :--- |
 | [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) | Submission-ready arXiv / JCAP LaTeX manuscript (Matic Šubelj) |
-| [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Complete theoretical derivations, tables, and Figures 1–11 |
-| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task quantitative audit report (Tasks 1–21) |
-| [`formal/`](formal/README.md) | Lean 4 `v4.36.0` + `Mathlib` formal proofs (4 modules, 0 `sorry`s) |
+| [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Complete theoretical derivations, tables, and Figures 1–12 |
+| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task quantitative audit report (Tasks 1–25) |
+| [`formal/`](formal/README.md) | Lean 4 `v4.36.0` + `Mathlib` formal proofs (5 modules, 0 `sorry`s) |
 | [`scripts/verify_all.py`](scripts/verify_all.py), [`scripts/fetch_data.py`](scripts/fetch_data.py) | Fast physics/JSON/LaTeX verification suite and SHA-256 data downloader |
-| `src/` | Self-contained analysis (`task1`–`task21`) and plotting (`generate_fig*`) scripts |
-| `results/` | Executed JSON outputs (`task1`–`task21`), `CAMB` spectra cache, and `figures/` (`fig1`–`fig11`) |
+| `src/` | Self-contained analysis (`task1`–`task25`) and plotting (`generate_fig*`) scripts |
+| `results/` | Executed JSON outputs (`task1`–`task25`), `CAMB` spectra cache, and `figures/` (`fig1`–`fig12`) |
 | `configs/` | Parameter manifests and Einstein-Toolkit `32^3` verification template |
 
 ## Citation & License

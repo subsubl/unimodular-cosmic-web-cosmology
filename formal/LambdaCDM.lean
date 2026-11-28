@@ -2,3 +2,4 @@ import LambdaCDM.TimescapeIdentity
 import LambdaCDM.PSVDCCBH
 import LambdaCDM.GRTurnaroundLTB
 import LambdaCDM.RedshiftDrift
+import LambdaCDM.CovariantPerturbations

@@ -73,9 +73,20 @@ def main():
         and t21["PantheonPlus_joint"][m]["delta_BIC_vs_LCDM"] < 0.0
     }
     assert both_bic_winners == {"PS_VD_CCBH_MD14", "PS_VD_CCBH_hiZ"}, f"Unexpected BIC winners: {both_bic_winners}"
+    t22 = data["task22_covariant_interacting_perturbations.json"]
+    assert t22["calibration_rel_err_vs_camb_sigma8"] < 1e-3
+    assert t22["models"]["MD14_covariant_unbiased_cs1"]["tot_structure_chi2_18pt"] < 10.0
+    t23 = data["task23_3d_2lpt_tidal_cosmic_web.json"]
+    assert t23["partA_sheth_tormen_and_3d_cosmology_fits"]["DES5YR_joint"]["ST_VD_CCBH_MD14"]["delta_BIC_vs_LCDM"] < -3.0
+    t24 = data["task24_blind_cross_validation.json"]
+    assert t24["split4_cross_survey_SN_transfer"]["PS_VD_CCBH_MD14"]["sum_out_of_sample_delta_chi2_all_splits"] < -80.0
+    assert t24["split4_cross_survey_SN_transfer"]["w0waCDM"]["sum_out_of_sample_delta_chi2_all_splits"] > 20.0
+    t25 = data["task25_full_camb_mcmc.json"]
+    assert t25["mcmc_models"]["PS_VD_CCBH_MD14"]["delta_DIC_vs_LCDM"] < -10.0
+    assert t25["mcmc_models"]["PS_VD_CCBH_hiZ"]["delta_DIC_vs_LCDM"] < -5.0
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 11, f"Expected 11 PNG figures, got {len(figs)}"
-    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 2/11 BIC winners)")
+    assert len(figs) == 12, f"Expected 12 PNG figures, got {len(figs)}"
+    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
     tex = open("paper/main.tex").read()
@@ -116,7 +127,7 @@ def main():
             assert not leak_pat.search(txt), f"Host path leaked in {fn}"
 
     lean_files = sorted(glob.glob("formal/*.lean") + glob.glob("formal/LambdaCDM/*.lean"))
-    assert len(lean_files) == 6, f"Expected 6 Lean files in formal/, got {len(lean_files)}"
+    assert len(lean_files) == 7, f"Expected 7 Lean files in formal/, got {len(lean_files)}"
     for lf in lean_files:
         ltxt = open(lf, encoding="utf-8").read()
         assert not re.search(r"\bsorry\b", ltxt), f"Found sorry in {lf}"

@@ -1,0 +1,199 @@
+{
+  "partA_sheth_tormen_and_3d_cosmology_fits": {
+    "DES5YR_joint": {
+      "ST_VD_CCBH_MD14": {
+        "k_cosmo": 3,
+        "chi2_tot": 1653.963693913131,
+        "delta_chi2_vs_LCDM": -11.261,
+        "delta_BIC_vs_LCDM": -3.729,
+        "Om_m_early": 0.31152,
+        "sigma_0_ST": 1.29473,
+        "H0": 67.5014,
+        "M_vir_ST_Msun": 28321830988515.14
+      },
+      "ST_VD_CCBH_hiZ": {
+        "k_cosmo": 3,
+        "chi2_tot": 1655.4747237408392,
+        "delta_chi2_vs_LCDM": -9.75,
+        "delta_BIC_vs_LCDM": -2.218,
+        "Om_m_early": 0.31022,
+        "sigma_0_ST": 1.0535,
+        "H0": 67.4178,
+        "M_vir_ST_Msun": 81154655636008.53
+      },
+      "Sim3D_2LPT_MD14_2param": {
+        "k_cosmo": 2,
+        "chi2_tot": 1685.289415052496,
+        "delta_chi2_vs_LCDM": 20.065,
+        "delta_BIC_vs_LCDM": 20.065,
+        "Om_m_early": 0.33341,
+        "H0": 64.7738
+      },
+      "Sim3D_2LPT_hiZ_2param": {
+        "k_cosmo": 2,
+        "chi2_tot": 1722.9126699590267,
+        "delta_chi2_vs_LCDM": 57.688,
+        "delta_BIC_vs_LCDM": 57.688,
+        "Om_m_early": 0.34239,
+        "H0": 63.4846
+      }
+    },
+    "PantheonPlus_joint": {
+      "ST_VD_CCBH_MD14": {
+        "k_cosmo": 3,
+        "chi2_tot": -6200.057186924534,
+        "delta_chi2_vs_LCDM": -21.086,
+        "delta_BIC_vs_LCDM": -14.102,
+        "Om_m_early": 0.32356,
+        "sigma_0_ST": 1.60552,
+        "H0": 66.1137,
+        "M_vir_ST_Msun": 8419593335737.639
+      },
+      "ST_VD_CCBH_hiZ": {
+        "k_cosmo": 3,
+        "chi2_tot": -6196.222262850591,
+        "delta_chi2_vs_LCDM": -17.251,
+        "delta_BIC_vs_LCDM": -10.267,
+        "Om_m_early": 0.3208,
+        "sigma_0_ST": 1.30637,
+        "H0": 66.2067,
+        "M_vir_ST_Msun": 26993826232612.49
+      },
+      "Sim3D_2LPT_MD14_2param": {
+        "k_cosmo": 2,
+        "chi2_tot": -6193.534770704937,
+        "delta_chi2_vs_LCDM": -14.563,
+        "delta_BIC_vs_LCDM": -14.563,
+        "Om_m_early": 0.33615,
+        "H0": 64.6228
+      },
+      "Sim3D_2LPT_hiZ_2param": {
+        "k_cosmo": 2,
+        "chi2_tot": -6170.387532857277,
+        "delta_chi2_vs_LCDM": 8.584,
+        "delta_BIC_vs_LCDM": 8.584,
+        "Om_m_early": 0.34543,
+        "H0": 63.3314
+      }
+    }
+  },
+  "partB_3d_128cubed_2lpt_simulation": {
+    "N_grid": 128,
+    "N_cells": 2097152,
+    "L_box_Mpc_h": 256.0,
+    "R_smooth_Mpc_h": 3.6,
+    "sigma_patch_0_CAMB": 1.3591,
+    "n_realizations": 3,
+    "tweb_z0_mass_fractions": {
+      "void_frac": 0.1567,
+      "sheet_wall_frac": 0.5022,
+      "filament_frac": 0.3058,
+      "knot_group_frac": 0.0353
+    },
+    "z_snapshots": [
+      0.0,
+      0.1,
+      0.2,
+      0.35,
+      0.5,
+      0.7,
+      1.0,
+      1.3,
+      1.6,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      6.0,
+      10.0
+    ],
+    "f_vir_3D_2LPT_mean": [
+      0.31086,
+      0.2921,
+      0.27329,
+      0.2456,
+      0.21916,
+      0.18641,
+      0.1433,
+      0.10768,
+      0.07906,
+      0.05041,
+      0.02709,
+      0.01355,
+      0.00277,
+      4e-05,
+      0.0
+    ],
+    "f_vir_3D_2LPT_std": [
+      0.0007,
+      0.00066,
+      0.00064,
+      0.00073,
+      0.0008,
+      0.00073,
+      0.00064,
+      0.00035,
+      0.00025,
+      0.0002,
+      0.00022,
+      0.00017,
+      0.0002,
+      1e-05,
+      0.0
+    ],
+    "f_vir_PS_analytic_at_same_sigma": [
+      0.21477,
+      0.19147,
+      0.16868,
+      0.13656,
+      0.1079,
+      0.07602,
+      0.04174,
+      0.02103,
+      0.00974,
+      0.00307,
+      0.00059,
+      9e-05,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "f_vir_ST_ellipsoidal_at_same_sigma": [
+      0.17671,
+      0.16052,
+      0.14453,
+      0.12156,
+      0.10048,
+      0.07599,
+      0.04749,
+      0.028,
+      0.01559,
+      0.00655,
+      0.00193,
+      0.00049,
+      2e-05,
+      0.0,
+      0.0
+    ],
+    "k_eff_3D_2LPT_mean": [
+      2.06741,
+      2.12371,
+      2.18012,
+      2.26319,
+      2.34251,
+      2.44076,
+      2.5701,
+      2.67696,
+      2.76283,
+      2.84878,
+      2.91874,
+      2.95935,
+      2.99169,
+      2.99988,
+      3.0
+    ],
+    "rms_diff_3D_vs_ST": 0.0879,
+    "rms_diff_3D_vs_PS": 0.0785
+  },
+  "elapsed_s": 24.76
+}

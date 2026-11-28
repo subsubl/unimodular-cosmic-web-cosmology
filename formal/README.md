@@ -12,6 +12,7 @@ All toolchains, caches, and build artifacts live strictly inside this directory 
 | `LambdaCDM/PSVDCCBH.lean` | `k_eff_mem_Icc`, `w_bh_eq`, `w_bh_mem_Icc`, `null_energy_condition`, `virialized_host_decoupling`, `exact_flatness_closure`, `hiz_baryon_survival_gt_85pct` | Tasks 11–18 (`PS-VD-CCBH` NEC, virial decoupling, flatness & FRB baryon survival) |
 | `LambdaCDM/GRTurnaroundLTB.lean` | `hasDerivAt_R_ltb`, `hasDerivAt_t_ltb`, `Rdot_eq_ratio_derivs`, `ltb_hamiltonian_constraint`, `ltb_turnaround_decoupling`, `ltb_turnaround_overdensity`, `ltb_delta_ta_bounds` | Task 18 (Exact GR LTB spherical collapse Hamiltonian constraint & turnaround) |
 | `LambdaCDM/RedshiftDrift.lean` | `deltaV_eq_c_dt_zDot_div`, `deltaV_pos_iff`, `deltaV_eq_zero_iff` | Task 19B (ELT/ANDES Sandage–Loeb redshift-drift kinematics) |
+| `LambdaCDM/CovariantPerturbations.lean` | `covariant_bianchi_background_sum`, `unbiased_conversion_zero_sink`, `moWhiteBias_gt_one`, `halo_biased_sink_strict_damping`, `lpt_turnaround_jacobian_mem_Ioo` | Tasks 22–23 (Covariant interacting perturbation damping & 2LPT turnaround) |
 
 ## Verification
 

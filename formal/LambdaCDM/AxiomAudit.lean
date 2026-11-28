@@ -16,3 +16,6 @@ import LambdaCDM
 #print axioms LambdaCDM.GRTurnaroundLTB.ltb_delta_ta_bounds
 #print axioms LambdaCDM.RedshiftDrift.deltaV_pos_iff
 #print axioms LambdaCDM.RedshiftDrift.deltaV_eq_zero_iff
+#print axioms LambdaCDM.CovariantPerturbations.covariant_bianchi_background_sum
+#print axioms LambdaCDM.CovariantPerturbations.halo_biased_sink_strict_damping
+#print axioms LambdaCDM.CovariantPerturbations.lpt_turnaround_jacobian_mem_Ioo
