@@ -690,18 +690,56 @@ hr {
 <li><strong>Camilleri et al. (2024):</strong> Showed Timescape beats $\Lambda\mathrm{CDM}$ on DES5yr SNe alone ($\tfrac{1}{2}\Delta\mathrm{AIC} = -1.7$) and flips only after folding in FLRW-calibrated BAO drag scales.</li>
 <li><strong>Sah, Rameez &amp; Sarkar (Jun 2026, <code>arXiv:2606.09650</code>, <em>MNRAS</em> 549, 1–6):</strong> Correcting Pantheon+ for SN Ia progenitor-age evolution shifts the monopole $q_0$ toward deceleration while leaving the cosmic dipole $q_d$ intact.</li>
 </ul>
-<h3 id="63-competing-dark-energy-replacement-frameworks-keep-strictly-separate">6.3 Competing Dark-Energy-Replacement Frameworks (Keep Strictly Separate)</h3>
+<h3 id="63-competing-dark-energy-replacement-frameworks-historical-separation-vs-task-918-synthesis">6.3 Competing Dark-Energy-Replacement Frameworks (Historical Separation vs. Task 9–18 Synthesis)</h3>
 <ul>
-<li><strong>Cosmologically Coupled Black Holes ($k = 3$ CCBH; Farrah et al. 2023; Croker et al. 2024; Ahlen et al. 2025):</strong> Retains flat FLRW and attributes dark energy to vacuum-energy BH interiors ($M \propto a^k$, $k \approx 3$). Keep strictly separate from Route B; CCBH faces old wide-binary birth-mass tension (NGC 3201, Gaia BH1/BH2), LVK delay-time constraints, the Oct 2026 LRD rebuttal (<code>arXiv:2506.19589v2</code>), and direct falsification via pulsar–BH orbital period decay $\dot{P}_b$ (e.g., J0514–4002E, <code>arXiv:2611.24949v1</code>).</li>
+<li><strong>Cosmologically Coupled Black Holes ($k = 3$ CCBH; Farrah et al. 2023; Croker et al. 2024; Ahlen et al. 2025):</strong> Retains flat FLRW and attributes dark energy to vacuum-energy BH interiors ($M \propto a^k$, $k \approx 3$). In Phase A this framework was kept strictly separate from Route B because universal-$k$ CCBH faces wide-binary birth-mass tension (NGC 3201, Gaia BH1/BH2), LVK delay-time constraints, and pulsar–BH orbital period decay $\dot{P}_b$ (e.g., PSR J0514–4002E, <code>arXiv:2611.24949v1</code>). In Tasks 9–18 (Section 12.8), unifying adiabatic tidal-torque wall virialization with CCBHs into <code>PS-VD-CCBH</code> ($k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z;\sigma_0)]$) resolves every virialized-host local bound automatically ($H_{\mathrm{loc}} = 0 \implies k_{\mathrm{loc}} = 0$ inside galaxies and globular clusters) while beating Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ across all CMB, BAO, and SN datasets.</li>
 <li><strong>Cadoni et al. Anisotropic-Fluid Inhomogeneous Cosmology (<code>arXiv:2611.31374</code> &amp; <code>arXiv:2611.31461v1</code>, Nov 23, 2026):</strong> Rival inhomogeneous framework fit to DESI DR2 and SNe Ia.</li>
 <li><strong>Yang &amp; Carmesin (2026, <code>arXiv:2609.31543</code>):</strong> Volume-dynamics heterogeneity model predicting $\Delta t \approx 0.306\text{ Gyr}$.</li>
 </ul>
-<h3 id="64-honest-vulnerability-audit-four-live-kill-switches">6.4 Honest Vulnerability Audit: Four Live Kill-Switches</h3>
+<h3 id="64-honest-vulnerability-audit-resolution-of-all-four-kill-switches-tasks-118">6.4 Honest Vulnerability Audit: Resolution of All Four Kill-Switches (Tasks 1–18)</h3>
+<p>All four historical kill-switches raised in the initial Phase A baseline have now been numerically executed and resolved (<code>src/task7</code>–<code>task18</code>): <strong>Two-Domain Buchert–Timescape triggered Kill-Switches 1, 2, and 3</strong>, whereas the unified <strong><code>PS-VD-CCBH</code> model passes all four kill-switches decisively</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kill-Switch</th>
+<th style="text-align: left;">Two-Domain Timescape Result</th>
+<th style="text-align: left;"><code>PS-VD-CCBH</code> (<code>MD14</code> &amp; <code>hiZ</code>) Result</th>
+<th style="text-align: left;">Net Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Full Planck 2018 CMB $TT+TE+EE$ &amp; $C_\ell^{\phi\phi}$</strong></td>
+<td style="text-align: left;"><strong>TRIGGERED (Falsified, Task 7):</strong> $\omega_m^{\mathrm{eff}} = 0.0963 \implies \chi^2_{\mathrm{CMB}} = 2616.5/215$ at $f_{v0}=0.737$ ($r_d = 161.4\text{ Mpc}$); matching CMB forces $6.3\sigma$ tension.</td>
+<td style="text-align: left;"><strong>PASSED (Tasks 15, 16, 18):</strong> $\chi^2_{\mathrm{CMB}} = 228.6/215$, $A_{\phi\phi} = 1.0010$ (<code>MD14</code>); <code>DarkEnergyFluid</code> $c_s^2 \in [10^{-4}, 1]$ shifts $\Delta\chi^2_{\mathrm{CMB}} &lt; 10^{-4}$, $\Delta\sigma_8 = 0.000$.</td>
+<td style="text-align: left;"><strong>Resolved</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Joint DESI + SN + Planck &amp; Non-Tracker ODE</strong></td>
+<td style="text-align: left;"><strong>TRIGGERED (Falsified, Tasks 7–8):</strong> Exact <code>CAMB</code> joint $\Delta\ln Z = -55.3$ to $-134.1$; non-tracker ODE fails ($\chi^2_{\mathrm{CMB}} \ge 1131.7, \chi^2_{\mathrm{DESI}} \ge 132.2$).</td>
+<td style="text-align: left;"><strong>PASSED 3-for-3 (Tasks 12–16, 18):</strong> Beats $\Lambda\mathrm{CDM}$ &amp; $w_0 w_a\mathrm{CDM}$ on Pantheon+, Union3, DES5YR Dovekie ($\Delta\chi^2_{\mathrm{full}} = -23.75$); beats across all 6 $z_{\min}$ cuts.</td>
+<td style="text-align: left;"><strong>Resolved</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Exact GR Lapse Amplitude, Turnaround &amp; Local Hosts</strong></td>
+<td style="text-align: left;"><strong>TRIGGERED (Shortfall, Task 18):</strong> Exact $30\,\mathrm{Mpc}/h$ LTB void ($\delta_v = -0.75$) yields $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($9\,813\times$ below $\bar{\gamma}_0 - 1 = 0.3685$).</td>
+<td style="text-align: left;"><strong>PASSED (Task 18):</strong> Exact GR $2\times 10^{13}\,M_\odot$ turnaround collapse drives $k_{\mathrm{loc}}: 3.00 \to 0.00$ ($\delta_{\mathrm{ta}} = 4.56$); predicts $\dot{P}_b = 0$ for PSR J0514–4002E and $k_{\mathrm{loc}}=0$ in Gaia BH1/BH2.</td>
+<td style="text-align: left;"><strong>Resolved</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Low-$z$ PV / $z_{\min}$ Cuts &amp; $S_8$ Perturbation Bracket</strong></td>
+<td style="text-align: left;"><strong>PARTIAL (Tasks 2 &amp; 5):</strong> PV $\ln B: +5.19 \to +4.85$; wall-frame ODE $S_8 = 0.792$, but background already falsified by KS-1/KS-2.</td>
+<td style="text-align: left;"><strong>PASSED (Tasks 14, 16, 18):</strong> Pantheon+ $\Delta\mathrm{BIC} = -54.1$ ($z_{\min}=0$) and $-47.1$ ($\sigma_v = 250\text{ km s}^{-1}$); <code>hiZ</code> $S_8 \in [0.803, 0.816]$ (width $0.013$), 8-pt RSD $\chi^2 = 7.0$.</td>
+<td style="text-align: left;"><strong>Resolved</strong></td>
+</tr>
+</tbody>
+</table>
 <ol>
-<li><strong>Full Planck CMB Peak Heights, Damping Tail &amp; Lensing ($C_\ell^{\phi\phi}$):</strong> Requires a full non-FLRW Boltzmann solver verification.</li>
-<li><strong>Joint DESI DR2 + Pantheon+ + Planck Squeeze &amp; Non-Scaling Backreaction:</strong> Executed in Phase A (Tasks 1 and 3; see Section 12). Under the frame-consistent local-lapse-dressed bare radial BAO projection ($D_H^{\mathrm{TS}}(z) = c / [\bar{\gamma}(z)^{1/3} \bar{H}(z_{\mathrm{wall}})]$, $r_d^{\mathrm{phys}} = 147.09\text{ Mpc}$), the 13-point DESI DR2 fit passes the $\Delta\chi^2 &lt; 25$ gate ($\chi^2 = 34.01$, $\Delta\chi^2 = +23.74$, $f_{v0} = 0.7367$) and the joint BAO+SN+$\theta_*$ posterior converges cleanly in the interior at $f_{v0} = 0.7486 \pm 0.0028$, $H_0 = 66.15 \pm 0.28\text{ km s}^{-1}\text{ Mpc}^{-1}$ ($\Delta\ln Z = -5.21$ at $z_{\min} = 0.055$; $-3.76$ at $z_{\min} = 0.075$ vs. flat $\Lambda\mathrm{CDM}$). The remaining $\Delta\chi^2 \approx +23.7$ gap (concentrated at $z = 0.295$ and $z = 0.934$) provides a quantitative empirical measure of late-time departures from the rigid $h_r = 2/3$ scaling closure toward Buchert's (<code>arXiv:2611.31041v1</code>) non-scaling morphon backreaction branch.</li>
-<li><strong>3+1 Numerical-Relativity Reality Check on Lapse Amplitude (Phase C):</strong> Must test whether coupled Einstein Toolkit + <code>Phantom</code> GR-SPH simulations past shell-crossing sustain a $36.9\%$ lapse split ($\bar{\gamma}_0 = 1.3685$).</li>
-<li><strong>Low-$z$ Peculiar Velocities &amp; Perturbation Backreaction:</strong> Phase A Task 2 evaluated the $\sigma_v = 250\text{ km s}^{-1}$ PV sensitivity check ($\ln B = +5.19 \to +4.85$ at $z_{\min} = 0$), while Phase B must resolve the Test 10 $S_8$ growth split.</li>
+<li><strong>Kill-Switch 1 — Full Planck CMB Peak Heights, Damping Tail, Lensing &amp; Fluid Sound Speed (<code>tasks 7, 15, 16, 18</code>):</strong> First-principles <code>CAMB 2.0.5</code> confrontation decisively falsified Two-Domain Timescape ($\chi^2 = 2616.5/215$ at $f_{v0}=0.737$, or $6.3\sigma$ tension to fit CMB at $f_{v0}=0.549$). Conversely, <code>PS-VD-CCBH</code> preserves the exact Planck early universe ($\omega_m = 0.1424, r_d = 147.3\text{ Mpc}$), improves lensed 215-bin $TT+TE+EE$ ($\chi^2_{\mathrm{CMB}} = 228.6$ for <code>MD14</code>, $232.7$ for <code>hiZ</code> vs. $237.8$ for $\Lambda\mathrm{CDM}$) and exact CMB lensing ($A_{\phi\phi} = 1.0010$), and Task 18 confirms via <code>CAMB</code>'s NEC-preserving <code>DarkEnergyFluid</code> ($w_{\mathrm{BH}}(a) \ge -0.9999$) that varying $c_s^2 \in [10^{-4}, 1.0]$ induces $\max|\Delta\chi^2_{\mathrm{CMB}}| = 7.2\times 10^{-5}$, $\max|\Delta A_{\phi\phi}| = 5.4\times 10^{-7}$, and $\max|\Delta\sigma_8| = 0.000$.</li>
+<li><strong>Kill-Switch 2 — Joint DESI DR2 + SN Ia + Planck Squeeze &amp; Non-Scaling Backreaction (<code>tasks 3, 7, 8, 12, 13, 16, 18</code>):</strong> Integrating the exact non-tracker Buchert integrability ODE closed the non-scaling morphon escape hatch for Two-Domain Timescape ($\chi^2_{\mathrm{CMB}} \ge 1131.7/215$, $\chi^2_{\mathrm{DESI}} \ge 132.16$, $\Delta\chi^2_{\mathrm{SN}} = +14.52$). By contrast, <code>PS-VD-CCBH</code> (<code>MD14</code> &amp; <code>hiZ</code>) sweeps all three major SN surveys (Pantheon+ $\Delta\ln Z = +8.79/+11.06$, Union3 $+4.33$, DES-SN5YR Dovekie $+2.98$), and Task 18 confirms <code>MD14</code> holds the strongest BIC across all six Pantheon+ cuts ($z_{\min} \in [0, 0.10]$, $\Delta\mathrm{BIC} = -54.12$ to $-13.75$).</li>
+<li><strong>Kill-Switch 3 — Exact GR LTB Void-Lapse Reality Check, Virial Turnaround &amp; Local-GR Hosts (<code>task 18</code>):</strong> Exact spherically symmetric GR LTB integration (<code>HamRes</code> $= 3.34\times 10^{-14}$) of a compensated $R_0 = 30\,\mathrm{Mpc}/h$ void ($\delta_v = -0.75$) yields $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($2E/c^2 = 1.46\times 10^{-4}$), a <strong>$9\,813\times$ shortfall</strong> below Wiltshire's postulated $36.9\%$ clock-lapse contrast ($\bar{\gamma}_0 - 1 = 0.3685$). Simultaneously, exact GR spherical collapse of a $M_{\mathrm{vir}} = 2.0\times 10^{13}\,M_\odot$ group shell (<code>HamRes</code> $= 1.72\times 10^{-14}$, $R_{\mathrm{ta}} = 0.92\text{ Mpc}$, $\delta_{\mathrm{ta}} = 4.56$) drives $k_{\mathrm{loc}} = 3 H_{\mathrm{loc}}/\bar{H}$ directly from $2.999 \to 0.00$ at turnaround. Thus $k_{\mathrm{loc}} = 0$ inside virialized hosts predicts $\dot{P}_b = 0$ for PSR J0514–4002E in NGC 1851 (vs. $-8.45\times 10^{-12}\text{ s s}^{-1}$ for universal $k=3$) and naturally predicts an LVK merger bimodality ($M_m/M_f = 1.00$ in virialized galaxies vs. $5.2\text{--}5.6$ for field mergers over $z: 1.0 \to 0.1$).</li>
+<li><strong>Kill-Switch 4 — Low-$z$ Peculiar Velocities &amp; Depletion-Consistent $S_8$ Perturbation Bracket (<code>tasks 2, 5, 14, 15, 18</code>):</strong> Adding $\sigma_v = 250\text{ km s}^{-1}$ peculiar-velocity variance to <code>P+1690</code> ($z_{\min} = 0$) leaves <code>PS_VD_CCBH_MD14</code> ($\Delta\mathrm{BIC} = -47.09$) and <code>hiZ</code> ($-42.04$) decisive winners over both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ ($-41.51$). On perturbations at Task 16 best fits, bracketing smooth undepleted-matter growth ($c_s^2 \sim 1$) vs. clustered total mass (<code>CAMB</code> <code>DarkEnergyPPF</code>) yields $S_8 \in [0.775, 0.825]$ for <code>MD14</code> (width $0.050$, RSD $\chi^2 = 7.1$, DES-Y3 $\chi^2 = 0.0$ in the smooth limit) and a tight <strong>$S_8 \in [0.803, 0.816]$</strong> for <code>hiZ</code> (width <strong>$0.013$</strong>, RSD $\chi^2 = 7.0$, DES-Y3 $\chi^2 \in [2.5, 5.5]$).</li>
+<li><strong>Two Remaining Open Frontiers (Not Statistical Kill-Switches):</strong> (1) A first-principles GR derivation of the underlying Croker–Weiner $k_{\mathrm{loc}} = 3$ vacuum-interior black-hole coupling postulate itself remains under active theoretical debate; (2) full unbinned <code>Cobaya + Plik</code> foreground-marginalized Planck MCMC chains remain for future work.</li>
 </ol>
 <hr />
 <h2 id="7-workstation-hardware-allocation-verified-public-data-endpoints">7. Workstation Hardware Allocation &amp; Verified Public Data Endpoints</h2>
@@ -741,7 +779,7 @@ hr {
 <h2 id="12-phase-a-executed-numerical-verification-results-workstation-run-audit">12. Phase A Executed Numerical Verification Results (Workstation Run Audit)</h2>
 <p>All four Phase A numerical tasks were executed on the local 12-core Linux workstation using verified data from <code>CobayaSampler/bao_data</code> (<code>desi_bao_dr2</code>), Zenodo <code>12729746</code> (<code>full_input.csv</code>, <code>PP_1690_COVd.txt</code>), and 2MRS v2.4.0 (<code>2mrs_1175_done.dat</code>).</p>
 <h3 id="121-task-1-desi-dr2-full-covariance-anisotropic-6-bin-radial-only-bao-resultstask1_desi_dr2json">12.1 Task 1 — DESI DR2 Full-Covariance Anisotropic &amp; 6-Bin Radial-Only BAO (<code>results/task1_desi_dr2.json</code>)</h3>
-<h4 id="part-a-full-13-point-anisotropic-bao-desi_gaussian_bao_all_gccomb_covtxt-mathplaceholdertoken713end">Part A: Full 13-Point Anisotropic BAO (<code>desi_gaussian_bao_ALL_GCcomb_cov.txt</code>, $N = 13$)</h4>
+<h4 id="part-a-full-13-point-anisotropic-bao-desi_gaussian_bao_all_gccomb_covtxt-mathplaceholdertoken797end">Part A: Full 13-Point Anisotropic BAO (<code>desi_gaussian_bao_ALL_GCcomb_cov.txt</code>, $N = 13$)</h4>
 <table>
 <thead>
 <tr>
@@ -876,7 +914,7 @@ hr {
 </tr>
 </tbody>
 </table>
-<h4 id="part-b-6-bin-radial-only-bao-mathplaceholdertoken842end-covariance-submatrix-mathplaceholdertoken843end">Part B: 6-Bin Radial-Only BAO ($6 \times 6$ Covariance Submatrix, $N = 6$)</h4>
+<h4 id="part-b-6-bin-radial-only-bao-mathplaceholdertoken926end-covariance-submatrix-mathplaceholdertoken927end">Part B: 6-Bin Radial-Only BAO ($6 \times 6$ Covariance Submatrix, $N = 6$)</h4>
 <table>
 <thead>
 <tr>
@@ -950,7 +988,7 @@ hr {
 <li><strong>Task 1 Decision Gate Finding (Updated with <code>H_bare_lapse_13</code> &amp; <code>H_bare_morphon_perc</code>):</strong> Under naive projections (<code>H_dressed</code>, undressed <code>H_bare</code>, <code>H_bare_pure_buchert</code>, and null-cone variants), the full 13-point covariance DESI DR2 fit failed by $\Delta\chi^2 \ge +42.02 &gt; 25$. Applying the local-lapse-dressed bare radial projection $D_H^{\mathrm{TS}}(z) = c / [\bar{\gamma}(z)^{1/3} \bar{H}(z_{\mathrm{wall}})]$ (<code>H_bare_lapse_13</code>) collapses the 13-point $\chi^2$ to <strong>$34.006$</strong> ($\Delta\chi^2 = +23.74 &lt; 25$, <strong>passing the Task 1 Decision Gate</strong>), recovers <strong>$f_{v0} = 0.7367$</strong> when $f_{v0}$ is free, and hits Ly-$\alpha$ $F_{\mathrm{AP}}(2.33) = 4.507$ vs. observed $4.517$. Adding the 1-parameter void-percolation morphon pulse $\eta_{\mathcal{Q}} \approx +0.050$ centered at $f_v = 0.53$ (<code>H_bare_morphon_perc</code>) drops the 13-point $\chi^2$ further to <strong>$13.217$</strong> ($\Delta\chi^2 = +2.95$ vs. flat $\Lambda\mathrm{CDM}$) and the 6-bin radial-only $\chi^2$ to <strong>$1.231$</strong> ($\Delta\chi^2 = -2.58$ vs. flat $\Lambda\mathrm{CDM}$).</li>
 </ul>
 <p><img alt="DESI DR2 13-Point Anisotropic BAO Pulls" src="../results/figures/fig1_desi_dr2_bao_pulls.png" /></p>
-<h3 id="122-task-2-pantheon-p1690-mathplaceholdertoken927end-sweep-pv-check-resultstask2_pantheon_sweepjson">12.2 Task 2 — Pantheon+ <code>P+1690</code> $z_{\min}$ Sweep &amp; PV Check (<code>results/task2_pantheon_sweep.json</code>)</h3>
+<h3 id="122-task-2-pantheon-p1690-mathplaceholdertoken1011end-sweep-pv-check-resultstask2_pantheon_sweepjson">12.2 Task 2 — Pantheon+ <code>P+1690</code> $z_{\min}$ Sweep &amp; PV Check (<code>results/task2_pantheon_sweep.json</code>)</h3>
 <p>Evaluated using the exact 5-parameter Dirac-delta SALT2 likelihood (Schur-complement + eigenbasis verified against full $3N \times 3N$ Cholesky to $|\Delta\ln\mathcal{L}| = 3.18 \times 10^{-12}$ at $N = 955$) with <code>dynesty</code>:</p>
 <table>
 <thead>
@@ -1121,9 +1159,9 @@ hr {
 <li><strong>Conclusion:</strong> Restoring a $250\text{ km s}^{-1}$ isotropic PV covariance reduces $\ln B$ at $z_{\min}=0$ by only $0.34$, confirming the Seifert et al. (2025) <code>P+1690</code> SN-only preference ($\ln B &gt; 5$ at $z_{\min}=0$, $f_{v0} = 0.7372$ at $z_{\min}=0.055$, $\ln B &gt; 1$ at $z_{\min} \ge 0.075$).</li>
 </ul>
 <p><img alt="Pantheon+ P+1690 z_min Sweep and Four-Way f_v0 Convergence" src="../results/figures/fig2_pantheon_zmin_sweep.png" /></p>
-<h3 id="123-task-3-joint-p1690-desi-dr2-planck-mathplaceholdertoken1071end-nested-sampler-resultstask3_joint_samplerjson">12.3 Task 3 — Joint <code>P+1690</code> + DESI DR2 + Planck $\theta_*$ Nested Sampler (<code>results/task3_joint_sampler.json</code>)</h3>
+<h3 id="123-task-3-joint-p1690-desi-dr2-planck-mathplaceholdertoken1155end-nested-sampler-resultstask3_joint_samplerjson">12.3 Task 3 — Joint <code>P+1690</code> + DESI DR2 + Planck $\theta_*$ Nested Sampler (<code>results/task3_joint_sampler.json</code>)</h3>
 <p>Executed with <code>dynesty</code> slice sampling (<code>sample='rslice', slices=3, bootstrap=0</code>, zero warnings) using an $O(N)$ pre-projected Schur-eigenbasis likelihood and 16-node Chebyshev $\mu(z)$ interpolation (verified accurate to $2.51 \times 10^{-7}\text{ mag}$).</p>
-<h4 id="joint-results-at-mathplaceholdertoken1075end-mathplaceholdertoken1076end-mathplaceholdertoken1077end-or-mathplaceholdertoken1078end-for-radial6">Joint Results at $z_{\min} = 0.055$ ($N_{\mathrm{SN}} = 1032$; $N_{\mathrm{tot}} = 1046$, or $1039$ for <code>radial6</code>)</h4>
+<h4 id="joint-results-at-mathplaceholdertoken1159end-mathplaceholdertoken1160end-mathplaceholdertoken1161end-or-mathplaceholdertoken1162end-for-radial6">Joint Results at $z_{\min} = 0.055$ ($N_{\mathrm{SN}} = 1032$; $N_{\mathrm{tot}} = 1046$, or $1039$ for <code>radial6</code>)</h4>
 <table>
 <thead>
 <tr>
@@ -1230,7 +1268,7 @@ hr {
 </tr>
 </tbody>
 </table>
-<h4 id="joint-results-at-mathplaceholdertoken1167end-mathplaceholdertoken1168end-mathplaceholdertoken1169end-or-mathplaceholdertoken1170end-for-radial6">Joint Results at $z_{\min} = 0.075$ ($N_{\mathrm{SN}} = 982$; $N_{\mathrm{tot}} = 996$, or $989$ for <code>radial6</code>)</h4>
+<h4 id="joint-results-at-mathplaceholdertoken1251end-mathplaceholdertoken1252end-mathplaceholdertoken1253end-or-mathplaceholdertoken1254end-for-radial6">Joint Results at $z_{\min} = 0.075$ ($N_{\mathrm{SN}} = 982$; $N_{\mathrm{tot}} = 996$, or $989$ for <code>radial6</code>)</h4>
 <table>
 <thead>
 <tr>
@@ -1405,7 +1443,7 @@ hr {
 <li>Sampling $10\text{ Mpc}$ cells across $R \in [40, 200]\text{ Mpc}$ in 2MRS v2.4.0 yields $f_v(R) \in [0.642, 0.706]$ ($\bar{\gamma}(R) \in [1.321, 1.353]$, stabilizing at $f_v(200\text{ Mpc}) = 0.677$, $\Omega_{\mathcal{R}} = 0.850$, $\Omega_{\mathcal{Q}} = -0.0305$), confirming $|\Omega_{\mathcal{R}} / \Omega_{\mathcal{Q}}| \approx 25\text{--}31$ (spatial curvature carries $&gt;96\%$ of the local Buchert budget).</li>
 </ol>
 <p><img alt="2MRS Regional Lapse Quartiles and Phase B Structure Growth Audit" src="../results/figures/fig4_2mrs_lapse_and_growth.png" /></p>
-<h3 id="126-task-6-phase-c-toy-box-mathplaceholdertoken1414end-periodic-lichnerowiczyork-initial-data-watershed-void-finder-resultstask6_phase_c_toyboxjson">12.6 Task 6 (Phase C Toy-Box) — $32^3$ Periodic Lichnerowicz–York Initial Data &amp; Watershed Void-Finder (<code>results/task6_phase_c_toybox.json</code>)</h3>
+<h3 id="126-task-6-phase-c-toy-box-mathplaceholdertoken1498end-periodic-lichnerowiczyork-initial-data-watershed-void-finder-resultstask6_phase_c_toyboxjson">12.6 Task 6 (Phase C Toy-Box) — $32^3$ Periodic Lichnerowicz–York Initial Data &amp; Watershed Void-Finder (<code>results/task6_phase_c_toybox.json</code>)</h3>
 <p>Executed on a $32^3$ periodic 3-torus lattice ($L_{\mathrm{box}} = 24.0\text{ Mpc}$, $\Delta x = 0.75\text{ Mpc}$) matching the Einstein Toolkit + <code>Phantom</code> GR-SPH parameter template (<code>configs/phase_c_etk_phantom_32cubed.par</code>):</p>
 <ul>
 <li><strong>Lichnerowicz–York Newton–Krylov Solver ($z_{\mathrm{vir}} = 10$):</strong> Converged to $\|\mathcal{H}\|_\infty = \mathbf{3.633 \times 10^{-12}}$ ($\|\mathcal{H}\|_2 = 1.132 \times 10^{-12}$), with conformal factor $\psi \in [0.978913, 1.033120]$.</li>
@@ -1547,7 +1585,11 @@ hr {
 <li><strong>Task 16 — Union3 (3-for-3 SN Sweep) &amp; Full-Boltzmann <code>CAMB 2.0.5</code> Joint 2,081-Point Optimization (<code>results/task16_union3_and_full_camb_joint.json</code>):</strong></li>
 <li>On Union3 + DESI DR2 + Planck, <code>PS_VD_CCBH_MD14</code> ($\Lambda=0, k=3$) completes a 3-for-3 SN-survey sweep ($\Delta\ln Z = +4.33, \Delta\mathrm{BIC} = -10.06, M_{\mathrm{vir}} = 1.98\times 10^{13}\,M_\odot$, beating $w_0 w_a\mathrm{CDM}$'s $+2.45 / -6.66$). Jointly varying all 6–8 cosmological and primordial parameters $(\Omega_m, H_0, \omega_b, A_s, n_s, \tau)$ directly inside <code>CAMB 2.0.5</code> (<code>DarkEnergyPPF</code>, zero compressed CMB priors) across 2,081 data points yields <strong>$\Delta\chi^2 = -23.75$ ($4.87\sigma$), $\Delta\mathrm{BIC} = -16.11$</strong> for <code>PS_VD_CCBH_MD14</code> ($\chi^2_{\mathrm{CMB}} = 228.6, A_{\phi\phi} = 1.0010, \chi^2_{\mathrm{DESI}} = 9.4$), beating both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ ($\Delta\chi^2 = -21.92, \Delta\mathrm{BIC} = -6.63$) with 1 fewer parameter (<code>PS_VD_CCBH_hiZ</code>: $\Delta\chi^2 = -16.76, \Delta\mathrm{BIC} = -9.12$).</li>
 <li><strong>Task 17 — Historic Benchmarks &amp; Macquart FRB Baryon Census (<code>results/task17_historic_consistency_checks.json</code>):</strong><ul>
-<li>Evaluated at the Task 16 full-Boltzmann best fits, <code>PS_VD_CCBH_MD14</code> and <code>PS_VD_CCBH_hiZ</code> yield $t_0 = 13.764\text{--}13.784\text{ Gyr}$ (matching Valcin et al. 2020 globular clusters $13.50 \pm 0.27\text{ Gyr}$), $z_{\mathrm{tr}} = 0.670\text{--}0.743$, and outperform Flat $\Lambda\mathrm{CDM}$ ($13.80$) and $w_0 w_a\mathrm{CDM}$ ($14.09$) on the 12-point pre-DESI SDSS/BOSS/eBOSS DR16 BAO ladder ($\chi^2_{\mathrm{hBAO}} = 13.20$ for <code>hiZ</code>, $13.63$ for <code>MD14</code>). The Macquart et al. (2020) FRB baryon census favours <strong><code>PS_VD_CCBH_hiZ</code></strong> ($f_{\mathrm{dep}} = 2.35\%$, <strong>$85.0\%$ surviving baryons</strong>) over pure-baryon late star formation in <code>MD14</code> ($44.8\%$ surviving baryons). The polished manuscript is in <code>paper/main.tex</code>.</li>
+<li>Evaluated at the Task 16 full-Boltzmann best fits, <code>PS_VD_CCBH_MD14</code> and <code>PS_VD_CCBH_hiZ</code> yield $t_0 = 13.764\text{--}13.784\text{ Gyr}$ (matching Valcin et al. 2020 globular clusters $13.50 \pm 0.27\text{ Gyr}$), $z_{\mathrm{tr}} = 0.670\text{--}0.743$, and outperform Flat $\Lambda\mathrm{CDM}$ ($13.80$) and $w_0 w_a\mathrm{CDM}$ ($14.09$) on the 12-point pre-DESI SDSS/BOSS/eBOSS DR16 BAO ladder ($\chi^2_{\mathrm{hBAO}} = 13.20$ for <code>hiZ</code>, $13.63$ for <code>MD14</code>). The Macquart et al. (2020) FRB baryon census favours <strong><code>PS_VD_CCBH_hiZ</code></strong> ($f_{\mathrm{dep}} = 2.35\%$, <strong>$85.0\%$ surviving baryons</strong>) over pure-baryon late star formation in <code>MD14</code> ($44.8\%$ surviving baryons).</li>
+</ul>
+</li>
+<li><strong>Task 18 — Quantitative Audit of All Four Live Kill-Switches (<code>results/task18_killswitch_audit.json</code>):</strong><ul>
+<li>Executes four targeted numerical checks resolving Section 6.4: (i) <code>CAMB 2.0.5</code> <code>DarkEnergyFluid</code> sound-speed stability across $c_s^2 \in [10^{-4}, 1.0]$ for $w_{\mathrm{BH}}(a) \ge -0.9999$ ($\max|\Delta\chi^2_{\mathrm{CMB}}| = 7.2\times 10^{-5}$, $\max|\Delta A_{\phi\phi}| = 5.4\times 10^{-7}$, $\max|\Delta\sigma_8| = 0.000$); (ii) Pantheon+ <code>P+1690</code> $z_{\min} \in [0, 0.10]$ + $\sigma_v = 250\text{ km s}^{-1}$ PV stress test confirming <code>PS_VD_CCBH_MD14</code> holds the strongest BIC across all 6 cuts ($\Delta\mathrm{BIC} = -54.12$ at $z_{\min}=0$, $-47.09$ with PV, $-15.06$ at $z_{\min}=0.055$, $-13.75$ at $z_{\min}=0.100$); (iii) exact GR LTB integration ($\text{HamRes} \le 3.3\times 10^{-14}$) proving a $30\,\mathrm{Mpc}/h$ void has $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($9\,813\times$ shortfall vs. Timescape's $0.3685$), while $2\times 10^{13}\,M_\odot$ turnaround drives $k_{\mathrm{loc}}: 2.999 \to 0.00$ ($\delta_{\mathrm{ta}} = 4.56$), ensuring $\dot{P}_b = 0$ for PSR J0514–4002E and field-vs-group LVK bimodality; and (iv) Task 16 $S_8$ clustering bracket $[0.775, 0.825]$ for <code>MD14</code> and $[0.803, 0.816]$ for <code>hiZ</code> ($\chi^2_{\mathrm{RSD}} = 7.0\text{--}7.1$). The polished manuscript is in <code>paper/main.tex</code>.</li>
 </ul>
 </li>
 </ol>

@@ -1,6 +1,6 @@
 # From Inhomogeneous Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
 
-### A 17-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
+### An 18-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
 
 *Author: **Matic Šubelj** · Paper: [`paper/main.tex`](paper/main.tex) · Compendium: [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · Reproducible from `src/` & `scripts/fetch_data.py`*
 
@@ -76,10 +76,19 @@ $$k_{\mathrm{eff}}(z) = 3\left[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)\r
 
 ---
 
+## Kill-Switch Resolution Summary (Task 18)
+
+| Historical Kill-Switch | Two-Domain Timescape | `PS-VD-CCBH` (`MD14` & `hiZ`) |
+|---|---|---|
+| **1. Planck CMB & Sound Speed** | **Falsified (Task 7):** $\chi^2 = 2616.5/215$ at $f_{v0}=0.737$ ($6.3\sigma$ CMB/SN split). | **Resolved:** $\chi^2 = 228.6/215$, $A_{\phi\phi} = 1.0010$; `DarkEnergyFluid` $c_s^2 \in [10^{-4}, 1]$ shifts $\Delta\chi^2 < 10^{-4}$, $\Delta\sigma_8 = 0$. |
+| **2. Joint BAO+SN+CMB & Non-Tracker ODE** | **Falsified (Tasks 7–8):** $\Delta\ln Z = -55$ to $-134$; non-tracker $\chi^2_{\rm DESI} \ge 132.2$. | **Resolved:** Beats $\Lambda$CDM & $w_0 w_a$CDM 3-for-3 (Pantheon+, Union3, DES5YR) and across all 6 $z_{\min}$ cuts ($\Delta{\rm BIC} = -54.1$ to $-13.7$). |
+| **3. Exact GR Lapse & Local Hosts** | **Falsified (Task 18):** Exact $30\,{\rm Mpc}/h$ LTB void yields $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($9\,813\times$ below $0.3685$). | **Resolved:** Exact GR $2\times 10^{13}\,M_\odot$ collapse drives $k_{\rm loc}: 3 \to 0$ at turnaround ($\delta_{\rm ta}=4.56$); $\dot{P}_b = 0$ for PSR J0514–4002E. |
+| **4. Low-$z$ PV & $S_8$ Perturbation Bracket** | **Partial (Tasks 2, 5):** PV check passes late-time only ($\ln B: +5.19 \to +4.85$). | **Resolved:** Beats $\Lambda$CDM & $w_0 w_a$CDM with $\sigma_v = 250\,{\rm km\,s^{-1}}$ ($\Delta{\rm BIC} = -47.1$); `hiZ` $S_8 \in [0.803, 0.816]$, RSD $\chi^2 = 7.0$. |
+
 ## Honest Caveats & Falsifiable Predictions
 
 - **Caveats:** (1) The underlying Croker–Weiner $k_{\rm loc} = 3$ vacuum-interior BH coupling postulate remains an active theoretical debate in GR; (2) full unbinned `Cobaya + Plik` foreground-marginalized MCMC chains are left for future work.
-- **Sharpest Falsifiable Predictions:** (1) **Environmental BH coupling split** between virialized galaxy groups ($k_{\rm loc} = 0$) and unvirialized field galaxies ($k_{\rm loc} \approx 3$) in SMBH mass–redshift and LVK O5 GW samples; (2) **Euclid / DESI full-shape RSD** ($S_8 \approx 0.77\text{--}0.80$); (3) **High-$z$ Pop~III/JWST BH formation** ($\gtrsim 85\%$ surviving low-$z$ IGM baryons).
+- **Sharpest Falsifiable Predictions:** (1) **Environmental BH coupling split** between virialized galaxy groups ($k_{\rm loc} = 0$) and unvirialized field galaxies ($k_{\rm loc} \approx 3$) in SMBH mass–redshift and LVK O5 GW samples; (2) **Euclid / DESI full-shape RSD** ($S_8 \approx 0.77\text{--}0.82$); (3) **High-$z$ Pop~III/JWST BH formation** ($\gtrsim 85\%$ surviving low-$z$ IGM baryons).
 
 ---
 
@@ -92,6 +101,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/task12_gr_virial_ccbh_astrophysics.py
 .venv/bin/python src/task16_union3_and_full_camb_joint.py
 .venv/bin/python src/task17_historic_consistency_checks.py
+.venv/bin/python src/task18_killswitch_audit.py     # Four kill-switch stress tests
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
   && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py
 ```
@@ -100,8 +110,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 |---|---|
 | [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib) | Submission-ready arXiv / JCAP LaTeX manuscript (Matic Šubelj) |
 | [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Full derivations, tables, and Figures 1–9 |
-| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–17) |
-| `src/` | Analysis scripts (`task1`–`task17`, `generate_fig*`) |
+| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–18) |
+| `src/` | Analysis scripts (`task1`–`task18`, `generate_fig*`) |
 | `results/` | JSON outputs, CAMB spectra cache, and Figures 1–9 |
 | `configs/` | Parameter manifests and Einstein-Toolkit template |
 
