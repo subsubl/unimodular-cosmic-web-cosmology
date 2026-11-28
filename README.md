@@ -1,6 +1,6 @@
 # From Inhomogeneous Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
 
-### A 19-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
+### A 20-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
 
 *Author: **Matic Šubelj** · Paper: [`paper/main.tex`](paper/main.tex) · Compendium: [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · Reproducible from `src/` & `scripts/fetch_data.py`*
 
@@ -90,8 +90,11 @@ $$k_{\mathrm{eff}}(z) = 3\left[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)\r
 
 ## Honest Caveats & Falsifiable Predictions
 
-- **Caveats:** (1) The underlying Croker–Weiner $k_{\rm loc} = 3$ vacuum-interior BH coupling postulate remains an active theoretical debate in GR; (2) full unbinned `Cobaya + Plik` foreground-marginalized MCMC chains are left for future work.
-- **Sharpest Falsifiable Predictions:** (1) **Environmental BH coupling split** between virialized galaxy groups ($k_{\rm loc} = 0$) and unvirialized field galaxies ($k_{\rm loc} \approx 3$) in SMBH mass–redshift and LVK O5 GW samples; (2) **Euclid / DESI full-shape RSD** ($S_8 \approx 0.77\text{--}0.82$); (3) **High-$z$ Pop~III/JWST BH formation** ($\gtrsim 85\%$ surviving low-$z$ IGM baryons).
+- **Caveats (Crucial Scientific Constraints):**
+  1. **Point-Mass SN Ia Lensing Exclusion (`task20_compact_object_lensing_audit.py`, $12\sigma$):** Locking $\Omega_{\rm BH,0} \approx 0.70$ into discrete point-mass compact objects above the SN Ia finite-source cutoff ($M_{\rm crit} = 9.99\times 10^{-4}\,M_\odot$) produces an optical depth $\tau_{\rm Ein}(z=1) = 0.055\text{--}0.059$ ($86\text{--}91\%$ of full PBH dark matter). Against DES-SN5YR Dovekie ($1\,619$ SNe) + Pantheon+ ($1\,032$ SNe), point-mass CCBHs are excluded at **$\Delta\chi^2 = +147.38$ ($12.1\sigma$, $\alpha_{\rm compact} < 0.13$)** for `MD14` and **$\Delta\chi^2 = +141.37$ ($11.9\sigma$, $\alpha_{\rm compact} < 0.14$)** for `hiZ` (matching the PBH calibration bound $f_{\rm PBH} < 0.13$). While filament X-ray accretion stays $< 0.01\%$ of the CXB, stellar-mass/IMBH astrophysical black holes cannot supply cosmic acceleration as point lenses—restricting physical carriers to $M \ll 10^{-3}\,M_\odot$ or a smooth/extended vacuum-condensate medium.
+  2. The underlying Croker–Weiner $k_{\rm loc} = 3$ vacuum-interior BH coupling postulate remains an active theoretical debate in GR.
+  3. Full unbinned `Cobaya + Plik` foreground-marginalized MCMC chains are left for future work.
+- **Sharpest Falsifiable Predictions:** (1) **Environmental BH coupling split** between virialized galaxy groups ($k_{\rm loc} = 0$) and unvirialized field galaxies ($k_{\rm loc} \approx 3$) in SMBH mass–redshift and LVK O5 GW samples; (2) **Euclid / DESI full-shape RSD & expansion** ($\max|\Delta H/H_{\Lambda\rm CDM}| \approx 1.0\text{--}1.4\%$ at $z\approx 0.4$, $S_8 \approx 0.77\text{--}0.82$); (3) **High-$z$ Pop~III/JWST BH formation** ($\gtrsim 85\%$ surviving low-$z$ IGM baryons).
 
 ---
 
@@ -106,6 +109,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/task17_historic_consistency_checks.py
 .venv/bin/python src/task18_killswitch_audit.py     # Four kill-switch stress tests
 .venv/bin/python src/task19_uncertainties_and_forecasts.py
+.venv/bin/python src/task20_compact_object_lensing_audit.py  # SN lensing skewness & CXB test
 .venv/bin/python scripts/verify_all.py              # Fast physics, JSON & LaTeX self-test
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
   && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py \
@@ -118,10 +122,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 |---|---|
 | [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib) | Submission-ready arXiv / JCAP LaTeX manuscript (Matic Šubelj) |
 | [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Full derivations, tables, and Figures 1–10 |
-| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–19) |
+| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–20) |
 | [`scripts/verify_all.py`](scripts/verify_all.py) | Automated physics, numerical consistency & hygiene suite |
 | [`formal/`](formal/README.md) | Machine-checked Lean 4 `v4.36.0` + Mathlib proofs (0 `sorry`s, standard axioms only) |
-| `src/` | Analysis scripts (`task1`–`task19`, `generate_fig*`) |
+| `src/` | Analysis scripts (`task1`–`task20`, `generate_fig*`) |
 | `results/` | JSON outputs, CAMB spectra cache, and Figures 1–10 |
 | `configs/` | Parameter manifests and Einstein-Toolkit template |
 
