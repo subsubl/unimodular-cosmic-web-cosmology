@@ -64,7 +64,18 @@ def main():
     t18 = data["task18_killswitch_audit.json"]
     assert t18["ks3_exact_gr_ltb_and_local"]["ltb_void_30Mpch"]["hamiltonian_constraint_max_rel_err"] < 1e-12
     assert t18["ks3_exact_gr_ltb_and_local"]["ltb_turnaround_2e13Msun"]["hamiltonian_constraint_max_rel_err"] < 1e-12
-    print(f"  [OK] {len(json_files)} JSON outputs parsed cleanly (0 NaN/Inf, LTB HamRes < 1e-12)")
+    t20 = data["task20_compact_object_lensing_audit.json"]
+    assert t20["part20c_sn_lensing_audit"]["PS_VD_CCBH_MD14"]["trimmed_0p8mag"]["Combined"]["scan"][-1]["delta_chi2"] > 140.0
+    t21 = data["task21_rival_models_shootout.json"]
+    both_bic_winners = {
+        m for m in t21["DES5YR_joint"]
+        if t21["DES5YR_joint"][m]["delta_BIC_vs_LCDM"] < 0.0
+        and t21["PantheonPlus_joint"][m]["delta_BIC_vs_LCDM"] < 0.0
+    }
+    assert both_bic_winners == {"PS_VD_CCBH_MD14", "PS_VD_CCBH_hiZ"}, f"Unexpected BIC winners: {both_bic_winners}"
+    figs = sorted(glob.glob("results/figures/fig*.png"))
+    assert len(figs) == 11, f"Expected 11 PNG figures, got {len(figs)}"
+    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 2/11 BIC winners)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
     tex = open("paper/main.tex").read()

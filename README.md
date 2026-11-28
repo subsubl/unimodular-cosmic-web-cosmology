@@ -1,134 +1,162 @@
-# From Inhomogeneous Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
+# From Two-Domain Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
 
-### A 20-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
+**A 21-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Astrophysical Bounds**
 
-*Author: **Matic Šubelj** · Paper: [`paper/main.tex`](paper/main.tex) · Compendium: [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · Reproducible from `src/` & `scripts/fetch_data.py`*
-
----
-
-## The Short Version (TL;DR)
-
-This repository tests whether cosmic acceleration can arise **without a cosmological constant ($\Lambda = 0$)** from structure formation:
-
-1. **Act I — Two-Domain Timescape Is Falsified by the CMB (Tasks 1–8):** Buchert–Timescape works remarkably well on late-time data alone (Pantheon+ $\ln B = +5.19$, free-$r_d$ DESI BAO, RSD $S_8 = 0.79$, and $f_{v0} \approx 0.74$), *but* a first-principles `CAMB 2.0.5` Boltzmann calculation reveals that its early-universe matter density drops $32\%$ too low ($\omega_m^{\rm eff} = 0.0963$), breaking Planck 2018 $TT+TE+EE$ ($\chi^2 = 2616.5/215$) and joint BAO ($\Delta\ln Z = -55$ to $-134$). Exact non-tracker virializing-wall Buchert ODEs fail to rescue it.
-2. **Act II — Virialization-Decoupled CCBHs Beat Flat $\Lambda$CDM Across Every Survey (Tasks 9–16):** Unifying adiabatic tidal-torque wall virialization with cosmologically coupled black holes gives a zero-free-shape local-expansion GR law, $k_{\rm eff}(z) = 3[1 - f_{\rm vir}^{\rm PS}(z;\sigma_0)]$ (only 7 parameters, zero phantom ghosts). It beats **both** Flat $\Lambda$CDM and $w_0 w_a$CDM across **all three** world supernova surveys (Pantheon+, Union3, DES-SN5YR Dovekie), reaches **$\Delta\chi^2 = -23.75$ ($4.87\sigma$, $\Delta{\rm BIC} = -16.11$)** in an uncompressed 2,081-point full-Boltzmann `CAMB` fit, and independently recovers the galaxy-group virialization mass scale **$M_{\rm vir} = 1.5\text{–}3.8 \times 10^{13}\,M_\odot$**.
-3. **Act III — Historic & Baryon Reality Checks Favour High-$z$ Formation (Task 17):** Both branches pass 12-point pre-DESI SDSS/BOSS/eBOSS BAO ($\chi^2 = 13.20\text{–}13.63$) and globular-cluster ages ($t_0 = 13.76\text{--}13.78\text{ Gyr}$), while the Macquart et al. (2020) FRB baryon census favours the **high-$z$ Pop~III/JWST branch** (`PS_VD_CCBH_hiZ`, **$85.0\%$ surviving baryons**, $\Delta\chi^2_{\rm full} = -16.76$) unless dark matter also participates in BH growth.
-
-### Headline Scorecard (Full-Boltzmann `CAMB` 2,081-Point Joint Fit & Triple-SN Sweep)
-
-| Model | Params ($k_{\rm tot}$) | $\Delta\chi^2_{\rm full}$ (2,081 pts) | $\Delta{\rm BIC}_{\rm full}$ | Planck CMB ($215$ bins) | CMB Lensing $A_{\phi\phi}$ | DESI DR2 ($13$ pts) | Pre-DESI BAO ($12$ pts) | Pantheon+ / Union3 / DES5YR ($\Delta\ln Z$) | Surviving Baryons |
-|---|---|---|---|---|---|---|---|---|---|
-| **Flat $\Lambda$CDM** ($\Lambda\neq 0$) | 6 | $0.00$ | $0.00$ | $237.8$ | $0.9682$ | $13.8$ | $13.80$ | $0.00 / 0.00 / 0.00$ | $100\%$ |
-| **$w_0 w_a$CDM** (phantom) | 8 | $-21.92$ | $-6.63$ | $229.9$ | $0.9953$ | $9.8$ | $14.09$ | $+7.28 / +2.45 / +0.16$ | $100\%$ |
-| **`PS_VD_CCBH_MD14`** ($\Lambda=0$) | **7** | **$-23.75$ ($4.87\sigma$)** | **$-16.11$** | **$228.6$** | **$1.0010$** | **$9.4$** | $13.63$ | **$+8.79 / +4.33 / +2.98$** | $44.8\%$ |
-| **`PS_VD_CCBH_hiZ`** ($\Lambda=0$) | **7** | **$-16.76$ ($4.10\sigma$)** | **$-9.12$** | $232.7$ | $0.9844$ | $10.3$ | **$13.20$** | **$+7.10 / +2.72 / +2.11$** | **$85.0\%$** |
-
-*Observed benchmarks: Planck+ACT $A_{\phi\phi} = 1.012 \pm 0.018$; Macquart et al. (2020) FRB surviving IGM baryons $>53\%$ ($1\sigma$); Valcin et al. (2020) globular-cluster age $t_0 = 13.50 \pm 0.27\text{ Gyr}$.*
+**Author:** Matic Šubelj  
+**Manuscript:** [`paper/main.tex`](paper/main.tex) · **Master Compendium:** [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · **Audit Log:** [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) · **Lean 4 Proofs:** [`formal/`](formal/README.md) · **Self-Test:** [`scripts/verify_all.py`](scripts/verify_all.py)
 
 ---
 
-## Visual Highlights
+## Executive Summary: What Is Disproved and What Survives
 
+This repository performs a self-contained, reproducible 21-task investigation of whether late-time cosmic acceleration can emerge **without a bare cosmological constant ($\Lambda_{\mathrm{bare}} = 0$)** from nonlinear cosmic structure formation:
+
+1. **Disproved — Two-Domain Buchert–Timescape (Tasks 1–8 & 18):** Although Wiltshire's dust tracker fits late-time supernovae (Pantheon+ $\ln B = +5.19$), free-$r_d$ DESI BAO ($f_{v0} \approx 0.737$), and wall-frame growth ($S_8 = 0.792$), a first-principles `CAMB 2.0.5` Boltzmann confrontation proves its early-universe physical matter density drops $32\%$ below Planck ($\omega_m^{\mathrm{eff}} = 0.0963$), failing the 215-bin Planck 2018 $TT + TE + EE$ spectra ($\chi^2 = 2616.5 / 215$, joint $\Delta\ln Z = -55$ to $-134$). Exact non-tracker virializing-wall Buchert ODEs fail to rescue it ($\chi^2_{\mathrm{DESI}} \ge 132.2$), and an exact GR Lemaître–Tolman–Bondi (LTB) $30\,\mathrm{Mpc}/h$ void yields a gravitational lapse $9{,}813\times$ smaller than Timescape requires.
+2. **Survived Macro-Law — Virialization-Decoupled Coupled Dark Energy (`PS-VD-CCBH`, Tasks 9–19):** Coupling vacuum-interior energy growth to the local expansion rate $H_{\mathrm{loc}}(t)$ yields a zero-free-shape Press–Schechter decoupling law, $k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)]$, adding only **one parameter ($\sigma_0$)** beyond Flat $\Lambda$CDM ($k_{\mathrm{tot}} = 7$, $\Lambda_{\mathrm{bare}} = 0$, NEC-satisfying $0 \le k_{\mathrm{eff}} \le 3$). It beats **both** Flat $\Lambda$CDM and 8-parameter $w_0 w_a$CDM across **all three** supernova compilations (Pantheon+, Union3, DES-SN5YR Dovekie), reaches **$\Delta\chi^2 = -23.75$ ($4.87\sigma$, $\Delta\mathrm{BIC} = -16.11$)** in an uncompressed 2,081-point full-Boltzmann `CAMB` fit, and independently recovers the galaxy-group virialization mass scale ($M_{\mathrm{vir}} \sim 10^{13.2}$–$10^{14.0}\,M_\odot$).
+3. **Disproved — Eight Rival $\Lambda = 0$ and Beyond-$\Lambda$CDM Alternatives (Task 21):** In a head-to-head 11-model shootout across both DES-SN5YR ($N = 1{,}867$) and Pantheon+ ($N = 1{,}079$) joint pipelines, every rival $\Lambda = 0$ cosmology ($R_h = ct$ coasting, open $o$CDM, self-accelerating DGP, unvirialized $k = 3$ CCBH, and Unified Generalized Chaplygin Gas) as well as curved $o\Lambda$CDM and constant-$w$ $w$CDM fails on $\Delta\mathrm{BIC}$. `PS_VD_CCBH_MD14` and `PS_VD_CCBH_hiZ` are the **only** models with $\Delta\mathrm{BIC} < 0$ across both surveys.
+4. **Disproved Micro-Carrier — Discrete Stellar/IMBH Point Lenses Above $10^{-3}\,M_\odot$ (Tasks 17 & 20):** Convolving $250{,}000$-ray Poisson lensing magnification PDFs against $2{,}651$ real DES-SN5YR and Pantheon+ Type Ia supernovae excludes discrete point-mass dark-energy carriers with $M \ge 9.99 \times 10^{-4}\,M_\odot$ at **$12.1\sigma$ ($\Delta\chi^2 = +147.38$, $\alpha_{\mathrm{compact}} < 0.13$)** for `MD14` and **$11.9\sigma$ ($\Delta\chi^2 = +141.37$, $\alpha_{\mathrm{compact}} < 0.14$)** for `hiZ`. Combined with the Macquart et al. (2020) FRB baryon census ($85.0\%$ surviving baryons in `hiZ` vs. $44.8\%$ in baryon-only `MD14`), viable physical realizations are restricted to **high-$z$ sub-planetary carriers ($M \ll 10^{-3}\,M_\odot$)** or a **smooth/extended vacuum-condensate medium**.
+
+---
+
+## Table 1 — Headline Full-Boltzmann (`CAMB` 2,081-Point) & Triple-SN Scorecard
+
+Uncompressed joint optimization varying all $6$–$8$ cosmological and primordial parameters $(\Omega_m, \sigma_0, H_0, \omega_b, A_s, n_s, \tau)$ directly inside `CAMB 2.0.5` (`DarkEnergyPPF`) across DES-SN5YR Dovekie + DESI DR2 (13 pts) + Planck 2018 binned $TT + TE + EE$ (215 bins) + exact CMB lensing $C_L^{\phi\phi}$ + 32 Cosmic Chronometers (Tasks 16, 17, 19), alongside nested-sampling $\Delta\ln Z$ across all three SN compilations (Tasks 12, 13, 16):
+
+| Model | $k_{\mathrm{tot}}$ | $\Delta\chi^2_{\mathrm{full}}$ (2,081 pts) | $\Delta\mathrm{BIC}_{\mathrm{full}}$ | Planck CMB ($215$ bins) | Lensing $A_{\phi\phi}$ | DESI DR2 ($13$ pts) | Historic BAO ($12$ pts) | Pantheon+ / Union3 / DES5YR ($\Delta\ln Z$) | $M_{\mathrm{vir}}$ [$10^{13}\,M_\odot$] (Task 19 $1\sigma$) | Surviving Baryons |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Flat $\Lambda$CDM** ($\Lambda \neq 0$) | 6 | $0.00$ | $0.00$ | $237.8$ | $0.9682$ | $13.8$ | $13.80$ | $0.00$ / $0.00$ / $0.00$ | — | $100\%$ |
+| **$w_0 w_a$CDM** (phantom CPL) | 8 | $-21.92$ | $-6.63$ | $229.9$ | $0.9953$ | $9.8$ | $14.09$ | $+7.28$ / $+2.45$ / $+0.16$ | — | $100\%$ |
+| **`PS_VD_CCBH_MD14`** ($\Lambda = 0$) | **7** | **$-23.75$ ($4.87\sigma$)** | **$-16.11$** | **$228.6$** | **$1.0010$** | **$9.4$** | $13.63$ | **$+8.79$ / $+4.33$ / $+2.98$** | **$3.96^{+1.57}_{-1.09}$** | $44.8\%$ |
+| **`PS_VD_CCBH_hiZ`** ($\Lambda = 0$) | **7** | **$-16.76$ ($4.10\sigma$)** | **$-9.12$** | $232.7$ | $0.9844$ | $10.3$ | **$13.20$** | **$+7.10$ / $+2.72$ / $+2.11$** | **$9.31^{+3.93}_{-2.67}$** | **$85.0\%$** |
+
+*External observational benchmarks: Planck+ACT lensing $A_{\phi\phi} = 1.012 \pm 0.018$; Macquart et al. (2020) FRB surviving low-$z$ IGM baryons $> 53\%$ ($1\sigma$); Valcin et al. (2020) globular-cluster cosmic age $t_0 = 13.50 \pm 0.27\,\mathrm{Gyr}$ (`MD14`: $13.76\,\mathrm{Gyr}$; `hiZ`: $13.78\,\mathrm{Gyr}$).*
+
+---
+
+## Table 2 — Rival-Model Graveyard: 11-Model Head-to-Head Shootout (Task 21)
+
+Identical-pipeline comparison (`src/task21_rival_models_shootout.py`) across **DES-SN5YR Joint** ($N = 1{,}867$: DES-SN5YR Dovekie + DESI DR2 + Planck + 32 CC) and **Pantheon+ Joint** ($N = 1{,}079$: Pantheon+ $z \ge 0.055$ + DESI DR2 + Planck + 32 CC):
+
+| Model | $\Lambda_{\mathrm{bare}}$ | $k_{\mathrm{cosmo}}$ | DES5YR $\Delta\chi^2$ | DES5YR $\Delta\mathrm{BIC}$ | Pantheon+ $\Delta\chi^2$ | Pantheon+ $\Delta\mathrm{BIC}$ | Verdict & Physical Mechanism |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`PS_VD_CCBH_MD14`** | $0$ | $3$ | **$-11.11$** | **$-3.58$** | $-21.71$ | **$-14.73$** | **Wins both surveys** (virialization thawing, NEC-obeying) |
+| **`PS_VD_CCBH_hiZ`** | $0$ | $3$ | **$-9.96$** | **$-2.42$** | $-18.14$ | **$-11.15$** | **Wins both surveys** + passes FRB baryon census ($85\%$) |
+| **$w_0 w_a$CDM (CPL)** | $\neq 0$ | $4$ | $-10.74$ | $+4.32$ | **$-21.97$** | $-8.00$ | Loses BIC on DES-SN5YR; crosses phantom divide ($w < -1$) |
+| **Flat $\Lambda$CDM** | $\neq 0$ | $2$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ | Baseline reference ($w = -1$ everywhere) |
+| **Curved $o\Lambda$CDM** | $\neq 0$ | $3$ | $-5.34$ | $+2.19$ | $-5.49$ | $+1.49$ | Disfavoured on BIC ($\Omega_k \approx +0.0025$ insufficient) |
+| **Constant-$w$ $w$CDM** | $\neq 0$ | $3$ | $-1.36$ | $+6.17$ | $-4.15$ | $+2.84$ | Disfavoured on BIC (cannot thaw at $z < 0.5$ without breaking CMB) |
+| **Unified Chaplygin Gas** | $0$ | $3$ | $-1.27$ | $+6.26$ | $-2.68$ | $+4.30$ | **Disproved:** freezes toward $w = -1$ at $z \to 0$ (opposite to DESI) |
+| **Unvirialized $k = 3$ CCBH** | $0$ | $2$ | $+13.12$ | $+13.12$ | $+15.82$ | $+15.82$ | **Disproved** ($3.7\sigma$–$5.9\sigma$ in full `CAMB`): lacks halo decoupling |
+| **$R_h = ct$ Coasting** | $0$ | $2$ | $+298.37$ | $+298.37$ | $+193.06$ | $+193.06$ | **Disproved** even with free $r_d$ and zero CMB penalty ($\chi^2_{\mathrm{DESI}} = 187.1$) |
+| **Self-Accelerating DGP** | $0$ | $2$ | $+330.96$ | $+330.96$ | $+257.46$ | $+257.46$ | **Disproved:** stuck at $w_{\mathrm{eff}} > -0.8$, breaking CMB + BAO + SNe |
+| **Open $o$CDM (no $\Lambda$)** | $0$ | $2$ | $+46{,}800.7$ | $+46{,}800.7$ | $+46{,}447.8$ | $+46{,}447.8$ | **Disproved:** catastrophic acoustic & late-time deceleration failure |
+
+*(Two-Domain Buchert–Timescape is separately falsified by Planck 2018 215-bin $TT + TE + EE$ at $\Delta\chi^2 \approx +2{,}384$ in Task 7.)*
+
+---
+
+## Table 3 — Kill-Switch & Astrophysical Audit Matrix (Tasks 7, 8, 17, 18, 20)
+
+| Physical / Observational Test | Two-Domain Timescape | `PS-VD-CCBH` (`MD14` & `hiZ`) |
+| :--- | :--- | :--- |
+| **1. Planck 2018 CMB & Fluid Sound Speed** | **Falsified (Task 7):** $\omega_m^{\mathrm{eff}} = 0.0963 \implies \chi^2 = 2616.5 / 215$; CMB fit ($f_{v0} = 0.549$) is $6.3\sigma$ below Pantheon+. | **Passed (Tasks 16, 18):** $\chi^2_{\mathrm{CMB}} = 228.6 / 215$, $A_{\phi\phi} = 1.0010$; `DarkEnergyFluid` $c_s^2 \in [10^{-4}, 1]$ shifts $\Delta\chi^2 < 10^{-4}$, $\Delta\sigma_8 = 0$. |
+| **2. Non-Tracker ODE & Multi-Cut Low-$z$ PV** | **Falsified (Tasks 7–8):** Joint $\Delta\ln Z = -55$ to $-134$; exact non-tracker Buchert ODE gives $\chi^2_{\mathrm{DESI}} \ge 132.2$. | **Passed (Task 18):** Wins all 6 Pantheon+ $z_{\min} \in [0, 0.10]$ cuts ($\Delta\mathrm{BIC} = -54.1$ to $-13.8$) and $\sigma_v = 250\,\mathrm{km\,s^{-1}}$ PV ($\Delta\mathrm{BIC} = -47.1$). |
+| **3. Exact GR LTB Lapse & Binary Pulsars** | **Falsified (Task 18):** Exact GR LTB $30\,\mathrm{Mpc}/h$ void ($\mathrm{HamRes} = 3.3 \times 10^{-14}$) yields $|\Delta\Phi|/c^2 = 3.76 \times 10^{-5}$ ($9{,}813\times$ too small). | **Passed (Task 18):** Exact GR $2 \times 10^{13}\,M_\odot$ group collapse drives $k_{\mathrm{loc}}: 2.999 \to 0$ at turnaround ($\delta_{\mathrm{ta}} = 4.56$); $\dot{P}_b = 0$ for PSR J0514–4002E, Gaia BH1/BH2, NGC 3201. |
+| **4. Structure Growth ($S_8$ & 8-Point RSD)** | **Late-Time Only (Task 5):** Wall-frame ODE gives $S_8 = 0.792$ ($\chi^2_{\mathrm{RSD}} = 11.2$), but early $A_s / \omega_m$ fails CMB. | **Passed (Task 18):** Smooth-to-clustered bracket gives $S_8 \in [0.775, 0.825]$ (`MD14`) and $[0.803, 0.816]$ (`hiZ`), 8-pt RSD $\chi^2 = 7.0$–$7.1$. |
+| **5. Macquart FRB Baryon Census & CXB X-Rays** | **N/A** ($100\%$ baryons conserved, $\Lambda = 0$ dust). | **Selects `hiZ` (Tasks 17, 20):** Filament Bondi–Hoyle X-rays $< 0.01\%$ CXB; FRB census ($> 53\%$ surviving IGM baryons) favours `hiZ` ($85.0\%$) over baryon-only `MD14` ($44.8\%$). |
+| **6. SN Ia Point-Mass Lensing Skewness ($2{,}651$ SNe)** | **N/A** (no compact-object dark sector). | **$12\sigma$ Carrier Exclusion (Task 20):** Point lenses with $M \ge 10^{-3}\,M_\odot$ excluded at $\Delta\chi^2 = +147.4$ ($12.1\sigma$, $\alpha_{\mathrm{compact}} < 0.13$); carrier must have $M \ll 10^{-3}\,M_\odot$ or be smooth. |
+
+---
+
+## Visual Gallery
+
+### 1. Why Two-Domain Timescape Fails the Planck 2018 CMB (Task 7)
 ![First-Principles CAMB CMB Confrontation of Two-Domain Timescape](results/figures/fig6_cmb_power_spectrum.png)
-*Figure 6 — First-principles `CAMB 2.0.5` spectra vs. Planck 2018 binned $TT, TE, EE$: why two-domain Timescape matches $\ell_1$ at $f_{v0}=0.737$ yet fails peak-height ratios ($\chi^2 = 2616.5/215$), forcing $f_{v0}=0.549$ ($6.3\sigma$ tension with Pantheon+).*
+*Figure 6 — First-principles `CAMB 2.0.5` spectra vs. Planck 2018 binned $TT, TE, EE$ (215 multipole bins). At the late-time Pantheon+/DESI best fit ($f_{v0} = 0.737$), acoustic peak locations match ($\ell_1 = 222$ vs. $220$) but $\omega_m^{\mathrm{eff}} = 0.0963$ catastrophically distorts peak-height ratios ($\chi^2 = 2616.5 / 215$), while fitting Planck ($f_{v0} = 0.549$) induces a $6.3\sigma$ split with supernovae.*
 
+### 2. Local-Expansion GR Decoupling & Galaxy-Group Halo Scale (Task 12)
 ![Press-Schechter GR Virialization Decoupling and Inferred Halo Mass Scale](results/figures/fig8_gr_virial_ccbh_astrophysics.png)
-*Figure 8 — First-principles GR coupling $k_{\rm eff}(z) = 3[1 - f_{\rm vir}^{\rm PS}(z)]$ vs. Farrah et al. (2023), GWTC-3, and virialized hosts ($k_{\rm loc}=0$: Gaia BH1/BH2, NGC 3201). Right: cosmology independently maps $\sigma_0$ straight onto the galaxy-group mass scale ($M_{\rm vir} = 1.5\text{–}3.8 \times 10^{13}\,M_\odot$).*
+*Figure 8 — Left: Parameter-free shape $k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)]$ vs. Farrah et al. (2023) ellipticals, GWTC-3 bounds, and virialized local hosts ($k_{\mathrm{loc}} = 0$). Right: Mapping cosmologically inferred $\sigma_0$ through exact `CAMB` $\sigma(M, z = 0)$ independently lands on galaxy groups and filament walls ($10^{13}$–$10^{14}\,M_\odot$).*
 
+### 3. Cross-Survey Consistency Across Pantheon+, DES-SN5YR & Chronometers (Task 13)
 ![Multi-Survey BIC Scorecard Across Pantheon+, DES-SN5YR Dovekie, and Cosmic Chronometers](results/figures/fig9_multisurvey_challenger_consistency.png)
-*Figure 9 — Multi-survey $\Delta{\rm BIC}$ scorecard and 32 Cosmic Chronometers $H(z)$: `PS-VD-CCBH` ($\Lambda = 0$) is the only model beating Flat $\Lambda$CDM across every survey.*
+*Figure 9 — Left: $\Delta\mathrm{BIC}$ vs. Flat $\Lambda$CDM across Pantheon+ and 2025 DES-SN5YR Dovekie. Right: 32 Cosmic Chronometers $H(z)$ ($\chi^2_{\mathrm{CC}} = 14.9$–$15.1$).*
 
+### 4. Kill-Switch Stress Tests & Stage-IV Forecasts (Tasks 18–19)
 ![Kill-Switch Stress Tests and Next-Generation Forecasts](results/figures/fig10_killswitches_and_forecasts.png)
-*Figure 10 — Kill-switch stress tests and next-generation forecasts (Tasks 18–19): Pantheon+ $z_{\min}$ & PV stability, exact GR LTB turnaround virialization ($k_{\rm loc} \to 0$) with $S_8$ bracket, DESI Y5/Euclid $\Delta H/H$, and ELT/ANDES redshift drift.*
+*Figure 10 — (A) Pantheon+ $z_{\min}$ and peculiar-velocity $\Delta\mathrm{BIC}$ stability; (B) exact GR LTB turnaround decoupling ($2 \times 10^{13}\,M_\odot$, $k_{\mathrm{loc}} \to 0$) and $S_8$ clustering bracket; (C) DESI Y5 / Euclid $\Delta H / H_{\Lambda\mathrm{CDM}}$ expansion signature; (D) ELT/ANDES 20-year Sandage–Loeb redshift drift.*
+
+### 5. $12\sigma$ Point-Lens Carrier Exclusion & 11-Model Shootout (Tasks 20–21)
+![Tasks 20-21 Point-Lens Exclusion, Carrier Regimes, and Rival-Model Shootout](results/figures/fig11_lensing_and_graveyard.png)
+*Figure 11 — (A) Real SN Ia lensing skewness exclusion ($\Delta\chi^2$ vs. $\alpha_{\mathrm{compact}}$ across $2{,}651$ DES-SN5YR + Pantheon+ SNe); (B) Einstein radius $R_E(M)$ vs. SN Ia photosphere $R_{\mathrm{SN}} = 10^{15}\,\mathrm{cm}$, separating excluded stellar/IMBH point lenses ($M \ge 10^{-3}\,M_\odot$) from viable sub-planetary or smooth carriers; (C) Task 21 symlog $\Delta\mathrm{BIC}$ graveyard across 10 challengers; (D) exact analytic $w_{\mathrm{eff}}(z)$ explaining why virialization thawing succeeds while Chaplygin freezing and DGP fail.*
 
 ---
 
-## Act I — Testing Two-Domain Timescape (Tasks 1–8)
+## Core Theoretical Law & Falsifiable Predictions
 
-In the proposed tidal-torque Timescape picture, adiabatic $2\text{–}3\sigma$ ridges experience quadrupolar tidal shear ($j \propto \varepsilon_{\rm quad} t_{\rm ta} r^2$, $\varepsilon_{\rm quad} \approx 0.35$), circularizing into zero-curvature walls ($\lambda_{\rm spin}^{\rm wall} \approx 0.04$ at $z_{\rm vir} \approx 10$) while voids expand to fill $f_{v0} \approx 0.74$ with clock lapse $\bar\gamma_0 = 1 + \tfrac12 f_{v0} \approx 1.37$.
+In general relativity, vacuum-interior energy coupled to the local metric expansion rate $H_{\mathrm{loc}}(t)$ evolves as $\mathrm{d}\ln M / \mathrm{d}t = 3 H_{\mathrm{loc}}(t)$ (Croker & Weiner 2019; Cadoni et al. 2023). Partitioning cosmic matter between unvirialized expanding filaments ($H_{\mathrm{loc}} = \bar{H} \implies k_{\mathrm{loc}} = 3$) and virialized walls/groups/clusters ($H_{\mathrm{loc}} = 0 \implies k_{\mathrm{loc}} = 0$) yields a population-averaged coupling law with zero free shape parameters:
 
-### What Works at Late Times (Tasks 1–6)
-- **Pantheon+ `P+1690` (`task2_pantheon_sweep.py`):** Exact Schur-complement eigenbasis SALT2 likelihood (verified against $3N\times 3N$ Cholesky to $3\times 10^{-12}$) gives **$\ln B = +5.19$** ($z_{\min}=0$, $+4.85$ with $250\text{ km s}^{-1}$ PV variance) and $+0.98$ to $+2.46$ above the homogeneity scale ($f_{v0} = 0.737^{+0.030}_{-0.032}$ at $z_{\min}=0.055$).
-- **DESI DR2 BAO (`task1_desi_dr2.py`):** Lapse-dressed radial distance $D_H^{\rm TS} = c/[\bar\gamma(z)^{1/3}\bar H(z_{\rm wall})]$ with free $H_0 r_d$ converges on **$f_{v0} = 0.737$** ($\chi^2 = 34.0$, falling to $13.2$ with a 1-parameter percolation pulse $\eta_{\mathcal Q}$) and matches the $r_d$-independent Ly-$\alpha$ ratio ($F_{\rm AP}(2.33) = 4.507$ vs. $4.517 \pm 0.052$).
-- **Growth, 2MRS & NR Pilot (`task4`–`task6`):** Wall-frame Poisson ODE + Kaiser $\bar\gamma^{2/3}$ anchored to Planck $A_s$ (zero free parameters) yields **$S_8 = 0.792$** ($\chi^2_{\rm RSD} = 11.17$); 2MRS ($40\,609$ galaxies) shows $|\Omega_{\mathcal R}/\Omega_{\mathcal Q}| \approx 25\text{–}31$ to $200\text{ Mpc}$ and a $+3.8\sigma$ ($+0.049 \pm 0.013\text{ mag}$) void-vs-wall SN split (uncorrected for look-elsewhere); and a $32^3$ periodic Lichnerowicz–York pilot converges to $\|\mathcal H\|_\infty = 3.6\times 10^{-12}$.
-
-### Why Early-Universe Physics Falsifies It (Tasks 7–8)
-- **Full Planck 2018 $TT+TE+EE$ (`task7_cmb_boltzmann.py`):** Taking the $t \to 0$ tracker limit fixes $\omega_m^{\rm eff} = \Omega_{M0}^{\rm dressed}(H_0/[100\,\mathrm{hf}(f_{v0})])^2$. At $(f_{v0}=0.737, H_0=65.3)$, exact radiation splicing hits $100\theta_* = 1.03994$ ($0.11\%$ from Planck, zero fudge factors), **but** $\omega_m^{\rm eff} = 0.0963$ yields $\chi^2 = 2616.5/215$ (forcing $n_s = 1.103$) and $r_d = 161.4\text{ Mpc}$, dropping the exact `CAMB` joint sampler (`task3_joint_sampler.py`) to $\Delta\ln Z = -55.3$ to $-134.1$. Fitting Planck $TT+TE+EE$ ($\chi^2 = 228.9/215$) forces $(f_{v0}=0.549, H_0=56.5)$, $6.3\sigma$ below Pantheon+.
-- **Non-Tracker No-Go (`task8_nontracker_buchert.py`):** Integrating the exact Buchert integrability ODE $E_2'(u) + [2 + 4\Omega_{\mathcal Q}(u)]E_2(u) = -\bar\Omega_{M0}e^{-3u}$ (verified to $2.9\times 10^{-5}$ against `distmod.py`) proves neither matter-filled voids nor tidal-torque wall virialization ($h_r < 2/3$) rescues the joint fit ($\chi^2_{\rm DESI} \ge 132.2$, $\chi^2_{\rm CMB} \ge 1131.7/215$, $\Delta\chi^2_{\rm SN} = +14.5$).
-
----
-
-## Act II — Virialization-Decoupled CCBHs (`PS-VD-CCBH`, Tasks 9–16)
-
-In GR, vacuum-interior compact objects embedded in a local metric with expansion rate $H_{\rm loc}(t)$ grow as $\mathrm{d}\ln M_{\rm BH}/\mathrm{d}t = 3 H_{\rm loc}(t)$ (Croker & Weiner 2019; Cadoni et al. 2023). Splitting black holes between unvirialized expanding filaments ($H_{\rm loc} = \bar H \implies k_{\rm loc} = 3$) and virialized tidal-torque walls/groups/clusters ($H_{\rm loc} = 0 \implies k_{\rm loc} = 0$) gives a zero-free-shape coupling law governed by the Press–Schechter halo fraction:
 $$k_{\mathrm{eff}}(z) = 3\left[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)\right], \qquad f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0) = \mathrm{erfc}\!\left(\frac{1.686}{\sqrt{2}\,\sigma_0\,D(z)/D(0)}\right).$$
 
-- **Zero early-universe distortion & zero phantom ghosts:** At $z \gg 1$, $\Lambda_{\rm bare} = 0$ and $\omega_m = 0.1424, r_d = 147.1\text{ Mpc}$ exactly; at all redshifts $k_{\rm eff}(z) \le 3$ obeys the Null Energy Condition while emergent $w_{\rm eff}(z)$ transitions smoothly from $\lesssim -1$ at $z \sim 2$ to $\approx -0.78$ today.
-- **3-for-3 Supernova Sweep (`tasks 12, 13, 16A`):** On Pantheon+, `PS_VD_CCBH_MD14` achieves $\Delta\ln Z = +8.79 / +11.06$ ($\Delta{\rm BIC} = -14.53 / -19.89$); on Union3, $+4.33$ ($\Delta{\rm BIC} = -10.06$); and on 2025 DES-SN5YR Dovekie (where $w_0 w_a$CDM loses its BIC edge at $+0.16 / +4.17$), it still beats both Flat $\Lambda$CDM and $w_0 w_a$CDM ($\Delta\ln Z = +2.98$, $\Delta{\rm BIC} = -3.83$).
-- **Full-Boltzmann `CAMB` (`tasks 14–16B`):** Varying all 7 parameters $(\Omega_m, \sigma_0, H_0, \omega_b, A_s, n_s, \tau)$ directly inside `CAMB 2.0.5` (`DarkEnergyPPF`) across $2\,081$ points yields $\Delta\chi^2 = -23.75$ ($4.87\sigma$, $\Delta{\rm BIC} = -16.11$), beating both Flat $\Lambda$CDM and $w_0 w_a$CDM on lensed $TT+TE+EE$ ($228.6$), exact CMB lensing ($A_{\phi\phi} = 1.0010$), and DESI DR2 ($9.4$). Tracking undepleted matter at $z < 0.5$ also matches 8-pt RSD ($\chi^2 = 7.1$) and DES-Y3 weak lensing ($S_8 = 0.776$).
-- **Independent halo-scale cross-check:** Mapping cosmologically inferred $\sigma_0 = 1.22\text{--}1.46$ through `CAMB` $P(k)$ recovers **$M_{\rm vir} = 1.5\text{–}3.8 \times 10^{13}\,M_\odot$ ($R_{\rm vir} = 3\text{--}4\text{ Mpc}/h$)**—matching virialized galaxy groups without any halo priors.
+**Sharpest Upcoming Observational Tests:**
+1. **DESI Y5 & Euclid Radial BAO + Full-Shape RSD:** $\max|\Delta H(z)/H_{\Lambda\mathrm{CDM}}(z)| = 1.02\%$ (`hiZ`) to $1.39\%$ (`MD14`) peaking at $z \approx 0.4$, with tight clustering $S_8 \in [0.803, 0.816]$ (`hiZ`) and zero sound-speed imprint ($c_s^2$ shift $< 10^{-4}$).
+2. **ELT / ANDES 20-Year Sandage–Loeb Redshift Drift:** $\Delta v(z = 0.7) \approx +4.84\,\mathrm{cm\,s^{-1}}$ (vs. $+5.48\,\mathrm{cm\,s^{-1}}$ in Flat $\Lambda$CDM) and $\Delta v(z = 3.0) = -5.15$ to $-5.28\,\mathrm{cm\,s^{-1}}$.
+3. **Sub-Planetary Microlensing vs. Smooth Vacuum Condensate:** Because Task 20 rules out $M \ge 10^{-3}\,M_\odot$ point lenses at $12\sigma$, Roman Space Telescope / Subaru HSC finite-source microlensing below $10^{-4}\,M_\odot$ and LVK O5 environmental merger tests ($k_{\mathrm{loc}} = 0$ in virialized groups vs. $k_{\mathrm{loc}} \approx 3$ in unvirialized field filaments for the sub-dominant $\alpha_{\mathrm{compact}} < 0.13$ stellar BH population) directly test whether any compact fraction participates.
 
 ---
 
-## Act III — Historic & Astrophysical Reality Checks (Tasks 12 & 17)
+## Machine-Checked Lean 4 Formalization (`formal/`)
 
-1. **Cosmic Age & Deceleration Transition (`task17_historic_consistency_checks.py`):** $t_0 = 13.764\text{ Gyr}$ (`MD14`) and $13.784\text{ Gyr}$ (`hiZ`), matching old globular clusters ($13.50 \pm 0.27\text{ Gyr}$, Valcin et al. 2020) and $t(z=10) = 473\text{--}474\text{ Myr}$, with deceleration transition at $z_{\rm tr} = 0.670\text{--}0.743$.
-2. **Pre-DESI 12-Point Historic BAO Ladder (6dFGS, SDSS MGS, BOSS DR12, eBOSS DR16):** `PS_VD_CCBH_hiZ` gives the lowest $\chi^2 = 13.20$ (`MD14`: $13.63$) vs. Flat $\Lambda$CDM ($13.80$) and $w_0 w_a$CDM ($14.09$).
-3. **Macquart et al. (2020) FRB Baryon Census (`Omega_b^FRB = 0.051 +0.021/-0.025`):** Requiring $>53\%$ of BBN baryons to survive at $z < 0.5$ ($1\sigma$) disfavours pure-baryon late star formation in `MD14` ($f_{\rm dep} = 8.67\% \implies 44.8\%$ surviving baryons, unless dark matter participates in BH growth) and directly selects the **high-$z$ Pop~III/JWST branch** (`PS_VD_CCBH_hiZ`, $f_{\rm dep} = 2.35\% \implies \mathbf{85.0\%}$ **surviving baryons**, $\Delta\chi^2_{\rm full} = -16.76, 4.10\sigma$).
-4. **Local & Elliptical BH Bounds:** Inside virialized hosts ($H_{\rm loc} = 0$), $k_{\rm loc} = 0$ identically (consistent with Gaia BH1/BH2 & NGC 3201); integrated $\bar k_{0\to 2.5} = 2.72\text{--}2.82$ matches Farrah et al. (2023) ellipticals ($3.11^{+1.19}_{-1.33}$) within $0.4\sigma$.
+All core algebraic identities, Null Energy Condition bounds, exact LTB turnaround conditions, and redshift-drift kinematics are formally proved in **Lean 4 (`v4.36.0`) + `Mathlib`** with **zero `sorry`s** and standard axioms only (`[propext, Classical.choice, Quot.sound]`):
 
----
-
-## Kill-Switch Resolution Summary (Task 18)
-
-| Historical Kill-Switch | Two-Domain Timescape | `PS-VD-CCBH` (`MD14` & `hiZ`) |
-|---|---|---|
-| **1. Planck CMB & Sound Speed** | **Falsified (Task 7):** $\chi^2 = 2616.5/215$ at $f_{v0}=0.737$ ($6.3\sigma$ CMB/SN split). | **Resolved:** $\chi^2 = 228.6/215$, $A_{\phi\phi} = 1.0010$; `DarkEnergyFluid` $c_s^2 \in [10^{-4}, 1]$ shifts $\Delta\chi^2 < 10^{-4}$, $\Delta\sigma_8 = 0$. |
-| **2. Joint BAO+SN+CMB & Non-Tracker ODE** | **Falsified (Tasks 7–8):** $\Delta\ln Z = -55$ to $-134$; non-tracker $\chi^2_{\rm DESI} \ge 132.2$. | **Resolved:** Beats $\Lambda$CDM & $w_0 w_a$CDM 3-for-3 (Pantheon+, Union3, DES5YR) and across all 6 $z_{\min}$ cuts ($\Delta{\rm BIC} = -54.1$ to $-13.7$). |
-| **3. Exact GR Lapse & Local Hosts** | **Falsified (Task 18):** Exact $30\,{\rm Mpc}/h$ LTB void yields $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($9\,813\times$ below $0.3685$). | **Resolved:** Exact GR $2\times 10^{13}\,M_\odot$ collapse drives $k_{\rm loc}: 3 \to 0$ at turnaround ($\delta_{\rm ta}=4.56$); $\dot{P}_b = 0$ for PSR J0514–4002E. |
-| **4. Low-$z$ PV & $S_8$ Perturbation Bracket** | **Partial (Tasks 2, 5):** PV check passes late-time only ($\ln B: +5.19 \to +4.85$). | **Resolved:** Beats $\Lambda$CDM & $w_0 w_a$CDM with $\sigma_v = 250\,{\rm km\,s^{-1}}$ ($\Delta{\rm BIC} = -47.1$); `hiZ` $S_8 \in [0.803, 0.816]$, RSD $\chi^2 = 7.0$. |
-
-## Honest Caveats & Falsifiable Predictions
-
-- **Caveats (Crucial Scientific Constraints):**
-  1. **Point-Mass SN Ia Lensing Exclusion (`task20_compact_object_lensing_audit.py`, $12\sigma$):** Locking $\Omega_{\rm BH,0} \approx 0.70$ into discrete point-mass compact objects above the SN Ia finite-source cutoff ($M_{\rm crit} = 9.99\times 10^{-4}\,M_\odot$) produces an optical depth $\tau_{\rm Ein}(z=1) = 0.055\text{--}0.059$ ($86\text{--}91\%$ of full PBH dark matter). Against DES-SN5YR Dovekie ($1\,619$ SNe) + Pantheon+ ($1\,032$ SNe), point-mass CCBHs are excluded at **$\Delta\chi^2 = +147.38$ ($12.1\sigma$, $\alpha_{\rm compact} < 0.13$)** for `MD14` and **$\Delta\chi^2 = +141.37$ ($11.9\sigma$, $\alpha_{\rm compact} < 0.14$)** for `hiZ` (matching the PBH calibration bound $f_{\rm PBH} < 0.13$). While filament X-ray accretion stays $< 0.01\%$ of the CXB, stellar-mass/IMBH astrophysical black holes cannot supply cosmic acceleration as point lenses—restricting physical carriers to $M \ll 10^{-3}\,M_\odot$ or a smooth/extended vacuum-condensate medium.
-  2. The underlying Croker–Weiner $k_{\rm loc} = 3$ vacuum-interior BH coupling postulate remains an active theoretical debate in GR.
-  3. Full unbinned `Cobaya + Plik` foreground-marginalized MCMC chains are left for future work.
-- **Sharpest Falsifiable Predictions:** (1) **Environmental BH coupling split** between virialized galaxy groups ($k_{\rm loc} = 0$) and unvirialized field galaxies ($k_{\rm loc} \approx 3$) in SMBH mass–redshift and LVK O5 GW samples; (2) **Euclid / DESI full-shape RSD & expansion** ($\max|\Delta H/H_{\Lambda\rm CDM}| \approx 1.0\text{--}1.4\%$ at $z\approx 0.4$, $S_8 \approx 0.77\text{--}0.82$); (3) **High-$z$ Pop~III/JWST BH formation** ($\gtrsim 85\%$ surviving low-$z$ IGM baryons).
+| Lean 4 Module | Verified Theorems | Corresponding Physics Task |
+| :--- | :--- | :--- |
+| [`formal/LambdaCDM/TimescapeIdentity.lean`](formal/LambdaCDM/TimescapeIdentity.lean) | Exact early-universe identity $\omega_m^{\mathrm{eff}} = \bar{\Omega}_{M0}\bar{h}^2\bar{\gamma}_0^3 < \Omega_{M0}^{\mathrm{dressed}} h^2$ and fiducial bound $\omega_m^{\mathrm{eff}}(0.737, 65.3) < 0.10$ | Task 7 (CMB falsification of Timescape) |
+| [`formal/LambdaCDM/PSVDCCBH.lean`](formal/LambdaCDM/PSVDCCBH.lean) | $k_{\mathrm{eff}}(z) \in [0, 3]$, $w_{\mathrm{BH}}(z) \in [-1, 0]$, Null Energy Condition $\rho + p \ge 0$, virial decoupling $k_{\mathrm{loc}} = 0$, exact flatness, and $> 85\%$ `hiZ` baryon survival | Tasks 11–18 (`PS-VD-CCBH` foundations) |
+| [`formal/LambdaCDM/GRTurnaroundLTB.lean`](formal/LambdaCDM/GRTurnaroundLTB.lean) | Exact parametric cycloid LTB derivatives, Hamiltonian constraint $(\dot{R}/R)^2 + k/R^2 = 2GM/R^3$, turnaround $H_{\mathrm{loc}}(\pi) = 0 \implies k_{\mathrm{loc}} = 0$, and $1 + \delta_{\mathrm{ta}} = 9\pi^2/16 \in (5.55, 5.56)$ | Task 18 (Exact GR LTB collapse) |
+| [`formal/LambdaCDM/RedshiftDrift.lean`](formal/LambdaCDM/RedshiftDrift.lean) | Exact Sandage–Loeb velocity drift $\Delta v(z)$ sign criteria and $H(z) = H_0(1 + z)$ zero-drift crossing | Task 19 (ELT/ANDES forecasts) |
 
 ---
 
-## Reproducibility & Repository Map
+## Reproducibility & Repository Structure
 
 ```bash
+# 1. Create environment and fetch SHA-256 verified public datasets
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/fetch_data.py              # downloads & SHA-256 verifies all public datasets
-.venv/bin/python src/task7_cmb_boltzmann.py         # CAMB Timescape Planck TT/TE/EE test
-.venv/bin/python src/task12_gr_virial_ccbh_astrophysics.py
-.venv/bin/python src/task16_union3_and_full_camb_joint.py
-.venv/bin/python src/task17_historic_consistency_checks.py
-.venv/bin/python src/task18_killswitch_audit.py     # Four kill-switch stress tests
-.venv/bin/python src/task19_uncertainties_and_forecasts.py
-.venv/bin/python src/task20_compact_object_lensing_audit.py  # SN lensing skewness & CXB test
-.venv/bin/python scripts/verify_all.py              # Fast physics, JSON & LaTeX self-test
+.venv/bin/python scripts/fetch_data.py
+
+# 2. Reproduce headline analyses, kill-switches, lensing audit & rival shootout
+.venv/bin/python src/task7_cmb_boltzmann.py                   # Planck 2018 CAMB Timescape falsification
+.venv/bin/python src/task12_gr_virial_ccbh_astrophysics.py    # First-principles PS-VD-CCBH + Pantheon+
+.venv/bin/python src/task13_des5yr_chronometers.py            # DES-SN5YR Dovekie + 32 Chronometers
+.venv/bin/python src/task16_union3_and_full_camb_joint.py     # Union3 + 2,081-pt Full-Boltzmann CAMB fit
+.venv/bin/python src/task17_historic_consistency_checks.py    # Historic BAO, cosmic ages & FRB baryons
+.venv/bin/python src/task18_killswitch_audit.py               # Sound speed, PV cuts, exact LTB & S8
+.venv/bin/python src/task19_uncertainties_and_forecasts.py    # CAMB Fisher errors & Stage-IV forecasts
+.venv/bin/python src/task20_compact_object_lensing_audit.py   # 12-sigma SN Ia point-lens skewness audit
+.venv/bin/python src/task21_rival_models_shootout.py          # 11-model rival cosmology shootout
+
+# 3. Regenerate all figures (Figures 1–11) and run the < 5s automated verification suite
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
   && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py \
-  && .venv/bin/python src/generate_fig10_killswitches_forecasts.py
-# Formal Lean 4 proofs (requires elan / Lean v4.36.0 + Mathlib cache; see formal/README.md)
+  && .venv/bin/python src/generate_fig10_killswitches_forecasts.py && .venv/bin/python src/generate_fig11_lensing_and_graveyard.py
+.venv/bin/python scripts/verify_all.py
+
+# 4. Verify machine-checked Lean 4 + Mathlib proofs (see formal/README.md)
 (cd formal && ./check_proofs.sh)
 ```
 
-| Path | Content |
-|---|---|
-| [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib) | Submission-ready arXiv / JCAP LaTeX manuscript (Matic Šubelj) |
-| [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Full derivations, tables, and Figures 1–10 |
-| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–20) |
-| [`scripts/verify_all.py`](scripts/verify_all.py) | Automated physics, numerical consistency & hygiene suite |
-| [`formal/`](formal/README.md) | Machine-checked Lean 4 `v4.36.0` + Mathlib proofs (0 `sorry`s, standard axioms only) |
-| `src/` | Analysis scripts (`task1`–`task20`, `generate_fig*`) |
-| `results/` | JSON outputs, CAMB spectra cache, and Figures 1–10 |
-| `configs/` | Parameter manifests and Einstein-Toolkit template |
+| Directory / File | Description |
+| :--- | :--- |
+| [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) | Submission-ready arXiv / JCAP LaTeX manuscript (Matic Šubelj) |
+| [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Complete theoretical derivations, tables, and Figures 1–11 |
+| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task quantitative audit report (Tasks 1–21) |
+| [`formal/`](formal/README.md) | Lean 4 `v4.36.0` + `Mathlib` formal proofs (4 modules, 0 `sorry`s) |
+| [`scripts/verify_all.py`](scripts/verify_all.py), [`scripts/fetch_data.py`](scripts/fetch_data.py) | Fast physics/JSON/LaTeX verification suite and SHA-256 data downloader |
+| `src/` | Self-contained analysis (`task1`–`task21`) and plotting (`generate_fig*`) scripts |
+| `results/` | Executed JSON outputs (`task1`–`task21`), `CAMB` spectra cache, and `figures/` (`fig1`–`fig11`) |
+| `configs/` | Parameter manifests and Einstein-Toolkit `32^3` verification template |
 
-## Citation and License
+## Citation & License
 
-See [`CITATION.cff`](CITATION.cff). Code: MIT (`LICENSE`). Text, tables, and results: CC-BY-4.0.
+Please cite using [`CITATION.cff`](CITATION.cff). Source code is licensed under MIT ([`LICENSE`](LICENSE)); manuscript text, figures, and numerical tables are licensed under CC-BY-4.0.

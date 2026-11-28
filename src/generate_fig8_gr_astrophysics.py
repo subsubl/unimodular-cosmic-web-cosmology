@@ -80,7 +80,7 @@ def main():
     M_arr = np.array(t12["camb_sigma_M_curve"]["M_Msun"])
     sig_arr = np.array(t12["camb_sigma_M_curve"]["sigma_0"])
 
-    ax2.semilogx(M_arr, sig_arr, color="#222222", lw=2.2, label=r"Exact `CAMB` linear variance $\sigma(M, z=0)$")
+    ax2.semilogx(M_arr, sig_arr, color="#222222", lw=2.2, label=r"Exact CAMB linear variance $\sigma(M, z=0)$")
     ax2.axvspan(1e13, 1e14, color="#2ca02c", alpha=0.14, label=r"Galaxy groups & rich walls ($10^{13}$–$10^{14}\,M_\odot$)")
     ax2.axvspan(1e14, 1e15, color="#1f77b4", alpha=0.09, label=r"Massive galaxy clusters ($10^{14}$–$10^{15}\,M_\odot$)")
 
