@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or compendium, please cite it as below."
 title: "From Two-Domain Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes"
-version: "0.1.0-pre"
-date-released: "2026-11-27"
+version: "1.0.0"
+date-released: "2026-11-28"
 authors:
   - family-names: "Šubelj"
     given-names: "Matic"
@@ -15,5 +15,7 @@ keywords:
   - backreaction
   - desi-dr2
   - pantheon-plus
+  - union3
   - des-sn5yr
   - planck-2018
+  - full-boltzmann-camb

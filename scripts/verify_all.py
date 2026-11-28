@@ -1,0 +1,115 @@
+"""
+Fast standalone scientific self-test & repository hygiene verification suite (< 5s).
+Verifies:
+  1. Physics invariants: PS-VD-CCBH spatial flatness, NEC (0 <= k_eff <= 3), early-universe
+     Om_m convergence, and Timescape exact early-universe algebraic identity.
+  2. Results JSON integrity: zero NaN/Inf across all task1..task19 outputs and LTB
+     Hamiltonian constraint residuals < 1e-12.
+  3. Paper & README numerical consistency against executed results.
+  4. LaTeX syntax, BibTeX key resolution, host-path hygiene, and GitHub < 25 MB file limits.
+"""
+import glob
+import json
+import math
+import os
+import re
+import sys
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from task12_gr_virial_ccbh_astrophysics import solve_ps_vd_ccbh
+from task7_cmb_boltzmann import ts_early_params
+
+
+def check_no_nan_inf(obj, path=""):
+    if isinstance(obj, float):
+        if math.isnan(obj) or math.isinf(obj):
+            raise AssertionError(f"Non-finite float at {path}: {obj}")
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            check_no_nan_inf(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            check_no_nan_inf(v, f"{path}[{i}]")
+
+
+def main():
+    print("=== 1. Physics Invariant Checks ===")
+    for zp, s0, label in [(1.86, 1.2244, "MD14"), (3.50, 1.0322, "hiZ")]:
+        bg = solve_ps_vd_ccbh(0.3102, 67.53, s0, z_peak=zp, n_iter=6)
+        assert bg is not None
+        flat_err = abs(float(bg["E"][0]) - 1.0)
+        assert flat_err < 1e-10, f"{label} E(0) flatness error: {flat_err}"
+        assert np.all((bg["k_eff"] >= -1e-12) & (bg["k_eff"] <= 3.0 + 1e-12)), f"{label} NEC violated"
+        early_om_err = abs(float(bg["Om_m_z"][-1]) - 0.3102)
+        assert early_om_err < 1e-5, f"{label} early Om_m mismatch: {early_om_err}"
+        print(f"  [OK] PS_VD_CCBH_{label}: |E(0)-1|={flat_err:.2e}, k_eff in [{bg['k_eff'].min():.3f}, {bg['k_eff'].max():.3f}], early Om_m err={early_om_err:.2e}")
+
+    tp = ts_early_params(0.737, 65.30)
+    lhs = tp["omega_m_eff"]
+    rhs = tp["Om_bare"] * ((tp["Hbar0"] / 100.0) ** 2) * (tp["gamma0"] ** 3)
+    ts_id_err = abs(lhs - rhs)
+    assert ts_id_err < 1e-14, f"Timescape algebraic identity mismatch: {ts_id_err}"
+    print(f"  [OK] Timescape early-universe identity error: {ts_id_err:.2e}")
+
+    print("\n=== 2. Results JSON Integrity ===")
+    json_files = sorted(glob.glob("results/task*.json"))
+    assert len(json_files) >= 18, f"Expected >= 18 task JSONs, got {len(json_files)}"
+    data = {}
+    for jf in json_files:
+        with open(jf) as f:
+            obj = json.load(f)
+        check_no_nan_inf(obj, jf)
+        data[os.path.basename(jf)] = obj
+    t18 = data["task18_killswitch_audit.json"]
+    assert t18["ks3_exact_gr_ltb_and_local"]["ltb_void_30Mpch"]["hamiltonian_constraint_max_rel_err"] < 1e-12
+    assert t18["ks3_exact_gr_ltb_and_local"]["ltb_turnaround_2e13Msun"]["hamiltonian_constraint_max_rel_err"] < 1e-12
+    print(f"  [OK] {len(json_files)} JSON outputs parsed cleanly (0 NaN/Inf, LTB HamRes < 1e-12)")
+
+    print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
+    tex = open("paper/main.tex").read()
+    bib = open("paper/references.bib").read()
+    readme = open("README.md").read()
+    bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
+    cite_keys = {k.strip() for grp in re.findall(r"\\cite[tp]?\{([^}]+)\}", tex) for k in grp.split(",")}
+    missing = cite_keys - bib_keys
+    assert not missing, f"Missing bib keys: {missing}"
+
+    begs = re.findall(r"\\begin\{([^}]+)\}", tex)
+    ends = re.findall(r"\\end\{([^}]+)\}", tex)
+    assert sorted(begs) == sorted(ends), "Unbalanced LaTeX environments"
+    in_tab = False
+    for i, ln in enumerate(tex.splitlines(), 1):
+        if r"\begin{tabular}" in ln:
+            in_tab = True
+        elif r"\end{tabular}" in ln:
+            in_tab = False
+        elif not in_tab and re.search(r"(?<!\\)&", ln):
+            raise AssertionError(f"Unescaped & at paper/main.tex:{i}: {ln}")
+
+    # Cross-check key numbers against executed JSON results
+    t16 = data["task16_union3_and_full_camb_joint.json"]["full_camb_joint_6probe"]
+    dchi2_md = t16["PS_VD_CCBH_MD14"]["tot_chi2"] - t16["Flat_LCDM"]["tot_chi2"]
+    assert f"{dchi2_md:.2f}" in tex and f"{dchi2_md:.2f}" in readme
+    assert f"{t16['PS_VD_CCBH_MD14']['A_phi_phi']:.4f}" in tex and f"{t16['PS_VD_CCBH_MD14']['A_phi_phi']:.4f}" in readme
+
+    # Host-path leakage and GitHub < 25 MB check
+    leak_pat = re.compile(r"/(?:media|home)/")
+    for pat in ["README.md", "paper/*", "docs/*.md", "src/*.py", "scripts/*.py", "configs/*"]:
+        for fn in glob.glob(pat):
+            txt = open(fn, encoding="utf-8", errors="ignore").read()
+            assert not leak_pat.search(txt), f"Host path leaked in {fn}"
+
+    for pat in ["docs/*", "results/*", "results/figures/*", "paper/*", "src/*", "scripts/*", "configs/*"]:
+        for fn in glob.glob(pat):
+            if os.path.isfile(fn):
+                assert os.path.getsize(fn) < 25 * 1024 * 1024, f"File >= 25 MB: {fn}"
+
+    pdf_sz = os.path.getsize("docs/adiabatic_timescape_compendium.pdf")
+    assert 100_000 < pdf_sz < 25 * 1024 * 1024
+    print(f"  [OK] LaTeX (0 missing bibkeys, balanced), numerical consistency, 0 host paths, PDF={pdf_sz/1024/1024:.2f} MB")
+    print("\nALL VERIFICATION CHECKS PASSED.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 # From Inhomogeneous Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
 
-### An 18-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
+### A 19-Task Multi-Probe Confrontation of $\Lambda = 0$ Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Historic Data
 
 *Author: **Matic Šubelj** · Paper: [`paper/main.tex`](paper/main.tex) · Compendium: [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · Reproducible from `src/` & `scripts/fetch_data.py`*
 
@@ -37,6 +37,9 @@ This repository tests whether cosmic acceleration can arise **without a cosmolog
 
 ![Multi-Survey BIC Scorecard Across Pantheon+, DES-SN5YR Dovekie, and Cosmic Chronometers](results/figures/fig9_multisurvey_challenger_consistency.png)
 *Figure 9 — Multi-survey $\Delta{\rm BIC}$ scorecard and 32 Cosmic Chronometers $H(z)$: `PS-VD-CCBH` ($\Lambda = 0$) is the only model beating Flat $\Lambda$CDM across every survey.*
+
+![Kill-Switch Stress Tests and Next-Generation Forecasts](results/figures/fig10_killswitches_and_forecasts.png)
+*Figure 10 — Kill-switch stress tests and next-generation forecasts (Tasks 18–19): Pantheon+ $z_{\min}$ & PV stability, exact GR LTB turnaround virialization ($k_{\rm loc} \to 0$) with $S_8$ bracket, DESI Y5/Euclid $\Delta H/H$, and ELT/ANDES redshift drift.*
 
 ---
 
@@ -102,16 +105,20 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/task16_union3_and_full_camb_joint.py
 .venv/bin/python src/task17_historic_consistency_checks.py
 .venv/bin/python src/task18_killswitch_audit.py     # Four kill-switch stress tests
+.venv/bin/python src/task19_uncertainties_and_forecasts.py
+.venv/bin/python scripts/verify_all.py              # Fast physics, JSON & LaTeX self-test
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
-  && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py
+  && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py \
+  && .venv/bin/python src/generate_fig10_killswitches_forecasts.py
 ```
 
 | Path | Content |
 |---|---|
 | [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib) | Submission-ready arXiv / JCAP LaTeX manuscript (Matic Šubelj) |
-| [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Full derivations, tables, and Figures 1–9 |
-| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–18) |
-| `src/` | Analysis scripts (`task1`–`task18`, `generate_fig*`) |
+| [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Full derivations, tables, and Figures 1–10 |
+| [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–19) |
+| [`scripts/verify_all.py`](scripts/verify_all.py) | Automated physics, numerical consistency & hygiene suite |
+| `src/` | Analysis scripts (`task1`–`task19`, `generate_fig*`) |
 | `results/` | JSON outputs, CAMB spectra cache, and Figures 1–9 |
 | `configs/` | Parameter manifests and Einstein-Toolkit template |
 

@@ -8,6 +8,7 @@ import os
 import subprocess
 import tarfile
 import urllib.request
+import numpy as np
 
 EXPECTED_SHA256 = {
     "data/zenodo_12729746/full_input.csv": "b154dbabab083ed4b2c3bc4dcf80d19bf713c5c8e0bb6fbf412a25e9b453df61",
@@ -106,7 +107,13 @@ def main():
         print("[extract] data/2mrs/2mrs_v240.tgz -> data/2mrs/")
         with tarfile.open("data/2mrs/2mrs_v240.tgz", "r:gz") as tar:
             tar.extractall("data/2mrs")
-    print("[done] All Phase A datasets ready.")
+
+    covd_txt = "data/zenodo_12729746/PP_1690_COVd.txt"
+    covd_npy = "data/zenodo_12729746/PP_1690_COVd.npy"
+    if os.path.exists(covd_txt) and not os.path.exists(covd_npy):
+        print(f"[cache] Converting {covd_txt} -> {covd_npy}...")
+        np.save(covd_npy, np.loadtxt(covd_txt))
+    print("[done] All datasets downloaded, verified, and cached.")
 
 
 if __name__ == "__main__":
