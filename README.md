@@ -110,6 +110,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
   && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py \
   && .venv/bin/python src/generate_fig10_killswitches_forecasts.py
+# Formal Lean 4 proofs (requires elan / Lean v4.36.0 + Mathlib cache; see formal/README.md)
+(cd formal && ./check_proofs.sh)
 ```
 
 | Path | Content |
@@ -118,8 +120,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) | Full derivations, tables, and Figures 1–10 |
 | [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) | Task-by-task empirical scorecard (Tasks 1–19) |
 | [`scripts/verify_all.py`](scripts/verify_all.py) | Automated physics, numerical consistency & hygiene suite |
+| [`formal/`](formal/README.md) | Machine-checked Lean 4 `v4.36.0` + Mathlib proofs (0 `sorry`s, standard axioms only) |
 | `src/` | Analysis scripts (`task1`–`task19`, `generate_fig*`) |
-| `results/` | JSON outputs, CAMB spectra cache, and Figures 1–9 |
+| `results/` | JSON outputs, CAMB spectra cache, and Figures 1–10 |
 | `configs/` | Parameter manifests and Einstein-Toolkit template |
 
 ## Citation and License

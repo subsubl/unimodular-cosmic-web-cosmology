@@ -95,19 +95,29 @@ def main():
 
     # Host-path leakage and GitHub < 25 MB check
     leak_pat = re.compile(r"/(?:media|home)/")
-    for pat in ["README.md", "paper/*", "docs/*.md", "src/*.py", "scripts/*.py", "configs/*"]:
+    scan_patterns = [
+        "README.md", "paper/*", "docs/*.md", "src/*.py", "scripts/*.py", "configs/*",
+        "formal/*.md", "formal/*.sh", "formal/*.toml", "formal/*.lean", "formal/LambdaCDM/*.lean",
+    ]
+    for pat in scan_patterns:
         for fn in glob.glob(pat):
             txt = open(fn, encoding="utf-8", errors="ignore").read()
             assert not leak_pat.search(txt), f"Host path leaked in {fn}"
 
-    for pat in ["docs/*", "results/*", "results/figures/*", "paper/*", "src/*", "scripts/*", "configs/*"]:
+    lean_files = sorted(glob.glob("formal/*.lean") + glob.glob("formal/LambdaCDM/*.lean"))
+    assert len(lean_files) == 6, f"Expected 6 Lean files in formal/, got {len(lean_files)}"
+    for lf in lean_files:
+        ltxt = open(lf, encoding="utf-8").read()
+        assert not re.search(r"\bsorry\b", ltxt), f"Found sorry in {lf}"
+
+    for pat in ["docs/*", "results/*", "results/figures/*", "paper/*", "src/*", "scripts/*", "configs/*", "formal/*"]:
         for fn in glob.glob(pat):
             if os.path.isfile(fn):
                 assert os.path.getsize(fn) < 25 * 1024 * 1024, f"File >= 25 MB: {fn}"
 
     pdf_sz = os.path.getsize("docs/adiabatic_timescape_compendium.pdf")
     assert 100_000 < pdf_sz < 25 * 1024 * 1024
-    print(f"  [OK] LaTeX (0 missing bibkeys, balanced), numerical consistency, 0 host paths, PDF={pdf_sz/1024/1024:.2f} MB")
+    print(f"  [OK] LaTeX (0 missing bibkeys, balanced), {len(lean_files)} Lean files (0 sorrys), 0 host paths, PDF={pdf_sz/1024/1024:.2f} MB")
     print("\nALL VERIFICATION CHECKS PASSED.")
 
 

@@ -1,0 +1,18 @@
+import LambdaCDM
+
+#print axioms LambdaCDM.TimescapeIdentity.om_bare_mul_gamma0_cube
+#print axioms LambdaCDM.TimescapeIdentity.omega_m_eff_lt_dressed_h2
+#print axioms LambdaCDM.TimescapeIdentity.timescape_fiducial_omega_m_lt_0p1
+#print axioms LambdaCDM.PSVDCCBH.w_bh_mem_Icc
+#print axioms LambdaCDM.PSVDCCBH.null_energy_condition
+#print axioms LambdaCDM.PSVDCCBH.virialized_host_decoupling
+#print axioms LambdaCDM.PSVDCCBH.exact_flatness_closure
+#print axioms LambdaCDM.PSVDCCBH.hiz_baryon_survival_gt_85pct
+#print axioms LambdaCDM.GRTurnaroundLTB.hasDerivAt_R_ltb
+#print axioms LambdaCDM.GRTurnaroundLTB.hasDerivAt_t_ltb
+#print axioms LambdaCDM.GRTurnaroundLTB.ltb_hamiltonian_constraint
+#print axioms LambdaCDM.GRTurnaroundLTB.ltb_turnaround_decoupling
+#print axioms LambdaCDM.GRTurnaroundLTB.ltb_turnaround_overdensity
+#print axioms LambdaCDM.GRTurnaroundLTB.ltb_delta_ta_bounds
+#print axioms LambdaCDM.RedshiftDrift.deltaV_pos_iff
+#print axioms LambdaCDM.RedshiftDrift.deltaV_eq_zero_iff

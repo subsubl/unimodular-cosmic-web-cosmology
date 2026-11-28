@@ -1,0 +1,21 @@
+# LambdaCDM — Lean 4 + Mathlib Formalization
+
+Self-contained Lean 4 (`v4.36.0`) + `Mathlib` formalization of the exact analytical theorems and physical invariants underlying *From Two-Domain Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes* (`PBH_adiabatic_tidal_torque`).
+
+All toolchains, caches, and build artifacts live strictly inside this directory (`.elan/`, `.cache/`, `.lake/`).
+
+## Proved Modules (Zero `sorry`s, Standard Axioms Only)
+
+| Module | Theorems Proved | Paper / Task Link |
+|---|---|---|
+| `LambdaCDM/TimescapeIdentity.lean` | `om_bare_mul_gamma0_cube`, `omega_m_eff_eq_bare_gamma_cube`, `hf_gt_one`, `omega_m_eff_lt_dressed_h2`, `om_dressed_strict_anti`, `timescape_fiducial_omega_m_lt_0p1` | Task 7 (CMB early-universe suppression & falsification of Timescape) |
+| `LambdaCDM/PSVDCCBH.lean` | `k_eff_mem_Icc`, `w_bh_eq`, `w_bh_mem_Icc`, `null_energy_condition`, `virialized_host_decoupling`, `exact_flatness_closure`, `hiz_baryon_survival_gt_85pct` | Tasks 11–18 (`PS-VD-CCBH` NEC, virial decoupling, flatness & FRB baryon survival) |
+| `LambdaCDM/GRTurnaroundLTB.lean` | `hasDerivAt_R_ltb`, `hasDerivAt_t_ltb`, `Rdot_eq_ratio_derivs`, `ltb_hamiltonian_constraint`, `ltb_turnaround_decoupling`, `ltb_turnaround_overdensity`, `ltb_delta_ta_bounds` | Task 18 (Exact GR LTB spherical collapse Hamiltonian constraint & turnaround) |
+| `LambdaCDM/RedshiftDrift.lean` | `deltaV_eq_c_dt_zDot_div`, `deltaV_pos_iff`, `deltaV_eq_zero_iff` | Task 19B (ELT/ANDES Sandage–Loeb redshift-drift kinematics) |
+
+## Verification
+
+```bash
+chmod +x check_proofs.sh
+./check_proofs.sh
+```

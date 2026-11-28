@@ -16,3 +16,11 @@ __pycache__/
 # OS & environment files
 .DS_Store
 .env
+
+# Lean 4 toolchains & build caches
+formal/.lake/
+formal/.elan/
+formal/.cache/
+*.olean
+*.ilean
+*.trace
