@@ -1,0 +1,396 @@
+{
+  "historic_checks": {
+    "Flat_LCDM": {
+      "H0": 68.1424586453006,
+      "rdrag_Mpc": 147.6027558074362,
+      "age_z0_Gyr": 13.803,
+      "age_z10_Myr": 474.8,
+      "q0": -0.546,
+      "z_transition": 0.665,
+      "chi2_historic_SDSS_BOSS_eBOSS_12pt": 13.8,
+      "f_dep_total_matter_pct": 0.0,
+      "baryon_converted_if_baryon_only_pct": 0.0,
+      "baryon_surviving_if_baryon_only_pct": 100.0,
+      "historic_bao_details": [
+        {
+          "z": 0.106,
+          "qty": "DV_over_rs",
+          "obs": 2.976,
+          "pred": 3.056,
+          "pull": 0.6
+        },
+        {
+          "z": 0.15,
+          "qty": "DV_over_rs",
+          "obs": 4.466,
+          "pred": 4.261,
+          "pull": -1.22
+        },
+        {
+          "z": 0.38,
+          "qty": "DM_over_rs",
+          "obs": 10.234,
+          "pred": 10.306,
+          "pull": 0.43
+        },
+        {
+          "z": 0.38,
+          "qty": "DH_over_rs",
+          "obs": 24.98,
+          "pred": 24.403,
+          "pull": -0.79
+        },
+        {
+          "z": 0.51,
+          "qty": "DM_over_rs",
+          "obs": 13.366,
+          "pred": 13.361,
+          "pull": -0.02
+        },
+        {
+          "z": 0.51,
+          "qty": "DH_over_rs",
+          "obs": 22.317,
+          "pred": 22.608,
+          "pull": 0.51
+        },
+        {
+          "z": 0.698,
+          "qty": "DM_over_rs",
+          "obs": 17.858,
+          "pred": 17.381,
+          "pull": -1.45
+        },
+        {
+          "z": 0.698,
+          "qty": "DH_over_rs",
+          "obs": 19.326,
+          "pred": 20.201,
+          "pull": 1.64
+        },
+        {
+          "z": 1.48,
+          "qty": "DM_over_rs",
+          "obs": 30.688,
+          "pred": 30.064,
+          "pull": -0.78
+        },
+        {
+          "z": 1.48,
+          "qty": "DH_over_rs",
+          "obs": 13.261,
+          "pred": 12.938,
+          "pull": -0.59
+        },
+        {
+          "z": 2.334,
+          "qty": "DM_over_rs",
+          "obs": 37.5,
+          "pred": 39.089,
+          "pull": 1.38
+        },
+        {
+          "z": 2.334,
+          "qty": "DH_over_rs",
+          "obs": 8.99,
+          "pred": 8.64,
+          "pull": -1.79
+        }
+      ]
+    },
+    "w0waCDM": {
+      "H0": 67.37954641086593,
+      "rdrag_Mpc": 147.3688659059715,
+      "age_z0_Gyr": 13.768,
+      "age_z10_Myr": 473.3,
+      "q0": -0.343,
+      "z_transition": 0.748,
+      "chi2_historic_SDSS_BOSS_eBOSS_12pt": 14.09,
+      "f_dep_total_matter_pct": 0.0,
+      "baryon_converted_if_baryon_only_pct": 0.0,
+      "baryon_surviving_if_baryon_only_pct": 100.0,
+      "historic_bao_details": [
+        {
+          "z": 0.106,
+          "qty": "DV_over_rs",
+          "obs": 2.976,
+          "pred": 3.061,
+          "pull": 0.64
+        },
+        {
+          "z": 0.15,
+          "qty": "DV_over_rs",
+          "obs": 4.466,
+          "pred": 4.256,
+          "pull": -1.25
+        },
+        {
+          "z": 0.38,
+          "qty": "DM_over_rs",
+          "obs": 10.234,
+          "pred": 10.249,
+          "pull": 0.09
+        },
+        {
+          "z": 0.38,
+          "qty": "DH_over_rs",
+          "obs": 24.98,
+          "pred": 24.115,
+          "pull": -1.19
+        },
+        {
+          "z": 0.51,
+          "qty": "DM_over_rs",
+          "obs": 13.366,
+          "pred": 13.271,
+          "pull": -0.47
+        },
+        {
+          "z": 0.51,
+          "qty": "DH_over_rs",
+          "obs": 22.317,
+          "pred": 22.398,
+          "pull": 0.14
+        },
+        {
+          "z": 0.698,
+          "qty": "DM_over_rs",
+          "obs": 17.858,
+          "pred": 17.264,
+          "pull": -1.81
+        },
+        {
+          "z": 0.698,
+          "qty": "DH_over_rs",
+          "obs": 19.326,
+          "pred": 20.118,
+          "pull": 1.49
+        },
+        {
+          "z": 1.48,
+          "qty": "DM_over_rs",
+          "obs": 30.688,
+          "pred": 29.986,
+          "pull": -0.88
+        },
+        {
+          "z": 1.48,
+          "qty": "DH_over_rs",
+          "obs": 13.261,
+          "pred": 13.041,
+          "pull": -0.4
+        },
+        {
+          "z": 2.334,
+          "qty": "DM_over_rs",
+          "obs": 37.5,
+          "pred": 39.086,
+          "pull": 1.38
+        },
+        {
+          "z": 2.334,
+          "qty": "DH_over_rs",
+          "obs": 8.99,
+          "pred": 8.705,
+          "pull": -1.46
+        }
+      ]
+    },
+    "PS_VD_CCBH_MD14": {
+      "H0": 67.53410909875997,
+      "rdrag_Mpc": 147.31217524972058,
+      "age_z0_Gyr": 13.764,
+      "age_z10_Myr": 472.8,
+      "q0": -0.385,
+      "z_transition": 0.743,
+      "chi2_historic_SDSS_BOSS_eBOSS_12pt": 13.63,
+      "f_dep_total_matter_pct": 8.67,
+      "baryon_converted_if_baryon_only_pct": 55.2,
+      "baryon_surviving_if_baryon_only_pct": 44.8,
+      "historic_bao_details": [
+        {
+          "z": 0.106,
+          "qty": "DV_over_rs",
+          "obs": 2.976,
+          "pred": 3.063,
+          "pull": 0.65
+        },
+        {
+          "z": 0.15,
+          "qty": "DV_over_rs",
+          "obs": 4.466,
+          "pred": 4.26,
+          "pull": -1.23
+        },
+        {
+          "z": 0.38,
+          "qty": "DM_over_rs",
+          "obs": 10.234,
+          "pred": 10.257,
+          "pull": 0.14
+        },
+        {
+          "z": 0.38,
+          "qty": "DH_over_rs",
+          "obs": 24.98,
+          "pred": 24.116,
+          "pull": -1.18
+        },
+        {
+          "z": 0.51,
+          "qty": "DM_over_rs",
+          "obs": 13.366,
+          "pred": 13.277,
+          "pull": -0.43
+        },
+        {
+          "z": 0.51,
+          "qty": "DH_over_rs",
+          "obs": 22.317,
+          "pred": 22.374,
+          "pull": 0.1
+        },
+        {
+          "z": 0.698,
+          "qty": "DM_over_rs",
+          "obs": 17.858,
+          "pred": 17.264,
+          "pull": -1.81
+        },
+        {
+          "z": 0.698,
+          "qty": "DH_over_rs",
+          "obs": 19.326,
+          "pred": 20.082,
+          "pull": 1.42
+        },
+        {
+          "z": 1.48,
+          "qty": "DM_over_rs",
+          "obs": 30.688,
+          "pred": 29.976,
+          "pull": -0.89
+        },
+        {
+          "z": 1.48,
+          "qty": "DH_over_rs",
+          "obs": 13.261,
+          "pred": 13.05,
+          "pull": -0.38
+        },
+        {
+          "z": 2.334,
+          "qty": "DM_over_rs",
+          "obs": 37.5,
+          "pred": 39.088,
+          "pull": 1.38
+        },
+        {
+          "z": 2.334,
+          "qty": "DH_over_rs",
+          "obs": 8.99,
+          "pred": 8.718,
+          "pull": -1.39
+        }
+      ]
+    },
+    "PS_VD_CCBH_hiZ": {
+      "H0": 67.44699958229819,
+      "rdrag_Mpc": 147.4670853772905,
+      "age_z0_Gyr": 13.784,
+      "age_z10_Myr": 473.9,
+      "q0": -0.429,
+      "z_transition": 0.67,
+      "chi2_historic_SDSS_BOSS_eBOSS_12pt": 13.2,
+      "f_dep_total_matter_pct": 2.35,
+      "baryon_converted_if_baryon_only_pct": 15.0,
+      "baryon_surviving_if_baryon_only_pct": 85.0,
+      "historic_bao_details": [
+        {
+          "z": 0.106,
+          "qty": "DV_over_rs",
+          "obs": 2.976,
+          "pred": 3.071,
+          "pull": 0.72
+        },
+        {
+          "z": 0.15,
+          "qty": "DV_over_rs",
+          "obs": 4.466,
+          "pred": 4.275,
+          "pull": -1.14
+        },
+        {
+          "z": 0.38,
+          "qty": "DM_over_rs",
+          "obs": 10.234,
+          "pred": 10.303,
+          "pull": 0.41
+        },
+        {
+          "z": 0.38,
+          "qty": "DH_over_rs",
+          "obs": 24.98,
+          "pred": 24.252,
+          "pull": -1.0
+        },
+        {
+          "z": 0.51,
+          "qty": "DM_over_rs",
+          "obs": 13.366,
+          "pred": 13.339,
+          "pull": -0.13
+        },
+        {
+          "z": 0.51,
+          "qty": "DH_over_rs",
+          "obs": 22.317,
+          "pred": 22.468,
+          "pull": 0.26
+        },
+        {
+          "z": 0.698,
+          "qty": "DM_over_rs",
+          "obs": 17.858,
+          "pred": 17.337,
+          "pull": -1.59
+        },
+        {
+          "z": 0.698,
+          "qty": "DH_over_rs",
+          "obs": 19.326,
+          "pred": 20.108,
+          "pull": 1.47
+        },
+        {
+          "z": 1.48,
+          "qty": "DM_over_rs",
+          "obs": 30.688,
+          "pred": 30.007,
+          "pull": -0.85
+        },
+        {
+          "z": 1.48,
+          "qty": "DH_over_rs",
+          "obs": 13.261,
+          "pred": 12.966,
+          "pull": -0.53
+        },
+        {
+          "z": 2.334,
+          "qty": "DM_over_rs",
+          "obs": 37.5,
+          "pred": 39.063,
+          "pull": 1.36
+        },
+        {
+          "z": 2.334,
+          "qty": "DH_over_rs",
+          "obs": 8.99,
+          "pred": 8.676,
+          "pull": -1.61
+        }
+      ]
+    }
+  }
+}
