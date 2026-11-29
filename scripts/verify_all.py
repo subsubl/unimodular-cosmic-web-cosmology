@@ -84,9 +84,12 @@ def main():
     t25 = data["task25_full_camb_mcmc.json"]
     assert t25["mcmc_models"]["PS_VD_CCBH_MD14"]["delta_DIC_vs_LCDM"] < -10.0
     assert t25["mcmc_models"]["PS_VD_CCBH_hiZ"]["delta_DIC_vs_LCDM"] < -5.0
+    t26 = data["task26_unimodular_screened_gravity.json"]
+    assert t26["part26a_bayesian_penalty_test"]["DES5YR_joint"]["USDSG_Screened_DM2Phi"]["delta_logZ_vs_LCDM"] > 2.0
+    assert t26["part26b_c_camb_structure_euclid_slip"]["USDSG_Screened_DM2Phi"]["tot_structure_17pt"] < 10.0
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 12, f"Expected 12 PNG figures, got {len(figs)}"
-    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14)")
+    assert len(figs) == 13, f"Expected 13 PNG figures, got {len(figs)}"
+    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG verified)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
     tex = open("paper/main.tex").read()
@@ -127,7 +130,7 @@ def main():
             assert not leak_pat.search(txt), f"Host path leaked in {fn}"
 
     lean_files = sorted(glob.glob("formal/*.lean") + glob.glob("formal/LambdaCDM/*.lean"))
-    assert len(lean_files) == 7, f"Expected 7 Lean files in formal/, got {len(lean_files)}"
+    assert len(lean_files) == 8, f"Expected 8 Lean files in formal/, got {len(lean_files)}"
     for lf in lean_files:
         ltxt = open(lf, encoding="utf-8").read()
         assert not re.search(r"\bsorry\b", ltxt), f"Found sorry in {lf}"

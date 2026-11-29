@@ -19,3 +19,7 @@ import LambdaCDM
 #print axioms LambdaCDM.CovariantPerturbations.covariant_bianchi_background_sum
 #print axioms LambdaCDM.CovariantPerturbations.halo_biased_sink_strict_damping
 #print axioms LambdaCDM.CovariantPerturbations.lpt_turnaround_jacobian_mem_Ioo
+#print axioms LambdaCDM.UnimodularScreenedGravity.unimodular_vacuum_trace_free_decoupling
+#print axioms LambdaCDM.UnimodularScreenedGravity.horndeski_no_ghost_pos
+#print axioms LambdaCDM.UnimodularScreenedGravity.nonminimal_gravitational_slip_lt_one
+#print axioms LambdaCDM.UnimodularScreenedGravity.screened_core_exact_gr

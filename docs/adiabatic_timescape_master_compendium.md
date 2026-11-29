@@ -525,3 +525,8 @@ Implementing the exact early-universe Timescape-to-FLRW mapping (Duley, Nazer & 
 ![Point-Lens Carrier Exclusion and Rival-Model Shootout](../results/figures/fig11_lensing_and_graveyard.png)
 
 ![Covariant Perturbations, 3D 2LPT Web, Zero-Shot Cross-Validation, and Full CAMB MCMC](../results/figures/fig12_deep_validation.png)
+
+16. **Task 26 — Unimodular Screened Dark-Sector Gravity (`USDSG`, `results/task26_unimodular_screened_gravity.json`, Fig. 13):**
+    * Confronting three concrete, ghost-free, baryon-uncoupled Lagrangian realizations of Unimodular trace-free gravity (decoupling $\Lambda_{\mathrm{QFT}}$ automatically) through 18 `dynesty` nested-sampling runs, full `CAMB`, 17-pt structure growth, Euclid DR1 slip forecasts, and blind zero-shot cross-validation cleanly eliminates pure Symmetron thawing (`USDSG_Symmetron_CDM`, $\Delta\mathrm{BIC} = +8.85$ on DES-SN5YR, $\chi^2_{\mathrm{CMB}} = 257.2$) and penalizes thawing non-minimal curvature coupling (`USDSG_NonMinimal_R`, $F(\phi) = 1 - \xi\phi^2$, $Q_s > 1$, $c_T = 1$, Euclid DR1 slip $\mu(0.5) = 1.045, \Sigma = 1.012, \eta_{\mathrm{slip}} = 0.938$, $\chi^2_{\mathrm{CMB}} = 278.4, \chi^2_{17} = 19.2$), isolating **`USDSG_Screened_DM2Phi`** (Unimodular Virial-Screened CDM $\to$ Smooth Condensate, $k_{\mathrm{cosmo}} = 3$, $100\%$ FRB baryons conserved, $\alpha_{\mathrm{compact}} = 0$) as the unique survivor: $\Delta\ln Z = +2.82 / +7.95 / +4.12$ ($\Delta\mathrm{BIC} = -3.69 / -13.51 / -9.62$) across DES-SN5YR / Pantheon+ / Union3, Planck CMB $240.2$ ($A_{\phi\phi} = 1.0046$), $S_8 = 0.775$ ($\chi^2_{17} = 8.0$), and blind zero-shot 3-SN $\Delta\chi^2 = -22.18$.
+
+![Unimodular Screened Dark-Sector Gravity Confrontation and Euclid DR1 Slip](../results/figures/fig13_usdsg_confrontation.png)
