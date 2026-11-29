@@ -145,6 +145,10 @@ Out-of-sample predictive $\Delta\chi^2_{\mathrm{test}}$ vs. Flat $\Lambda$CDM wi
 ![Task 32 Covariant Action Landscape](results/figures/fig19_covariant_action.png)
 *Figure 19 — (A) Unified $(w_{\mathrm{eff}}(1.5), w_{\mathrm{eff}}(0))$ plane showing all tested scalar and Horndeski $G_3$ Lagrangians miss the DESI DR2 phantom-crossing + thawing target, while the Henneaux–Teitelboim $\theta_+$-screened action lands squarely inside; (B) Brown–Kuchař two-phase $w_{\mathrm{cond}}(z) = -(1 - f_{\mathrm{vir,NB}}) \ge -1$ vs. emergent ghost-free $w_{\mathrm{eff}}(z)$.*
 
+### Animations (`results/figures/`)
+* [`results/figures/anim1_cosmic_web_and_weff.mp4`](results/figures/anim1_cosmic_web_and_weff.mp4) (`1.39 MB`) — Synchronized $z = 4.5 \to 0$ evolution of the $128^3$ `CAMB`-initialized cosmic-web slab alongside $w_{\mathrm{eff}}(z)$, $\langle S_{\mathrm{web}}\rangle(z)$, and $f_{\mathrm{vir}}(z)$ (`src/generate_animations.py`).
+* [`results/figures/anim2_32task_probe_gauntlet.mp4`](results/figures/anim2_32task_probe_gauntlet.mp4) (`0.39 MB`) — Animated 6-probe gauntlet comparing Two-Domain Timescape, Point-Lens CCBH, Scalar $P(X,\phi)$/Horndeski $G_3$, $w_0 w_a$CDM, and the surviving N-Body HT Unimodular Condensate ($\Lambda_{\mathrm{bare}} = 0$).
+
 ---
 
 ## Core Theoretical Law & Falsifiable Predictions
