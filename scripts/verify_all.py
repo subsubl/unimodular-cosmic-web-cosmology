@@ -105,8 +105,12 @@ def main():
     t30 = data["task30_covariant_perturbations_and_predictions.json"]
     assert t30["part30b_covariant_perturbations_isw"]["NBody_ZeroLambda_Mmin_unbiased"]["tot_structure_chi2_18pt"] < 12.0
     assert t30["part30b_covariant_perturbations_isw"]["NBody_ZeroLambda_Mmin_halo_biased"]["tot_structure_chi2_18pt"] > 40.0
+    t31 = data["task31_cobaya_planck_plik.json"]
+    assert t31["models"]["PS_VD_CCBH_MD14"]["delta_BIC_vs_LCDM"] < 0.0
+    assert t31["models"]["NBody_ZeroLambda_Mmin"]["delta_BIC_vs_LCDM"] < 0.0
+    assert t31["models"]["w0waCDM"]["delta_BIC_vs_LCDM"] > 0.0
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 17, f"Expected 17 PNG figures, got {len(figs)}"
+    assert len(figs) == 18, f"Expected 18 PNG figures, got {len(figs)}"
     print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG/Disformal/ZeroLambda3D verified)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
