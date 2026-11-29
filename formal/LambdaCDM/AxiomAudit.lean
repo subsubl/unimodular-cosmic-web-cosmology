@@ -28,3 +28,8 @@ import LambdaCDM
 #print axioms LambdaCDM.DisformalMicroAction.canonical_scalar_non_phantom
 #print axioms LambdaCDM.DisformalMicroAction.disformal_effective_phantom_identity
 #print axioms LambdaCDM.DisformalMicroAction.ghost_free_apparent_phantom_crossing
+#print axioms LambdaCDM.DissipativeUnimodular.condensate_nec_satisfied
+#print axioms LambdaCDM.DissipativeUnimodular.unimodular_master_weff_identity
+#print axioms LambdaCDM.DissipativeUnimodular.pure_lambda_no_thawing
+#print axioms LambdaCDM.DissipativeUnimodular.high_z_ghost_free_phantom_crossing
+#print axioms LambdaCDM.DissipativeUnimodular.late_z_automatic_halo_thawing

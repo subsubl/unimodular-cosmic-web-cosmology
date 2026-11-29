@@ -90,9 +90,14 @@ def main():
     t27 = data["task27_disformal_microscopic_action.json"]
     assert t27["part27a_3d_web_disformal_screening"]["S_web_zdis_3p2"][0] < 0.80 * t27["part27a_3d_web_disformal_screening"]["S_hom_zdis_3p2"][0]
     assert t27["part27b_bayesian_penalty"]["DES5YR_joint"]["Disformal_Web_1p"]["delta_logZ_vs_LCDM"] > t27["part27b_bayesian_penalty"]["DES5YR_joint"]["Disformal_Homog_2p"]["delta_logZ_vs_LCDM"]
+    t28 = data["task28_unimodular_dissipative_action.json"]
+    for sv in ["DES5YR_joint", "PantheonPlus_joint", "Union3_joint"]:
+        assert t28["part28a_bayesian_penalty"][sv]["Unimod_ZeroLambda_Web_Rvir"]["delta_logZ_vs_LCDM"] > 3.0
+        assert t28["part28a_bayesian_penalty"][sv]["Unimod_ZeroLambda_Web_Rvir"]["delta_BIC_vs_LCDM"] < 0.0
+    assert t28["part28b_camb_structure_zeroshot"]["Unimod_ZeroLambda_Web_Rvir"]["zero_shot_3SN_dChi2_vs_LCDM"] < -15.0
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 14, f"Expected 14 PNG figures, got {len(figs)}"
-    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG & Disformal verified)")
+    assert len(figs) == 15, f"Expected 15 PNG figures, got {len(figs)}"
+    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG/Disformal/ZeroLambda3D verified)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
     tex = open("paper/main.tex").read()
@@ -133,7 +138,7 @@ def main():
             assert not leak_pat.search(txt), f"Host path leaked in {fn}"
 
     lean_files = sorted(glob.glob("formal/*.lean") + glob.glob("formal/LambdaCDM/*.lean"))
-    assert len(lean_files) == 9, f"Expected 9 Lean files in formal/, got {len(lean_files)}"
+    assert len(lean_files) == 10, f"Expected 10 Lean files in formal/, got {len(lean_files)}"
     for lf in lean_files:
         ltxt = open(lf, encoding="utf-8").read()
         assert not re.search(r"\bsorry\b", ltxt), f"Found sorry in {lf}"
