@@ -87,9 +87,12 @@ def main():
     t26 = data["task26_unimodular_screened_gravity.json"]
     assert t26["part26a_bayesian_penalty_test"]["DES5YR_joint"]["USDSG_Screened_DM2Phi"]["delta_logZ_vs_LCDM"] > 2.0
     assert t26["part26b_c_camb_structure_euclid_slip"]["USDSG_Screened_DM2Phi"]["tot_structure_17pt"] < 10.0
+    t27 = data["task27_disformal_microscopic_action.json"]
+    assert t27["part27a_3d_web_disformal_screening"]["S_web_zdis_3p2"][0] < 0.80 * t27["part27a_3d_web_disformal_screening"]["S_hom_zdis_3p2"][0]
+    assert t27["part27b_bayesian_penalty"]["DES5YR_joint"]["Disformal_Web_1p"]["delta_logZ_vs_LCDM"] > t27["part27b_bayesian_penalty"]["DES5YR_joint"]["Disformal_Homog_2p"]["delta_logZ_vs_LCDM"]
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 13, f"Expected 13 PNG figures, got {len(figs)}"
-    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG verified)")
+    assert len(figs) == 14, f"Expected 14 PNG figures, got {len(figs)}"
+    print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG & Disformal verified)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
     tex = open("paper/main.tex").read()
@@ -130,7 +133,7 @@ def main():
             assert not leak_pat.search(txt), f"Host path leaked in {fn}"
 
     lean_files = sorted(glob.glob("formal/*.lean") + glob.glob("formal/LambdaCDM/*.lean"))
-    assert len(lean_files) == 8, f"Expected 8 Lean files in formal/, got {len(lean_files)}"
+    assert len(lean_files) == 9, f"Expected 9 Lean files in formal/, got {len(lean_files)}"
     for lf in lean_files:
         ltxt = open(lf, encoding="utf-8").read()
         assert not re.search(r"\bsorry\b", ltxt), f"Found sorry in {lf}"

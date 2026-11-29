@@ -23,3 +23,8 @@ import LambdaCDM
 #print axioms LambdaCDM.UnimodularScreenedGravity.horndeski_no_ghost_pos
 #print axioms LambdaCDM.UnimodularScreenedGravity.nonminimal_gravitational_slip_lt_one
 #print axioms LambdaCDM.UnimodularScreenedGravity.screened_core_exact_gr
+#print axioms LambdaCDM.DisformalMicroAction.disformal_screening_mem_Ioc
+#print axioms LambdaCDM.DisformalMicroAction.disformal_halo_quenching
+#print axioms LambdaCDM.DisformalMicroAction.canonical_scalar_non_phantom
+#print axioms LambdaCDM.DisformalMicroAction.disformal_effective_phantom_identity
+#print axioms LambdaCDM.DisformalMicroAction.ghost_free_apparent_phantom_crossing

@@ -1,6 +1,6 @@
 # From Two-Domain Timescape to Virialization-Decoupled Cosmologically Coupled Black Holes
 
-**A 26-Task Multi-Probe Confrontation of $\Lambda = 0$ & Unimodular Screened Dark-Sector Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Astrophysical Bounds**
+**A 27-Task Multi-Probe Confrontation of $\Lambda = 0$ & Unimodular Screened Dark-Sector Cosmologies Against Planck 2018, DESI DR2, Pantheon+, Union3, DES-SN5YR, and Astrophysical Bounds**
 
 **Author:** Matic Šubelj  
 **Manuscript:** [`paper/main.tex`](paper/main.tex) · **Master Compendium:** [`docs/adiabatic_timescape_compendium.pdf`](docs/adiabatic_timescape_compendium.pdf) · **Audit Log:** [`docs/phase_a_b_c_verification_report.md`](docs/phase_a_b_c_verification_report.md) · **Lean 4 Proofs:** [`formal/`](formal/README.md) · **Self-Test:** [`scripts/verify_all.py`](scripts/verify_all.py)
@@ -9,7 +9,7 @@
 
 ## Executive Summary: What Is Disproved and What Survives
 
-This repository performs a self-contained, reproducible 26-task investigation of whether late-time cosmic acceleration can emerge **without a bare cosmological constant ($\Lambda_{\mathrm{bare}} = 0$)** from nonlinear cosmic structure formation:
+This repository performs a self-contained, reproducible 27-task investigation of whether late-time cosmic acceleration can emerge **without a bare cosmological constant ($\Lambda_{\mathrm{bare}} = 0$)** from nonlinear cosmic structure formation:
 
 1. **Disproved — Two-Domain Buchert–Timescape (Tasks 1–8 & 18):** Although Wiltshire's dust tracker fits late-time supernovae (Pantheon+ $\ln B = +5.19$), free-$r_d$ DESI BAO ($f_{v0} \approx 0.737$), and wall-frame growth ($S_8 = 0.792$), a first-principles `CAMB 2.0.5` Boltzmann confrontation proves its early-universe physical matter density drops $32\%$ below Planck ($\omega_m^{\mathrm{eff}} = 0.0963$), failing the 215-bin Planck 2018 $TT + TE + EE$ spectra ($\chi^2 = 2616.5 / 215$, joint $\Delta\ln Z = -55$ to $-134$). Exact non-tracker virializing-wall Buchert ODEs fail to rescue it ($\chi^2_{\mathrm{DESI}} \ge 132.2$), and an exact GR Lemaître–Tolman–Bondi (LTB) $30\,\mathrm{Mpc}/h$ void yields a gravitational lapse $9{,}813\times$ smaller than Timescape requires.
 2. **Survived Macro-Law — Virialization-Decoupled Coupled Dark Energy (`PS-VD-CCBH`, Tasks 9–19):** Coupling vacuum-interior energy growth to the local expansion rate $H_{\mathrm{loc}}(t)$ yields a zero-free-shape Press–Schechter decoupling law, $k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)]$, adding only **one parameter ($\sigma_0$)** beyond Flat $\Lambda$CDM ($k_{\mathrm{tot}} = 7$, $\Lambda_{\mathrm{bare}} = 0$, NEC-satisfying $0 \le k_{\mathrm{eff}} \le 3$). It beats **both** Flat $\Lambda$CDM and 8-parameter $w_0 w_a$CDM across **all three** supernova compilations (Pantheon+, Union3, DES-SN5YR Dovekie), reaches **$\Delta\chi^2 = -23.75$ ($4.87\sigma$, $\Delta\mathrm{BIC} = -16.11$)** in an uncompressed 2,081-point full-Boltzmann `CAMB` fit, and independently recovers the galaxy-group virialization mass scale ($M_{\mathrm{vir}} \sim 10^{13.2}$–$10^{14.0}\,M_\odot$).
@@ -17,6 +17,7 @@ This repository performs a self-contained, reproducible 26-task investigation of
 4. **Disproved Micro-Carrier — Discrete Stellar/IMBH Point Lenses Above $10^{-3}\,M_\odot$ & Halo-Biased Conversion (Tasks 17, 20, 22):** Convolving $250{,}000$-ray Poisson lensing magnification PDFs against $2{,}651$ real DES-SN5YR and Pantheon+ Type Ia supernovae excludes discrete point-mass dark-energy carriers with $M \ge 9.99 \times 10^{-4}\,M_\odot$ at **$12.1\sigma$ ($\Delta\chi^2 = +147.38$, $\alpha_{\mathrm{compact}} < 0.13$)** for `MD14` and **$11.9\sigma$ ($\Delta\chi^2 = +141.37$, $\alpha_{\mathrm{compact}} < 0.14$)** for `hiZ`. Independently, solving exact relativistic covariant perturbation equations ($\nabla_\nu T^{\mu\nu}_{(m)} = -Q u^\mu_{(m)}$; Task 22) excludes halo-biased stellar conversion ($b_{\mathrm{MW}} > 1$) at **$12.8\sigma$ ($S_8 = 0.607$)** while showing that **unbiased conversion ($\delta Q / Q = \delta_m$)** matches all 18 linear-structure points simultaneously ($\chi^2 = 7.91$ across SDSS RSD, DESI DR1 Full-Shape $f\sigma_8$, DES-Y3/KiDS-1000/HSC-Y3 $S_8 = 0.774$, and ISW $A_{\mathrm{ISW}} = 1.015$; 2,099-pt grand $\Delta\chi^2 = -31.46, 5.6\sigma$). Viable physical realizations are thus restricted to **high-$z$ sub-planetary carriers ($M \ll 10^{-3}\,M_\odot$)** or a **smooth/unbiased vacuum condensate**.
 5. **First-Principles 3D Cosmic Web, Blind Zero-Shot Predictions & 24-Walker Full-Boltzmann `CAMB` MCMC (Tasks 23–25):** Replacing spherical Press–Schechter with exact Sheth–Tormen ellipsoidal tidal collapse (`ST-VD-CCBH`) improves the DES-SN5YR fit ($\Delta\chi^2 = -11.26, \Delta\mathrm{BIC} = -3.73$, $M_{\mathrm{vir}}^{\mathrm{ST}} = 2.83 \times 10^{13}\,M_\odot$) alongside a $128^3$ `CAMB`-initialized 2LPT web simulation; `PS-VD-CCBH` wins **5 out of 5** blind zero-shot out-of-sample splits ($\Sigma\Delta\chi^2_{\mathrm{test}} = -89.87$ for `MD14` and $-65.19$ for `hiZ`, whereas $w_0 w_a$CDM fails 4/5 with $+36.77$); and 24-walker uncompressed 2,081-pt `CAMB` MCMC confirms $\Delta\mathrm{DIC} = -14.55$ ($\Delta\mathrm{BIC} = -9.57$, $p_D = 7.07$) for `MD14` and $\Delta\mathrm{DIC} = -8.34$ ($\Delta\mathrm{BIC} = -4.07$, $p_D = 7.50$) for `hiZ`.
 6. **Surviving Unified Theory — Unimodular Screened Dark-Sector Gravity (`USDSG`, Task 26):** Confronting three concrete, ghost-free, baryon-uncoupled Lagrangian realizations through 18 `dynesty` nested-sampling runs, full `CAMB`, 17-pt structure growth, Euclid DR1 slip forecasts, and blind zero-shot cross-validation eliminates pure Symmetron thawing ($\Delta\mathrm{BIC} = +8.85$ on DES5YR) and penalizes Non-Minimal $F(\phi)R$ on CMB + $S_8$ ($\mu(0.5) = 1.045$, $\eta_{\mathrm{slip}} = 0.938$, $\chi^2_{\mathrm{Struct17}} = 19.2$), isolating **Unimodular Virial-Screened Cold Dark Matter $\to$ Smooth Condensate (`USDSG_Screened_DM2Phi`)** as the unique survivor clearing *every* gate: $\Lambda_{\mathrm{QFT}}$ decoupled via trace-free gravity, $100\%$ FRB baryons intact, $\alpha_{\mathrm{compact}} = 0$, $\Delta\ln Z = +2.82 / +7.95 / +4.12$ ($\Delta\mathrm{BIC} = -3.69 / -13.51 / -9.62$) across DES5YR / Pantheon+ / Union3, Planck CMB $240.2$ ($A_{\phi\phi} = 1.0046$), $S_8 = 0.775$ ($\chi^2_{17} = 8.0$), and zero-shot 3-SN $\Delta\chi^2 = -22.18$.
+7. **Microscopic Action Audit — Automatic 3D Disformal Quenching & Canonical Kinetic No-Go (Task 27):** Testing a closed-form covariant disformal scalar action ($\tilde{g}_{\mu\nu} = e^{-2\beta_0\phi/M_{\mathrm{Pl}}}g_{\mu\nu} + M_{\mathrm{dis}}^{-4}\partial_\mu\phi\partial_\nu\phi$) directly on the $128^3$ 2LPT cosmic web proves that nonlinear halo collapse **automatically quenches** late-time coupling by **$22.6\%$** ($S_{\mathrm{hom}}(0) = 0.987 \to S_{\mathrm{web,3D}}(0) = 0.764$, zero Press–Schechter input), letting `Disformal_Web_1p` beat `Disformal_Homog_2p` across all 3 SN surveys ($\Delta\ln Z = -0.24 / +1.52 / -0.95$ vs. $-1.82 / -0.22 / -2.37$; zero-shot $-13.90$ vs. $-1.46$). **However**, canonical runaway kinetic energy ($-E^2\varphi'^2$ in our Lean-proved identity $\tilde{\rho}_{\mathrm{DE,eff}}' = -E^2\varphi'^2 + 3\Delta\Omega_c e^{-3x}$) overwhelms the $0.3\%$ CDM depletion, keeping $w_{\mathrm{eff}}(z) > -1$ everywhere and degrading Planck CMB ($259.0$, $A_{\phi\phi} = 0.966$) and $S_8 = 0.800$. This establishes a clean **Canonical Kinetic No-Go**: realizing `USDSG_Screened_DM2Phi` from a microscopic action requires suppressing late-time scalar kinetic energy (e.g., via non-canonical/cuscuton dynamics or dissipative Unimodular CDM$\to\tilde{\Lambda}$ transfer).
 
 ---
 
@@ -115,6 +116,10 @@ Out-of-sample predictive $\Delta\chi^2_{\mathrm{test}}$ vs. Flat $\Lambda$CDM wi
 ![Task 26 Unimodular Screened Dark-Sector Gravity Confrontation and Euclid DR1 Slip](results/figures/fig13_usdsg_confrontation.png)
 *Figure 13 — (A) 18-run `dynesty` Bayesian Penalty Test ($\Delta\ln Z$) across DES-SN5YR, Union3, and Pantheon+; (B) simultaneous full-Boltzmann Planck 215-bin CMB vs. 17-point linear structure growth (isolating `USDSG_Screened_DM2Phi` in the lower-left win zone: $S_8 = 0.775, A_{\phi\phi} = 1.0046$, $100\%$ surviving baryons, $\alpha_{\mathrm{compact}} = 0$); (C) ghost-free effective $w_{\mathrm{eff}}(z)$ across all three USDSG branches; (D) falsifiable Euclid DR1 gravitational slip ($\mu, \Sigma, \eta_{\mathrm{slip}}$) for the non-minimal $F(\phi)R$ branch vs. exact GR in screened cluster cores.*
 
+### 8. Microscopic Disformal Action: 3D Halo Quenching & Canonical Kinetic No-Go (Task 27)
+![Task 27 Unimodular Disformal Microscopic Action — 3D Halo Quenching and Canonical Kinetic No-Go](results/figures/fig14_disformal_micro.png)
+*Figure 14 — (A) Direct $128^3$ 2LPT cosmic-web disformal screening $\langle S_{\mathrm{dis}}(\rho_{\mathrm{DM}})\rangle_{\mathrm{mass}}$ vs. homogeneous $S_{\mathrm{hom}}(z)$ at $M_{\mathrm{dis}} \approx 2.9\,\mathrm{meV}$ ($22.6\%$ automatic late-time halo quenching without Press–Schechter input); (B) 9-run `dynesty` Bayesian Penalty Test showing 3D web quenching beats homogeneous disformal on all 3 SN surveys yet falls short of `USDSG_Screened_DM2Phi`; (C) Planck 2018 CMB vs. $S_8$ kinetic drag; (D) exact $w_{\mathrm{eff}}(z)$ illustrating the Canonical Kinetic-Energy No-Go.*
+
 ---
 
 ## Core Theoretical Law & Falsifiable Predictions
@@ -142,6 +147,7 @@ All core algebraic identities, Null Energy Condition bounds, exact LTB turnaroun
 | [`formal/LambdaCDM/RedshiftDrift.lean`](formal/LambdaCDM/RedshiftDrift.lean) | Exact Sandage–Loeb velocity drift $\Delta v(z)$ sign criteria and $H(z) = H_0(1 + z)$ zero-drift crossing | Task 19 (ELT/ANDES forecasts) |
 | [`formal/LambdaCDM/CovariantPerturbations.lean`](formal/LambdaCDM/CovariantPerturbations.lean) | Exact covariant Bianchi continuity sum, unbiased sink vanishing, Mo–White bias $b_{\mathrm{MW}} > 1$ strict overdensity damping, and 2LPT turnaround Jacobian $16/(9\pi^2) \in (0, 1)$ | Tasks 22–23 (Covariant perturbations & 2LPT web) |
 | [`formal/LambdaCDM/UnimodularScreenedGravity.lean`](formal/LambdaCDM/UnimodularScreenedGravity.lean) | Exact trace-free unimodular $\Lambda_{\mathrm{QFT}}$ decoupling, Horndeski no-ghost positivity $Q_s > 0$, unscreened slip $\eta_{\mathrm{slip}} < 1$, and screened-core GR restoration | Task 26 (Unimodular Screened Gravity) |
+| [`formal/LambdaCDM/DisformalMicroAction.lean`](formal/LambdaCDM/DisformalMicroAction.lean) | Disformal screening bounds $S_{\mathrm{dis}} \in (0, 1]$, automatic overdense halo quenching, canonical non-phantom bound $w_\phi \ge -1$, and exact ghost-free phantom-crossing identity | Task 27 (Disformal Microscopic Action) |
 
 ---
 
@@ -166,12 +172,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/task23_3d_2lpt_tidal_cosmic_web.py            # 128^3 2LPT tidal web & Sheth-Tormen test
 .venv/bin/python src/task24_blind_cross_validation.py              # 5-split blind zero-shot cross-validation
 .venv/bin/python src/task25_full_camb_mcmc.py                      # 24-walker 7-param full-Boltzmann CAMB MCMC
+.venv/bin/python src/task26_unimodular_screened_gravity.py         # 18-run Unimodular Screened Dark-Sector Gravity
+.venv/bin/python src/task27_disformal_microscopic_action.py        # 3D cosmic-web disformal action & kinetic no-go
 
-# 3. Regenerate all figures (Figures 1–12) and run the < 5s automated verification suite
+# 3. Regenerate all figures (Figures 1–14) and run the < 5s automated verification suite
 .venv/bin/python src/generate_figures.py && .venv/bin/python src/generate_fig6_cmb.py \
   && .venv/bin/python src/generate_fig8_gr_astrophysics.py && .venv/bin/python src/generate_fig9_multisurvey.py \
   && .venv/bin/python src/generate_fig10_killswitches_forecasts.py && .venv/bin/python src/generate_fig11_lensing_and_graveyard.py \
-  && .venv/bin/python src/generate_fig12_deep_validation.py
+  && .venv/bin/python src/generate_fig12_deep_validation.py && .venv/bin/python src/generate_fig13_usdsg.py \
+  && .venv/bin/python src/generate_fig14_disformal_micro.py
 .venv/bin/python scripts/verify_all.py
 
 # 4. Verify machine-checked Lean 4 + Mathlib proofs (see formal/README.md)
