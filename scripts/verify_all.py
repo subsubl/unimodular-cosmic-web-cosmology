@@ -95,8 +95,15 @@ def main():
         assert t28["part28a_bayesian_penalty"][sv]["Unimod_ZeroLambda_Web_Rvir"]["delta_logZ_vs_LCDM"] > 3.0
         assert t28["part28a_bayesian_penalty"][sv]["Unimod_ZeroLambda_Web_Rvir"]["delta_BIC_vs_LCDM"] < 0.0
     assert t28["part28b_camb_structure_zeroshot"]["Unimod_ZeroLambda_Web_Rvir"]["zero_shot_3SN_dChi2_vs_LCDM"] < -15.0
+    t29 = data["task29_nbody_zero_lambda_fit.json"]
+    for sv in ["DES5YR_joint", "PantheonPlus_joint", "Union3_joint"]:
+        assert t29["part29b_bayesian_penalty"][sv]["NBody_ZeroLambda_Mmin"]["delta_logZ_vs_LCDM"] > 3.0
+        assert t29["part29b_bayesian_penalty"][sv]["NBody_ZeroLambda_Mmin"]["delta_BIC_vs_LCDM"] < 0.0
+    t29n = data["task29_nbody_web.json"]
+    quench = 1.0 - t29n["snapshots"][-1]["S_m128"][3] / t29n["snapshots"][-1]["S_hom"][3]
+    assert 0.05 < quench < 0.15, f"N-body late-time quenching out of expected range: {quench}"
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 15, f"Expected 15 PNG figures, got {len(figs)}"
+    assert len(figs) == 16, f"Expected 16 PNG figures, got {len(figs)}"
     print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG/Disformal/ZeroLambda3D verified)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
