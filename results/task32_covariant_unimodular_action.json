@@ -1,0 +1,64 @@
+{
+  "horndeski_g3_audit": {
+    "G3_plusX_g0p2": {
+      "status": "regular_ghost_free",
+      "min_Qs": 1.0,
+      "dm_dep_pct": 4.02,
+      "w_eff_z0": -0.9357,
+      "w_eff_z15": -0.9633,
+      "w_eff_z20": -0.9242
+    },
+    "G3_plusX_g1p0": {
+      "status": "regular_ghost_free",
+      "min_Qs": 1.0,
+      "dm_dep_pct": 4.77,
+      "w_eff_z0": -0.9447,
+      "w_eff_z15": -0.9577,
+      "w_eff_z20": -0.9191
+    },
+    "G3_plusX_g5p0": {
+      "status": "regular_ghost_free",
+      "min_Qs": 1.0,
+      "dm_dep_pct": 4.45,
+      "w_eff_z0": -0.9364,
+      "w_eff_z15": -0.9596,
+      "w_eff_z20": -0.9237
+    },
+    "G3_minusX_g2p0": {
+      "status": "ghost_or_singular",
+      "min_Qs": 0.0
+    }
+  },
+  "ht_covariant_action": {
+    "action": "S_HT + S_b + S_r + S_CDM[theta_+, S_dis]",
+    "Lambda_bare": 0.0,
+    "gamma0_crit": 0.02902,
+    "dm_depletion_pct": 3.6,
+    "max_friedmann_err": 2.8227542525627314e-10,
+    "z_grid": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "w_cond_two_phase": [
+      -0.8971,
+      -0.9582,
+      -0.9874,
+      -0.9968,
+      -0.9993,
+      -0.9999
+    ],
+    "w_eff_z": [
+      -0.9093,
+      -0.9883,
+      -1.0433,
+      -1.0844,
+      -1.1228,
+      -1.2032
+    ]
+  },
+  "elapsed_s": 0.1
+}

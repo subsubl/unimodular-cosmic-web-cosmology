@@ -134,3 +134,8 @@ Evaluated at the Task 16 full-Boltzmann best fits:
 ### Task 31 — Official `Cobaya` Planck 2018 (`lowT + SimAll lowE + Plik-lite + Lensing`) Audit (`results/task31_cobaya_planck_plik.json`, Fig. 18)
 
 * **Official `Cobaya 3.6.2` Planck 2018 Likelihoods ($N_{\mathrm{eff}} = 2{,}547$):** `Flat_LCDM` ($\chi^2 = 2675.98, \tau = 0.0585$); `w0waCDM` ($\Delta\chi^2 = -10.83, \Delta\mathrm{BIC} = +4.86$); **`PS_VD_CCBH_MD14`** ($\Delta\chi^2 = -11.23, \Delta\mathrm{BIC} = -3.39, \tau = 0.0552, S_8 = 0.790$); **`NBody_ZeroLambda_Mmin`** ($\Lambda_{\mathrm{bare}} = 0$, $\Delta\chi^2 = -8.75, \Delta\mathrm{BIC} = -0.91, \tau = 0.0547, S_8 = 0.803$). Both $\Lambda = 0$ survivors beat both `Flat_LCDM` and `w0waCDM` on $\Delta\mathrm{BIC}$.
+
+### Task 32 — Covariant Henneaux–Teitelboim $\theta_+$-Screened Action & Horndeski $G_3$ Audit (`results/task32_covariant_unimodular_action.json`, Fig. 19)
+
+* **Horndeski $G_3$ Braiding Audit:** $+X + g_3 X \Box\phi$ stays ghost-free ($Q_s = 1.000$) yet pinned at $w_{\mathrm{eff}} > -0.964$; braided $-X + g_3 X \Box\phi$ hits $Q_s \le 0$ early-universe ghost boundaries.
+* **Covariant HT $\theta_+$-Screened Action:** Using the local 4-scalar $\theta_+ = \max(\nabla_\mu u^\mu_c, 0)$ and Brown–Kuchař two-phase partition reproduces `NBody_ZeroLambda_Mmin` ($w_{\mathrm{eff}}(2 \to 0) = -1.123 \to -0.909$, $3.6\%$ CDM depletion, $\Lambda_{\mathrm{bare}} = 0$). Machine-checked in `formal/LambdaCDM/UnimodularCovariantAction.lean` (`0 sorry`s).

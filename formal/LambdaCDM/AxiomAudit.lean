@@ -37,3 +37,8 @@ import LambdaCDM
 #print axioms LambdaCDM.KessenceNoGo.kessence_nec
 #print axioms LambdaCDM.KessenceNoGo.pxphi_effective_phantom_identity
 #print axioms LambdaCDM.KessenceNoGo.pxphi_kinetic_obstruction
+#print axioms LambdaCDM.UnimodularCovariantAction.theta_virial_switch_off
+#print axioms LambdaCDM.UnimodularCovariantAction.theta_web_active
+#print axioms LambdaCDM.UnimodularCovariantAction.ht_unimodular_bianchi_balance
+#print axioms LambdaCDM.UnimodularCovariantAction.two_phase_condensate_eos_eq
+#print axioms LambdaCDM.UnimodularCovariantAction.two_phase_condensate_nec

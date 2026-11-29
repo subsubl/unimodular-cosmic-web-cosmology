@@ -17,6 +17,7 @@ All toolchains, caches, and build artifacts live strictly inside this directory 
 | `LambdaCDM/DisformalMicroAction.lean` | `disformal_screening_mem_Ioc`, `disformal_halo_quenching`, `canonical_scalar_non_phantom`, `disformal_effective_phantom_identity`, `ghost_free_apparent_phantom_crossing` | Task 27 (Microscopic disformal screening, automatic halo quenching & exact ghost-free phantom crossing) |
 | `LambdaCDM/DissipativeUnimodular.lean` | `condensate_nec_satisfied`, `unimodular_master_weff_identity`, `pure_lambda_no_thawing`, `high_z_ghost_free_phantom_crossing`, `late_z_automatic_halo_thawing` | Task 28 (Zero-kinetic unimodular master identity, pure-$\Lambda$ no-thawing & automatic halo thawing) |
 | `LambdaCDM/KessenceNoGo.lean` | `kessence_causal_and_stable`, `kessence_nec`, `pxphi_effective_phantom_identity`, `pxphi_kinetic_obstruction` | Task 30 (General $P(X,\phi)$ causal/NEC bounds & kinetic phantom-crossing obstruction) |
+| `LambdaCDM/UnimodularCovariantAction.lean` | `theta_virial_switch_off`, `theta_web_active`, `ht_unimodular_bianchi_balance`, `two_phase_condensate_eos_eq`, `two_phase_condensate_nec` | Task 32 (Henneaux–Teitelboim $\theta$-screened covariant current & Brown–Kuchař two-phase EoS) |
 
 ## Verification
 
