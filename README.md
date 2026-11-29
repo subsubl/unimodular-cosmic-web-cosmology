@@ -148,6 +148,7 @@ Out-of-sample predictive $\Delta\chi^2_{\mathrm{test}}$ vs. Flat $\Lambda$CDM wi
 ### Animations (`results/figures/`)
 * [`results/figures/anim1_cosmic_web_and_weff.mp4`](results/figures/anim1_cosmic_web_and_weff.mp4) (`1.39 MB`) — Synchronized $z = 4.5 \to 0$ evolution of the $128^3$ `CAMB`-initialized cosmic-web slab alongside $w_{\mathrm{eff}}(z)$, $\langle S_{\mathrm{web}}\rangle(z)$, and $f_{\mathrm{vir}}(z)$ (`src/generate_animations.py`).
 * [`results/figures/anim2_32task_probe_gauntlet.mp4`](results/figures/anim2_32task_probe_gauntlet.mp4) (`0.39 MB`) — Animated 6-probe gauntlet comparing Two-Domain Timescape, Point-Lens CCBH, Scalar $P(X,\phi)$/Horndeski $G_3$, $w_0 w_a$CDM, and the surviving N-Body HT Unimodular Condensate ($\Lambda_{\mathrm{bare}} = 0$).
+* [`results/figures/anim3_3d_cosmic_web_flythrough.mp4`](results/figures/anim3_3d_cosmic_web_flythrough.mp4) (`2.79 MB`) — 3D rotating `CAMB`-initialized cosmic-web flythrough ($256\,\mathrm{Mpc}/h$ box, $z = 4.5 \to 0$) showing diffuse $\theta_+ > 0$ filaments vs. gold $\theta_+ \le 0$ virialized halos (`src/generate_anim3_3d_web.py`).
 
 ---
 
