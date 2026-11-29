@@ -101,1568 +101,231 @@ hr {
 </style>
 </head>
 <body>
-<h1 id="adiabatic-tidal-torque-timescape-cosmology-route-b-complete-master-compendium">Adiabatic Tidal-Torque Timescape Cosmology (Route B) — Complete Master Compendium</h1>
-<p><strong>Document Status:</strong> Consolidated Human-Readable &amp; Agent-Ready Specification — Updated with Phase A Executed Numerical Verification Audit (November 2026)<br />
-<strong>Scope:</strong> Full theoretical derivation, exact Buchert–Timescape tracker equations, multi-probe falsifiability matrix, Tests 1–10 pre-flight and stress-test diagnostics, classic and 2026 literature audit, competing-model refutations, plain-English computational pipeline specifications, hardware allocation, GitHub publication standards, and executed Phase A workstation results (Section 12).</p>
+<h1 id="unimodular-cosmic-web-cosmology-complete-master-compendium-tasks-132">Unimodular Cosmic-Web Cosmology — Complete Master Compendium (Tasks 1–32)</h1>
+<p><strong>Author:</strong> Matic Šubelj<br />
+<strong>Status:</strong> Complete 32-Task Scientific Record — Updated November 2026<br />
+<strong>Scope:</strong> Full theoretical derivations, executed numerical audits across Planck 2018 (<code>Cobaya</code> &amp; <code>CAMB</code>), DESI DR2, Pantheon+, Union3, DES-SN5YR, 2MRS, $128^3$ PM N-body cosmic-web simulations, 12 machine-checked Lean 4 + <code>Mathlib</code> proofs (<code>0 sorry</code>s), and Stage-IV falsifiable predictions.</p>
 <hr />
-<h2 id="executive-summary-unified-core-thesis">Executive Summary &amp; Unified Core Thesis</h2>
-<p><strong>Unified Core Thesis:</strong> Dark energy ($\Lambda = 0$) does not exist. What astronomers interpret as the accelerating expansion of the universe is a relativistic time-dilation and spatial-curvature effect—triggered when standard adiabatic dark-matter ridges percolate via quadrupolar tidal torque into an orbitally locked filamentary web ($\mathcal{R}_w = 0$ at $z_{\mathrm{vir}} \approx 8\text{--}12$), hollowing out cosmic voids ($\mathcal{R}_v &lt; 0$) and splitting wall-versus-void clock rates by $36.9\%$ ($f_{v0} = 0.737 \pm 0.029$, $\bar{\gamma}_0 = 1.3685 \pm 0.0145$).</p>
-<h3 id="fiducial-route-b-baseline-parameters">Fiducial Route B Baseline Parameters</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: left;">Symbol</th>
-<th style="text-align: left;">Exact Route B Value</th>
-<th style="text-align: left;">Physical Role</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Present void volume fraction</td>
-<td style="text-align: left;">$f_{v0}$</td>
-<td style="text-align: left;">$0.737 \pm 0.029$</td>
-<td style="text-align: left;">Four-way convergence (Pantheon+, DESI DR2, lensing, CMB)</td>
-</tr>
-<tr>
-<td style="text-align: left;">Present clock-lapse split</td>
-<td style="text-align: left;">$\bar{\gamma}_0 = 1 + \tfrac{1}{2} f_{v0}$</td>
-<td style="text-align: left;">$1.3685 \pm 0.0145$</td>
-<td style="text-align: left;">$36.9\%$ wall-to-void proper-time offset</td>
-</tr>
-<tr>
-<td style="text-align: left;">Global dressed Hubble constant</td>
-<td style="text-align: left;">$H_0$</td>
-<td style="text-align: left;">$65.3\text{ km s}^{-1}\text{ Mpc}^{-1}$ ($66.15$ joint BAO+SN+$\theta_*$)</td>
-<td style="text-align: left;">Governs CMB $\theta_*$ and high-$z$ lightcone</td>
-</tr>
-<tr>
-<td style="text-align: left;">Bare volume-averaged Hubble rate</td>
-<td style="text-align: left;">$\bar{H}_0$</td>
-<td style="text-align: left;">$51.73\text{ km s}^{-1}\text{ Mpc}^{-1}$</td>
-<td style="text-align: left;">Governs volume-averaged Buchert expansion</td>
-</tr>
-<tr>
-<td style="text-align: left;">Local outflow-boosted Hubble rate</td>
-<td style="text-align: left;">$H_{\mathrm{loc}}$</td>
-<td style="text-align: left;">$73.03\text{ km s}^{-1}\text{ Mpc}^{-1}$</td>
-<td style="text-align: left;">Local $z &lt; 0.15$ void-wall outflow rate</td>
-</tr>
-<tr>
-<td style="text-align: left;">Local void expansion ceiling</td>
-<td style="text-align: left;">$H_{v,\mathrm{wall}} = \tfrac{3}{2}\bar{H}_0$</td>
-<td style="text-align: left;">$77.60\text{ km s}^{-1}\text{ Mpc}^{-1}$</td>
-<td style="text-align: left;">Fixed ratio $H_{v,\mathrm{wall}}/H_0 = 1.1883$ (brackets SH0ES)</td>
-</tr>
-<tr>
-<td style="text-align: left;">Dressed matter density today</td>
-<td style="text-align: left;">$\Omega_{M0}^{\mathrm{dressed}}$</td>
-<td style="text-align: left;">$0.35992$</td>
-<td style="text-align: left;">Wall-observer apparent matter density</td>
-</tr>
-<tr>
-<td style="text-align: left;">Bare Buchert budget today</td>
-<td style="text-align: left;">$(\Omega_{\mathcal{M}0},\, \Omega_{\mathcal{R}0},\, \Omega_{\mathcal{Q}0})$</td>
-<td style="text-align: left;">$(0.14043,\, 0.88544,\, -0.02588)$</td>
-<td style="text-align: left;">Exact sum $\Omega_{\mathcal{M}} + \Omega_{\mathcal{R}} + \Omega_{\mathcal{Q}} = 1$</td>
-</tr>
-<tr>
-<td style="text-align: left;">Wall proper age today</td>
-<td style="text-align: left;">$\tau_{w,0}$</td>
-<td style="text-align: left;">$13.75\text{ Gyr}$ ($14.55\text{ Gyr}$ at $H_0 = 61.7$)</td>
-<td style="text-align: left;">Stellar/galactic proper clock age</td>
-</tr>
-<tr>
-<td style="text-align: left;">Volume-averaged coordinate age</td>
-<td style="text-align: left;">$t_0$</td>
-<td style="text-align: left;">$17.24\text{ Gyr}$</td>
-<td style="text-align: left;">Global cosmic coordinate age</td>
-</tr>
-<tr>
-<td style="text-align: left;">Physical sound horizons</td>
-<td style="text-align: left;">$(r_s^{\mathrm{phys}},\, r_d^{\mathrm{phys}})$</td>
-<td style="text-align: left;">$(144.43\text{ Mpc},\, 147.09\text{ Mpc})$</td>
-<td style="text-align: left;">Frame-consistent early-universe &amp; dressed-lightcone BAO/CMB rulers</td>
-</tr>
-<tr>
-<td style="text-align: left;">Radial BAO projection</td>
-<td style="text-align: left;">$D_H^{\mathrm{TS}}(z)$</td>
-<td style="text-align: left;">$c / [\bar{\gamma}(z)^{1/3} \bar{H}(z_{\mathrm{wall}})]$</td>
-<td style="text-align: left;">Local-lapse-dressed bare radial BAO ruler ($F_{\mathrm{AP}}(2.33) = 4.507$)</td>
-</tr>
-<tr>
-<td style="text-align: left;">CMB acoustic scale</td>
-<td style="text-align: left;">$100\theta_*^{\mathrm{TS}}$</td>
-<td style="text-align: left;">$1.0411 \pm 0.0004$</td>
-<td style="text-align: left;">Matches Planck ($D_M^{\mathrm{TS}}(z_*) = 13\,873\text{ Mpc}$)</td>
-</tr>
-<tr>
-<td style="text-align: left;">Wall-frame structure growth</td>
-<td style="text-align: left;">$S_8^{\mathrm{dressed}}$</td>
-<td style="text-align: left;">$0.789 \pm 0.018$</td>
-<td style="text-align: left;">Wall-frame EdS mode ($\sigma_{8,0}^{\mathrm{dressed}} = 0.720 \pm 0.016$)</td>
-</tr>
-<tr>
-<td style="text-align: left;">Void–CMB ISW amplitude</td>
-<td style="text-align: left;">$A_{\mathrm{ISW}}^{\mathrm{TS}}$</td>
-<td style="text-align: left;">$1.64 \pm 0.14$</td>
-<td style="text-align: left;">Enhanced Weyl decay across curved voids</td>
-</tr>
-</tbody>
-</table>
-<p><em>Note on Arithmetic Verification:</em> Earlier draft notes cited $\bar{\gamma}_0 = 1.404$, which corresponds to $f_{v0} = 0.808$. On the exact Wiltshire tracker ($\bar{\gamma}_0 = 1 + \tfrac{1}{2} f_{v0}$), $f_{v0} = 0.737$ uniquely gives $\bar{\gamma}_0 = 1.3685$, $\tau_{w,0} = 13.75\text{ Gyr}$, and $r_d^{\mathrm{TS}} = 132.49\text{ Mpc}$. All numbers in this compendium are locked to this exact identity.</p>
-<hr />
-<h2 id="1-origin-first-principles-visual-geometry-clump-and-release">1. Origin &amp; First-Principles Visual Geometry ("Clump-and-Release")</h2>
-<p>Standard $\Lambda\mathrm{CDM}$ cosmology assumes that matter remains statistically smooth on large scales, forcing physicists to invoke an unverified dark-energy fluid ($\Omega_\Lambda \approx 0.685$) to explain distant supernova dimming. Approaching the problem from first principles via spatial geometry directly confronts the cosmological <strong>fitting problem</strong> (Ellis 1984; Ellis &amp; Stoeger 1987) by tracking what happens when gravity evacuates mass from interior volumes onto dense filamentary walls.</p>
-<p>This three-step <strong>Clump-and-Release</strong> mechanism maps one-to-one onto Buchert domain-averaged general relativity (Buchert 2000), structure-driven backreaction (Rasanen 2004), empty-beam light propagation (Dyer &amp; Roeder 1972), and Wiltshire's Timescape framework (Wiltshire 2007):</p>
+<h2 id="executive-summary-what-was-disproved-and-what-survives">Executive Summary: What Was Disproved and What Survives</h2>
+<p>This compendium consolidates a 32-task investigation of whether late-time cosmic acceleration can emerge <strong>without a bare cosmological constant ($\Lambda_{\mathrm{bare}} = 0$)</strong> from nonlinear cosmic structure formation:</p>
 <ol>
-<li><strong>The Early Brake:</strong> Immediately after the Big Bang, matter fills space nearly uniformly. Inward gravity brakes expansion everywhere, spatial curvature is negligible, and cosmic clocks stay synchronized.</li>
-<li><strong>Sideways Clumpiness &amp; The Orbital Clutch:</strong> As matter drains out of proto-void interiors onto $2\text{--}3\sigma$ adiabatic filament ridges framing $R_v \approx 3.0\text{ Mpc}$ cells (visualized as a $24\text{ Mpc}$ lattice of dark expanding void bubbles wrapped in glowing golden filament walls), sideways gravitational tugs from neighboring overdensities deflect radial infall into stable tangential orbits. In gravitational physics, this is <strong>virial equilibrium</strong> ($2K + U = 0$): orbital angular momentum acts as a mechanical clutch that halts radial collapse and locks the spatial curvature of bound walls to zero ($\mathcal{R}_w = 0$) across <em>finite-infinity</em> boundaries (Ellis 1984; Wiltshire 2007).</li>
-<li><strong>Hollow-Core Release &amp; The Lapse Split:</strong> By the relativistic shell theorem, once mass concentrates onto the clumpy outer web, each hollowed-out interior feels zero net inward pull and balloons outward unbraked with negative spatial curvature ($\mathcal{R}_v &lt; 0$), eventually filling $\sim 74\%$ of the universe's volume. Meanwhile, deeper gravitational potentials inside the clumpy, orbiting walls slow wall clocks down by $36.9\%$ relative to clocks in void centers. Observing distant light from a slow-ticking wall across billions of light-years of fast-ticking, negatively curved voids stretches photon wavelengths and arrival intervals into the exact apparent signature of cosmic acceleration.</li>
+<li><strong>Disproved — Two-Domain Buchert–Timescape (Tasks 1–8 &amp; 18):</strong><br />
+   While Wiltshire's tracker fits late-time supernovae (Pantheon+ $\ln B = +5.19$), free-$r_d$ DESI BAO ($f_{v0} \approx 0.737$, $\bar{\gamma}_0 = 1 + \tfrac{1}{2}f_{v0} = 1.3685$), and wall-frame growth ($S_8 = 0.792$), a first-principles <code>CAMB 2.0.5</code> Boltzmann confrontation proves its early-universe physical matter density drops $32\%$ below Planck ($\omega_m^{\mathrm{eff}} = 0.0963$), failing the 215-bin Planck 2018 $TT + TE + EE$ spectra ($\chi^2 = 2616.5 / 215$, joint $\Delta\ln Z = -55$ to $-134$). Exact non-tracker virializing-wall Buchert ODEs fail to rescue it ($\chi^2_{\mathrm{DESI}} \ge 132.2$), and an exact GR Lemaître–Tolman–Bondi (LTB) $30\,\mathrm{Mpc}/h$ void yields a gravitational lapse $9{,}813\times$ smaller than Timescape requires.</li>
+<li><strong>Survived Macro-Law — Virialization-Decoupled Coupled Dark Energy (<code>PS-VD-CCBH</code>, Tasks 9–25):</strong><br />
+   Coupling vacuum-interior energy growth to the local expansion rate $H_{\mathrm{loc}}(t)$ yields a zero-free-shape Press–Schechter decoupling law, $k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)]$, adding only <strong>one parameter ($\sigma_0$)</strong> beyond Flat $\Lambda$CDM ($k_{\mathrm{tot}} = 7$, $\Lambda_{\mathrm{bare}} = 0$, NEC-satisfying $0 \le k_{\mathrm{eff}} \le 3$). It beats <strong>both</strong> Flat $\Lambda$CDM and 8-parameter $w_0 w_a$CDM across <strong>all three</strong> supernova compilations (Pantheon+, Union3, DES-SN5YR), reaches <strong>$\Delta\chi^2 = -23.75$ ($4.87\sigma$, $\Delta\mathrm{BIC} = -16.11$, $A_{\phi\phi} = 1.0010$)</strong> in an uncompressed 2,081-point full-Boltzmann <code>CAMB</code> fit, wins <strong>5 out of 5</strong> blind zero-shot out-of-sample splits ($\Sigma\Delta\chi^2_{\mathrm{test}} = -89.87$), and holds $\Delta\mathrm{DIC} = -14.55$ in 24-walker <code>CAMB</code> MCMC.</li>
+<li><strong>Disproved — Eight Rival Cosmologies, $&gt;10^{-3}\,M_\odot$ Point Lenses &amp; Halo-Biased Conversion (Tasks 17, 20–22):</strong><br />
+   In a head-to-head 11-model shootout across DES-SN5YR ($N = 1{,}867$) and Pantheon+ ($N = 1{,}079$), $R_h = ct$, open $o$CDM, self-accelerating DGP, unvirialized $k = 3$ CCBH, Generalized Chaplygin Gas, $o\Lambda$CDM, and $w$CDM all fail on $\Delta\mathrm{BIC}$. Convolving $250{,}000$-ray Poisson lensing PDFs against $2{,}651$ real SNe Ia excludes discrete point-mass carriers with $M \ge 9.99 \times 10^{-4}\,M_\odot$ at <strong>$12.1\sigma$ ($\Delta\chi^2 = +147.38$, $\alpha_{\mathrm{compact}} &lt; 0.13$)</strong>, and covariant perturbation equations exclude halo-biased stellar conversion ($b_{\mathrm{MW}} &gt; 1$) at <strong>$12.8\sigma$</strong> while unbiased conversion ($\delta Q / Q = \delta_m$) matches all 18 linear-structure points ($\chi^2 = 7.91$, $S_8 = 0.774$).</li>
+<li><strong>Survived Microscopic Theory — Henneaux–Teitelboim $\theta_+$-Screened Unimodular Cosmic-Web Condensate (<code>NBody_ZeroLambda_Mmin</code>, Tasks 26–32):</strong><br />
+   Testing scalar $P(X,\phi)$ Lagrangians and Horndeski $G_3$ Kinetic Gravity Braiding on a genuine $128^3$ <code>CAMB</code>-initialized PM N-body simulation ($256^3$ force mesh, $L = 256\,\mathrm{Mpc}/h$, FoF halos) proves that canonical and braided scalar fields cannot simultaneously cross $w_{\mathrm{eff}}(1.5) &lt; -1.03$ and thaw to $w_{\mathrm{eff}}(0) &gt; -0.94$ without ghosts. By contrast, <strong>Henneaux–Teitelboim Unimodular Gravity</strong> ($S_{\mathrm{HT}}$) coupled to a <strong>Brown–Kuchař two-phase CDM congruence</strong> via the covariant expansion switch $\theta_+ = \max(\nabla_\mu u^\mu_c, 0)$ with exact $\Lambda_{\mathrm{bare}} = 0$ sweeps all 3 SN surveys ($\Delta\ln Z = +3.93 / +6.52 / +4.15$), recovers $\log_{10} M_{\min} \approx 13.7$–$14.0\,M_\odot/h$, cuts 18-pt structure + ISW $\chi^2_{18}$ from $22.12$ ($\Lambda$CDM) to $10.78$ / $8.38$, and beats both <code>Flat_LCDM</code> and <code>w0waCDM</code> in the official <code>Cobaya 3.6.2</code> Planck 2018 (<code>Commander lowT</code> + <code>SimAll lowE</code> + <code>Plik-lite TTTEEE</code> + <code>Lensing</code>) + DESI DR2 + DES-SN5YR + 32 CC joint audit ($\Delta\mathrm{BIC} = -0.91$ for <code>NBody_ZeroLambda_Mmin</code>, $-3.39$ for <code>PS_VD_CCBH_MD14</code>, vs. $+4.86$ for <code>w0waCDM</code>).</li>
 </ol>
 <hr />
-<h2 id="2-the-five-phase-unified-physical-chain-route-b-vs-retired-route-a">2. The Five-Phase Unified Physical Chain (Route B vs. Retired Route A)</h2>
-<p>Standard Timescape cosmology historically left its initial conditions—specifically the wall-locking epoch $z_{\mathrm{vir}}$ and zero-curvature boundary condition ($\mathcal{R}_w = 0$)—as postulates rather than derived dynamical outcomes.</p>
-<h3 id="21-why-clustered-pbh-seeding-route-a-was-retired">2.1 Why Clustered-PBH Seeding (Route A) Was Retired</h3>
-<p>Earlier versions of this framework tested strongly clustered $100\,M_\odot$ primordial black holes ($B_{\mathrm{clust}} \sim 10^5$ at $R_{\mathrm{clust}} = 1.2\text{ Mpc}$) to force wall percolation at $z = 30$. Discrete spatial shot noise generates an isocurvature spectrum $P_{\mathrm{shot}} = f_{\mathrm{PBH}} M_{\mathrm{PBH}} / \rho_{\mathrm{cdm},0}$, which breaks against three modern observational walls:
-* <strong>MIKE/HIRES EFT Lyman-$\alpha$ Forest (2025):</strong> Effective Field Theory analyses (<code>arXiv:2508.04767</code>) constrain linear matter power over $0.6 \lesssim k/(h\text{ Mpc}^{-1}) \lesssim 13$ to the $\lesssim 10\%$ level, ruling out a $10^5$ isocurvature spike at $k \approx 0.5\text{--}1.0\text{ Mpc}^{-1}$.
-* <strong>JWST UV Luminosity Functions (2026):</strong> High-redshift UVLF bounds at $z \sim 4\text{--}10$ (Co &amp; Tadepalli 2026, <code>arXiv:2605.11079</code>) independently clamp small-scale isocurvature power.
-* <strong>Coherent Pre-Virialization Accretion:</strong> Shrinking $R_{\mathrm{clust}}$ below the Lyman-$\alpha$ Jeans scale exposes the entire cluster as a single heavy Poisson object ($M_{\mathrm{cl}} = N_{\mathrm{cl}} M_{\mathrm{PBH}}$) while triggering coherent Bondi accretion across $z = 1100\text{--}100$ (De Luca et al. 2022).</p>
-<p>Accordingly, <strong>Route B decouples wall-locking completely from PBHs</strong>. Any primordial black hole population is demoted to an optional, quiet sub-component ($f_{\mathrm{PBH}} \lesssim 10^{-4}$, $N_{\mathrm{cl}} \lesssim 5$, $f_{\mathrm{PBH}} M_{\mathrm{cl}} \lesssim 50\,M_\odot$), clearing Planck CMB $\mu$-distortions (De Luca, Franciolini &amp; Riotto 2021), disk-accretion limits (Poulin et al. 2017), Lyman-$\alpha$ (Murgia et al. 2019), and JWST UVLF constraints simultaneously. The previously proposed loud $0.44\text{ Hz}$ gravitational-wave hum ($\Omega_{\mathrm{GW}} \sim 10^{-8}$) is retired as a headline prediction; a quiet $f_{\mathrm{PBH}} \lesssim 10^{-4}$ floor merging near $z \sim 10$ produces at most $\Omega_{\mathrm{GW}} \lesssim 10^{-12}$ near $\sim 1.2\text{ Hz}$.</p>
-<h3 id="22-the-five-phase-route-b-architecture">2.2 The Five-Phase Route B Architecture</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Phase</th>
-<th style="text-align: left;">Intuitive Picture</th>
-<th style="text-align: left;">Underlying Relativistic Physics</th>
-<th style="text-align: left;">Quantitative Anchor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>1. Adiabatic Seeding</strong></td>
-<td style="text-align: left;">Standard primordial density ripples grow into ridges and quiet pockets.</td>
-<td style="text-align: left;">Planck adiabatic perturbations ($A_s = 2.10 \times 10^{-9}$, $\sigma(3\text{ Mpc}, 0) \approx 1.6$) form $2\text{--}3\sigma$ filament ridges; optional PBHs stay quiet.</td>
-<td style="text-align: left;">$f_{\mathrm{PBH}} \lesssim 10^{-4}$, $N_{\mathrm{cl}} \lesssim 5$, $f_{\mathrm{PBH}} M_{\mathrm{cl}} \lesssim 50\,M_\odot$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>2. Brake &amp; Orbital Lock</strong></td>
-<td style="text-align: left;">Sideways ridges deflect inward fall into tangential orbits, stiffening walls.</td>
-<td style="text-align: left;">Quadrupolar tidal torque across $2\text{--}3\sigma$ adiabatic walls circularizes infall into virialized orbits, locking wall curvature to zero.</td>
-<td style="text-align: left;">$R_v \approx 3.0\text{ Mpc}$, $\lambda_1^{\mathrm{lin}} = 3.19$, $z_{\mathrm{vir}} \approx 8\text{--}12$ ($f_{vi} \approx 0.088$), $\lambda_{\mathrm{spin}}^{\mathrm{wall}} \approx 0.040$, $\mathcal{R}_w = 0$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>3. Clump-and-Release &amp; Lapse Split</strong></td>
-<td style="text-align: left;">Hollow core expands freely; clumpy wall gravity slows wall clocks.</td>
-<td style="text-align: left;">Buchert–Timescape tracker attractor ($h_r = 2/3$) drives void fraction to $73.7\%$, creating a $36.9\%$ proper-time split.</td>
-<td style="text-align: left;">$f_{v0} = 0.737 \pm 0.029$, $\bar{\gamma}_0 = 1.3685 \pm 0.0145$, $\Omega_{M0}^{\mathrm{dressed}} = 0.35992$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4. Apparent Acceleration</strong></td>
-<td style="text-align: left;">Viewing fast-expanding voids from a slow wall mimics dark energy.</td>
-<td style="text-align: left;">Dressed lightcone geometry fits Pantheon+ SNe Ia, matches Planck $\theta_*$ at $H_0 = 65.3$ while local outflow yields $H_{\mathrm{loc}} = 73.03$, lowers $S_8$, and boosts void ISW.</td>
-<td style="text-align: left;">$H_0 = 65.3$, $H_{\mathrm{loc}} = 73.03$, $100\theta_*^{\mathrm{TS}} = 1.0411$, $S_8^{\mathrm{dressed}} = 0.789$, $A_{\mathrm{ISW}} = 1.64$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>5. Geometric Falsifiability</strong></td>
-<td style="text-align: left;">Direct mechanical tests of void curvature and differential clocks.</td>
-<td style="text-align: left;">$8.2\times$ smaller low-$z$ redshift drift; $\sim 26\%$ deeper void shear troughs; bimodal lens convergence; $r_d$-free DESI DR2 Ly-$\alpha$ AP; pulsar–BH timing ($k = 0$).</td>
-<td style="text-align: left;">ELT/ANDES, Euclid, Roman, TDCOSMO, DESI DR2, SKA/MeerKAT</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="3-exact-analytical-relativistic-derivations">3. Exact Analytical &amp; Relativistic Derivations</h2>
-<h3 id="31-adiabatic-tidal-torque-orbital-capture-wall-locking-mathplaceholdertoken138end">3.1 Adiabatic Tidal-Torque Orbital Capture &amp; Wall Locking ($\mathcal{R}_w = 0$)</h3>
-<p>Grounded in classical Tidal Torque Theory (Peebles 1969; Doroshkevich 1970; White 1984), quadrupolar tidal shear ($\varepsilon_{\mathrm{quad}} \approx 0.35$, linear collapse eigenvalue $\lambda_1^{\mathrm{lin}} = 3.19$) between neighboring adiabatic halo nodes along $3\text{ Mpc}$ cell boundaries imparts specific angular momentum $j(r) \approx \varepsilon_{\mathrm{quad}} (G \Delta M_{\mathrm{cl}} / d_{\mathrm{cl}}^3) r^2 t_{\mathrm{ta}}$ up to turnaround $t_{\mathrm{ta}} = (24\pi G \bar{\rho}_m)^{-1/2}$. Requiring pericenter circularization $j^2(r_{\mathrm{cap}}) / (G \Delta M_{\mathrm{cl}}) = f_{\mathrm{orb}} r_{\mathrm{cap}}$ ($f_{\mathrm{orb}} \approx 0.25$) fixes the <strong>tidal-torque orbital capture radius</strong> and wall virial spin parameter at $z_{\mathrm{vir}} \approx 10$:</p>
-<p>$$r_{\mathrm{cap}} = d_{\mathrm{cl}} \left[ \frac{24\pi f_{\mathrm{orb}}}{\varepsilon_{\mathrm{quad}}^2} \frac{\bar{\rho}_m}{\rho_{\mathrm{cl,cell}}} \right]^{1/3}, \qquad \lambda_{\mathrm{spin}}^{\mathrm{wall}} = \frac{\varepsilon_{\mathrm{quad}}}{8\pi} \left( \frac{\Delta M_{\mathrm{cl}}}{\bar{\rho}_m^{\mathrm{com}} d_{\mathrm{cl}}^3} \right) \mathcal{G}_{\mathrm{geom}} \approx 0.040$$</p>
-<p>Because Wiltshire's $h_r = 2/3$ tracker is a strong dynamical attractor, locking wall curvature ($\mathcal{R}_w = 0$) at $z_{\mathrm{vir}} \approx 8\text{--}12$ ($f_{vi} \approx 0.088$) converges onto the exact same late-time void fraction ($f_{v0} = 0.737$) and lapse split ($\bar{\gamma}_0 = 1.3685$) as earlier locking epochs.</p>
-<h3 id="32-exact-bucherttimescape-tracker-solution-mathplaceholdertoken153end">3.2 Exact Buchert–Timescape Tracker Solution ($h_r = H_w / H_v = 2/3$)</h3>
-<p>With $\mathcal{R}_w = 0$ locked across finite-infinity boundaries, the coupled Buchert Hamiltonian and integrability equations converge onto the exact Wiltshire tracker attractor:</p>
-<p>$$\frac{\mathrm{d}f_v}{\mathrm{d}\ln \bar{a}} = \frac{3 f_v (1 - f_v)}{2 + f_v} \implies \frac{f_v(\bar{z})^{2/3}}{1 - f_v(\bar{z})} = A_0 (1 + \bar{z})^{-1}, \qquad A_0 = \frac{f_{v0}^{2/3}}{1 - f_{v0}} = 3.10255$$</p>
-<p>Along this trajectory, the wall-observer clock lapse $\bar{\gamma}(f_v) \equiv \mathrm{d}t / \mathrm{d}\tau_w$, coordinate age $t_0$, dressed Hubble rate $H_{\mathrm{dressed}}(f_v)$, wall proper time $\tau_w(f_v)$, and dressed matter density parameter take exact closed forms:</p>
-<p>$$\bar{\gamma}(f_v) = 1 + \frac{1}{2} f_v, \qquad t_0 = \frac{4 f_{v0}^2 + f_{v0} + 4}{6 H_0}$$</p>
-<p>$$H_{\mathrm{dressed}}(f_v) = \frac{4 f_v^2 + f_v + 4}{6\, t(f_v)}, \qquad \Omega_M^{\mathrm{dressed}}(f_v) = \frac{1}{2}(1 - f_v)(2 + f_v)$$</p>
-<p>$$\tau_w(f_v) = \frac{2}{3} t(f_v) + \frac{2(1 - f_{v0})}{9 f_{v0}}\, t_0 \ln\!\left(1 + \frac{3 f_v}{2(1 - f_v)}\right)$$</p>
-<p>The observed wall-frame redshift $z$ connects to the bare volume-averaged scale factor $\bar{a}$ via the clock-lapse ratio (Dam, Heinesen &amp; Wiltshire 2017, Appendix A):</p>
-<p>$$1 + z = \frac{\bar{\gamma}(f_v)}{\bar{\gamma}_0}\, \frac{\bar{a}_0}{\bar{a}} = \frac{2 + f_v}{2 + f_{v0}} \left(\frac{f_{v0}}{f_v}\right)^{2/3} \frac{1 - f_v}{1 - f_{v0}}$$</p>
-<h4 id="table-31-exact-tracker-evolution-vs-bare-redshift-mathplaceholdertoken161end">Table 3.1 — Exact Tracker Evolution vs. Bare Redshift ($\bar{z}$)</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Bare Redshift $\bar{z}$</th>
-<th style="text-align: left;">$f_v(\bar{z})$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{M},\mathrm{bare}}$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{R},\mathrm{bare}}$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{Q},\mathrm{bare}}$</th>
-<th style="text-align: left;">$\Omega_M^{\mathrm{dressed}}$</th>
-<th style="text-align: left;">Lapse $\bar{\gamma}(f_v)$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">$1089.9$ (CMB $z_*$)</td>
-<td style="text-align: left;">$1.517 \times 10^{-4}$</td>
-<td style="text-align: left;">$0.99970$</td>
-<td style="text-align: left;">$0.00034$</td>
-<td style="text-align: left;">$-0.00004$</td>
-<td style="text-align: left;">$0.99992$</td>
-<td style="text-align: left;">$1.00008$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$100$</td>
-<td style="text-align: left;">$5.341 \times 10^{-3}$</td>
-<td style="text-align: left;">$0.98936$</td>
-<td style="text-align: left;">$0.01196$</td>
-<td style="text-align: left;">$-0.00132$</td>
-<td style="text-align: left;">$0.99466$</td>
-<td style="text-align: left;">$1.00267$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$10$ (Wall Lock)</strong></td>
-<td style="text-align: left;"><strong>$8.80 \times 10^{-2}$</strong></td>
-<td style="text-align: left;"><strong>$0.8316$</strong></td>
-<td style="text-align: left;"><strong>$0.1869$</strong></td>
-<td style="text-align: left;"><strong>$-0.0185$</strong></td>
-<td style="text-align: left;"><strong>$0.9521$</strong></td>
-<td style="text-align: left;"><strong>$1.04400$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">$5$</td>
-<td style="text-align: left;">$0.2449$</td>
-<td style="text-align: left;">$0.59930$</td>
-<td style="text-align: left;">$0.43740$</td>
-<td style="text-align: left;">$-0.03670$</td>
-<td style="text-align: left;">$0.84750$</td>
-<td style="text-align: left;">$1.12245$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;">$0.5622$</td>
-<td style="text-align: left;">$0.26670$</td>
-<td style="text-align: left;">$0.77090$</td>
-<td style="text-align: left;">$-0.03750$</td>
-<td style="text-align: left;">$0.56080$</td>
-<td style="text-align: left;">$1.28110$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$0$ (Today)</strong></td>
-<td style="text-align: left;"><strong>$0.7370$</strong></td>
-<td style="text-align: left;"><strong>$0.14043$</strong></td>
-<td style="text-align: left;"><strong>$0.88544$</strong></td>
-<td style="text-align: left;"><strong>$-0.02588$</strong></td>
-<td style="text-align: left;"><strong>$0.35992$</strong></td>
-<td style="text-align: left;"><strong>$1.36850$</strong></td>
-</tr>
-</tbody>
-</table>
-<h4 id="table-32-buchert-budget-heinesenclifton-curve-mathplaceholdertoken212end-vs-observed-wall-redshift-mathplaceholdertoken213end">Table 3.2 — Buchert Budget &amp; Heinesen–Clifton Curve ($\Omega_{\mathcal{R}} + 3\Omega_{\mathcal{Q}}$) vs. Observed Wall Redshift ($z$)</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Observed $z$</th>
-<th style="text-align: left;">$f_v(z)$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{M}}$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{R}}$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{Q}}$</th>
-<th style="text-align: left;">$\Omega_{\mathcal{R}} + 3\Omega_{\mathcal{Q}}$</th>
-<th style="text-align: left;">$\bar{\gamma}(f_v)$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>$0.000$</strong> (Today)</td>
-<td style="text-align: left;">$0.7370$</td>
-<td style="text-align: left;">$0.1404$</td>
-<td style="text-align: left;">$0.8854$</td>
-<td style="text-align: left;">$-0.0259$</td>
-<td style="text-align: left;"><strong>$0.8078$</strong></td>
-<td style="text-align: left;">$1.3685$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$0.200$</strong></td>
-<td style="text-align: left;">$0.6923$</td>
-<td style="text-align: left;">$0.1698$</td>
-<td style="text-align: left;">$0.8596$</td>
-<td style="text-align: left;">$-0.0294$</td>
-<td style="text-align: left;"><strong>$0.7714$</strong></td>
-<td style="text-align: left;">$1.3462$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$0.500$</strong></td>
-<td style="text-align: left;">$0.6302$</td>
-<td style="text-align: left;">$0.2138$</td>
-<td style="text-align: left;">$0.8198$</td>
-<td style="text-align: left;">$-0.0337$</td>
-<td style="text-align: left;"><strong>$0.7188$</strong></td>
-<td style="text-align: left;">$1.3151$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$1.000$</strong></td>
-<td style="text-align: left;">$0.5395$</td>
-<td style="text-align: left;">$0.2856$</td>
-<td style="text-align: left;">$0.7529$</td>
-<td style="text-align: left;">$-0.0385$</td>
-<td style="text-align: left;"><strong>$0.6374$</strong></td>
-<td style="text-align: left;">$1.2698$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$1.613$</strong> (Null-cone $R_{\max}$)</td>
-<td style="text-align: left;">$0.4484$</td>
-<td style="text-align: left;">$0.3681$</td>
-<td style="text-align: left;">$0.6732$</td>
-<td style="text-align: left;">$-0.0413$</td>
-<td style="text-align: left;"><strong>$0.5494$</strong></td>
-<td style="text-align: left;">$1.2242$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$2.330$</strong> (DESI Ly-$\alpha$)</td>
-<td style="text-align: left;">$0.3653$</td>
-<td style="text-align: left;">$0.4538$</td>
-<td style="text-align: left;">$0.5876$</td>
-<td style="text-align: left;">$-0.0414$</td>
-<td style="text-align: left;"><strong>$0.4633$</strong></td>
-<td style="text-align: left;">$1.1827$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$10.000$</strong> (Wall-lock)</td>
-<td style="text-align: left;">$0.0870$</td>
-<td style="text-align: left;">$0.8385$</td>
-<td style="text-align: left;">$0.1798$</td>
-<td style="text-align: left;">$-0.0182$</td>
-<td style="text-align: left;"><strong>$0.1251$</strong></td>
-<td style="text-align: left;">$1.0435$</td>
-</tr>
-</tbody>
-</table>
-<p><em>Key Physical Insight:</em> Across all of cosmic history, kinematic backreaction stays small ($|\Omega_{\mathcal{Q}}| \le 0.041$), while <strong>negative spatial curvature in voids ($\Omega_{\mathcal{R}}$) carries over $90\%$ of the signal</strong>—a hierarchy independently corroborated in the local universe ($z &lt; 0.1$) using CosmicFlows-4++ data by Galoppo, Buchert &amp; Mourier (2026, <code>arXiv:2605.05454</code>).</p>
-<h3 id="33-linear-structure-growth-mathplaceholdertoken276end-suppression-high-mathplaceholdertoken277end-ages-far-future-fate">3.3 Linear Structure Growth, $S_8$ Suppression, High-$z$ Ages &amp; Far-Future Fate</h3>
-<ul>
-<li><strong>Wall-Frame Growth &amp; Void ISW:</strong> Inside virialized $\mathcal{R}_w = 0$ walls, sub-horizon perturbations follow the wall-frame Einstein–de Sitter growing mode $D_w(\tau_w) \propto \tau_w^{2/3}$, yielding $f_{\mathrm{TS}}(z) = 2 / [3 \tau_w(z) H_{\mathrm{dressed}}(z)]$ ($f_{\mathrm{TS}}(0) = 0.8221$, $f\sigma_8(0.51) = 0.464$ vs. observed $0.458 \pm 0.038$). Because wall proper time advances slower than coordinate time by $\langle\bar{\gamma}^{-1}\rangle = 0.7041$, anchoring primordial fluctuations to Planck's $A_s = 2.10 \times 10^{-9}$ lowers $\sigma_{8,0}^{\mathrm{dressed}} = 0.720 \pm 0.016$ and yields:</li>
-</ul>
-<p>$$S_8^{\mathrm{dressed}} = \sigma_{8,0}^{\mathrm{dressed}} \left(\frac{\Omega_{M0}^{\mathrm{dressed}}}{0.3}\right)^{1/2} = 0.789 \pm 0.018, \qquad A_{\mathrm{ISW}}^{\mathrm{TS}} = 1.64 \pm 0.14$$</p>
-<p><em>(See Test 10 in Section 5 for the critical caveat regarding volume-averaged vs. wall-frame perturbation growth.)</em>
-* <strong>JWST High-$z$ Ages &amp; "Little Red Dots":</strong> At observed $z = 10.36$ (CW-LRD-z10), wall proper age is $\tau_w = 530\text{ Myr}$ ($+80\text{ Myr}$ over Planck $\Lambda\mathrm{CDM}$'s $450\text{ Myr}$). Combined with 2026 JWST spectroscopy of "Black Hole Stars" (e.g., GLIMPSE-17775 and MoM-BH*-1) showing dense, super-Eddington gas cocoons around $\sim 10^5\,M_\odot$ cores, Little Red Dots remain compatible with direct-collapse black holes or a quiet unclustered PBH seed floor.
-* <strong>Asymptotic Far-Future Fate (Milne-Like Island Coasting):</strong> As $t \to \infty$, gravitational radiation and dynamical friction slowly drain orbital angular momentum inside bound walls, driving local gravothermal collapse into isolated hyper-massive black holes. Because total gravitating mass is conserved, exterior shell boundaries remain unchanged and voids—already expanding above escape velocity—never re-collapse ($f_v \to 1$). Instead of a dark-energy Big Rip, the cosmos asymptotes to Milne-like Island Coasting with a permanent clock offset:</p>
-<p>$$\lim_{f_v \to 1} \bar{\gamma}(f_v) = \lim_{f_v \to 1}\left(1 + \frac{1}{2} f_v\right) = 1.50$$</p>
-<hr />
-<h2 id="4-multi-probe-observational-scorecard-extended-anomaly-reach">4. Multi-Probe Observational Scorecard &amp; Extended Anomaly Reach</h2>
-<p>At photon decoupling ($z_* = 1089.9$) and baryon drag ($z_d = 1059.9$), voids occupy less than $0.02\%$ of space, preserving physical sound horizons ($r_s^{\mathrm{phys}} = 144.43\text{ Mpc}$, $r_d^{\mathrm{phys}} = 147.09\text{ Mpc}$; Duley, Nazer &amp; Wiltshire 2013). Crucially, Phase A numerical calibration demonstrated that the dressed lightcone transverse distance $D_M^{\mathrm{TS}}(z)$ (e.g., $D_M^{\mathrm{TS}}(z_*) = 13\,813\text{ Mpc}$ at $H_0 = 65.3$, $13\,873\text{ Mpc}$ at $H_0 = 65.02$) already incorporates the present-day $\bar{\gamma}_0^{-1/3}$ dressing relative to $r_s^{\mathrm{phys}}$ and $r_d^{\mathrm{phys}}$. Dividing BAO distances by $r_d^{\mathrm{TS}} = \bar{\gamma}_0^{-1/3} r_d^{\mathrm{phys}} = 132.49\text{ Mpc}$ double-counted $\bar{\gamma}_0^{-1/3}$ by $11.0\%$ between CMB and BAO. Using frame-consistent $r_d^{\mathrm{phys}} = 147.09\text{ Mpc}$ together with the local-lapse-dressed bare radial BAO projection:</p>
-<p>$$D_H^{\mathrm{TS}}(z) = \frac{c}{\bar{\gamma}(z)^{1/3}\, \bar{H}(z_{\mathrm{wall}})}$$</p>
-<p>(the exact 1D spatial counterpart of the 3D baryon density scaling $n_{e,\mathrm{bar}} \propto \bar{\gamma}^{-3}$ verified in Test 5 for $\tau_{\mathrm{reio}} = 0.0460$) eliminates the double-dressing artifact and brings DESI DR2 into sharp agreement with the other probes.</p>
-<h3 id="41-four-way-mathplaceholdertoken315end-convergence-falsifiability-matrix">4.1 Four-Way $f_{v0}$ Convergence &amp; Falsifiability Matrix</h3>
-<p>Four independent probes now converge on the same void volume fraction: <strong>Pantheon+ SNe Ia</strong> ($f_{v0} = 0.7372^{+0.0297}_{-0.0324}$; Seifert et al. 2025 / Task 2), <strong>DESI DR2 13-point anisotropic BAO</strong> ($f_{v0} = 0.7367$; Task 1 <code>H_bare_lapse_13</code>), <strong>strong gravitational lensing distance ratios</strong> ($f_{v0} = 0.736 \pm 0.099$; Harvey-Hawes &amp; Wiltshire 2024), and the <strong>Planck CMB power spectrum</strong> ($f_{v0} = 0.695^{+0.041}_{-0.051}$; Duley, Nazer &amp; Wiltshire 2013).</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Probe / Survey</th>
-<th style="text-align: left;">Adiabatic Timescape ($f_{v0} = 0.737$)</th>
-<th style="text-align: left;">Planck Flat $\Lambda\mathrm{CDM}$</th>
-<th style="text-align: left;">Decisive Discriminant</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Pantheon+ SNe Ia (<code>P+1690</code>)</strong></td>
-<td style="text-align: left;">$f_{v0} = 0.737 \pm 0.029$; $\ln B &gt; 5$ (full), $\ln B &gt; 1$ ($z_{\min} \ge 0.075$)</td>
-<td style="text-align: left;">$\Omega_{M0} = 0.377 \pm 0.021$; $\Delta\mathrm{BIC} = -13.39$ (curved), $-11.70$ ($w\mathrm{CDM}$)</td>
-<td style="text-align: left;">Verified in Task 2 ($\ln B = +5.19$ at $z_{\min}=0$, $f_{v0} = 0.7372^{+0.0297}_{-0.0324}$ at $z_{\min}=0.055$, $\ln B = +4.85$ with $\sigma_v = 250\text{ km s}^{-1}$ PV).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Planck CMB &amp; $H_0$ / $H_{\mathrm{loc}}$</strong></td>
-<td style="text-align: left;">$H_0 = 65.3$ ($66.15$ joint), $H_{v,\mathrm{wall}} = 77.60$; $100\theta_*^{\mathrm{TS}} = 1.0411 \pm 0.0004$</td>
-<td style="text-align: left;">$H_0 = 67.4\text{ km s}^{-1}\text{ Mpc}^{-1}$; $100\theta_* = 1.04109 \pm 0.00030$</td>
-<td style="text-align: left;">Fixed ratio $H_{v,\mathrm{wall}}/H_0 = 1.1883$ brackets SH0ES ($73.04 \pm 1.04$) cleanly via $\bar{\gamma}_0 = 1.3685$.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>DESI DR2 BAO &amp; Ly-$\alpha$ AP</strong></td>
-<td style="text-align: left;">$F_{\mathrm{AP}}(2.33) = 4.507$ ($-0.19\sigma$); <code>H_bare_lapse_13</code> $\chi^2 = 34.01$, $f_{v0} = 0.7367$</td>
-<td style="text-align: left;">$F_{\mathrm{AP}} = 4.572 \pm 0.052$; Dovekie phantom crossing $z_\times = 0.377$ ($3.2\sigma$)</td>
-<td style="text-align: left;">Passes Task 1 gate ($\Delta\chi^2 = +23.74 &lt; 25$); residual $+23.74$ tracks non-scaling late-time morphon backreaction (Task 3 $\Delta\ln Z = -3.76$ to $-5.21$).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>RSD ($f\sigma_8$) &amp; $S_8$</strong></td>
-<td style="text-align: left;">$S_8^{\mathrm{dressed}} = 0.789 \pm 0.018$; $f\sigma_8(0.51) = 0.464$</td>
-<td style="text-align: left;">$S_8 = 0.832 \pm 0.013$; Obs: $0.458 \pm 0.038$</td>
-<td style="text-align: left;">Wall-frame EdS mode resolves Planck–KiDS/DES $S_8$ offset; averaged-background ODE starves to $S_8 \approx 0.49\text{--}0.55$ (Test 10).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>ELT/ANDES Redshift Drift</strong></td>
-<td style="text-align: left;">$+0.45\text{ cm s}^{-1}\text{ dec}^{-1}$ ($z=0.5$); $-7.01$ ($z=3.0$); $z_{\mathrm{turn}} = 1.46$</td>
-<td style="text-align: left;">$+3.68\text{ cm s}^{-1}\text{ dec}^{-1}$ ($z=0.5$); $-11.69$ ($z=3.0$); $z_{\mathrm{turn}} = 1.91$</td>
-<td style="text-align: left;"><strong>Geometry smoking gun:</strong> $8.2\times$ low-$z$ suppression ($q_0^{\mathrm{TS}} = -0.0415$); $+4.68\text{ cm s}^{-1}\text{ dec}^{-1}$ Ly-$\alpha$ offset.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Euclid &amp; Roman Void Lensing</strong></td>
-<td style="text-align: left;">$22\%\text{--}31\%$ deeper shear trough ($-26.4\%$ at $z = 0.5$)</td>
-<td style="text-align: left;">Baseline FLRW void profile</td>
-<td style="text-align: left;">Sharp compensation ridge at finite-infinity radius $\theta_{\mathcal{I}} \approx 1.15 R_v / D_A^{\mathrm{TS}}$.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TDCOSMO / LSST Strong Lensing</strong></td>
-<td style="text-align: left;">$D_{\Delta t} = 1624\text{ Mpc}$ ($z_d=0.3, z_s=1.5$); $f_{v0} = 0.736 \pm 0.099$</td>
-<td style="text-align: left;">$D_{\Delta t} = 1748\text{ Mpc}$ ($-7.1\%$ shift)</td>
-<td style="text-align: left;">Independent lensing match (Harvey-Hawes &amp; Wiltshire 2024); bimodal $\kappa_{\mathrm{ext}} \in [-0.045, -0.015]$ (voids) vs. $[+0.020, +0.065]$ (walls).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Past-Null-Cone &amp; Homogeneity</strong></td>
-<td style="text-align: left;">$z_{\max} = 1.703$, $R_{\max} = 1815.6\text{ Mpc}$ ($+2.4\%$); $\Omega_{\mathcal{R}} + 3\Omega_{\mathcal{Q}} = 0.8078$</td>
-<td style="text-align: left;">GP anchor: $z_{\max} = 1.613$, $R_{\max} = 1773\text{ Mpc}$ (Cadoni et al. 2026)</td>
-<td style="text-align: left;">Exact $R_{\max}$ at $H_0 = 66.87$; cross-check DESI homogeneity scale (<code>arXiv:2610.38083</code>) and symbolic-regression BAO tests (Koksbang 2026).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>GW Standard Sirens &amp; $\tau_{\mathrm{reio}}$</strong></td>
-<td style="text-align: left;">Dust-free $d_L^{\mathrm{TS}}(z)$; $\tau_{\mathrm{reio}} = 0.0460$ ($-1.1\sigma$) via $\bar{\gamma}_0^{-3}$ BBN scaling</td>
-<td style="text-align: left;">FLRW $d_L(z)$; Planck $\tau_{\mathrm{reio}} = 0.054 \pm 0.007$</td>
-<td style="text-align: left;">Standard sirens bypass Phillips/dust/age bias; exact $\tau_{\mathrm{reio}} = 0.054$ at $z_{\mathrm{reio}} = 8.43$ (<code>arXiv:2604.13718</code>).</td>
-</tr>
-</tbody>
-</table>
-<h3 id="42-five-extended-long-standing-puzzles-addressed">4.2 Five Extended Long-Standing Puzzles Addressed</h3>
+<h2 id="1-phase-i-two-domain-bucherttimescape-its-falsification-tasks-18-18">1. Phase I — Two-Domain Buchert–Timescape &amp; Its Falsification (Tasks 1–8 &amp; 18)</h2>
+<h3 id="11-exact-bucherttimescape-tracker-equations">1.1 Exact Buchert–Timescape Tracker Equations</h3>
+<p>In Wiltshire's two-domain Buchert framework ($\Lambda = 0$), cosmic volume is partitioned between negatively curved voids ($\mathcal{R}_v &lt; 0$, volume fraction $f_v$) and flat virialized walls ($\mathcal{R}_w = 0$, $1 - f_v$) with tracker expansion ratio $h_r = H_w / H_v = 2/3$ and wall-to-void clock lapse $\bar{\gamma}(z) = 1 + \tfrac{1}{2}f_v(z)$. At fiducial late-time fit $f_{v0} = 0.737$, this yields $\bar{\gamma}_0 = 1.3685$, $\Omega_{M0}^{\mathrm{dressed}} = 0.35992$, and bare Buchert fractions $(\Omega_{\mathcal{M}0}, \Omega_{\mathcal{R}0}, \Omega_{\mathcal{Q}0}) = (0.14043, 0.88544, -0.02588)$ satisfying $\Omega_{\mathcal{M}} + \Omega_{\mathcal{R}} + \Omega_{\mathcal{Q}} = 1$.</p>
+<h3 id="12-why-two-domain-timescape-fails-early-universe-exact-gr-tests">1.2 Why Two-Domain Timescape Fails Early-Universe &amp; Exact-GR Tests</h3>
 <ol>
-<li><strong>Type Ia Supernova Host-Galaxy Mass Step (Two-Scale Separation):</strong> Nominal Pantheon+ distance moduli fold the host-galaxy mass step $\delta_{\mu\text{-host}}$ into a $\Lambda\mathrm{CDM}$-simulated bias correction $\delta_{\mu\text{-bias}}$ (Scolnic et al. 2022). Seifert et al. (2025) demonstrated that a binary $10^{10}\,M_\odot$ step barely alters the Bayes factor ($|\Delta\ln B| = 0.077$). Test 8 establishes a $0.199\text{ mag}$ intra-host scatter floor, and Task 4 (Section 12.4) resolves this cleanly into two distinct physical scales across $N = 610$ matched low-$z$ SNe ($40\,609$ 2MRS galaxies): the sharp $-0.085\text{ mag}$ binary step at $10^{10}\,M_\odot$ ($\Delta\mathrm{BIC} = -15.45$) is an intra-host astrophysical / progenitor-age effect (Sah, Rameez &amp; Sarkar 2026), whereas the $10\text{ Mpc}$-smoothed environmental overdensity $\delta_{10\text{ Mpc}}$ exhibits a coherent $\sim 0.04\text{ mag}$ void-to-filament sign flip ($\langle\Delta\mu\rangle = +0.018\text{ to }+0.022\text{ mag}$ in underdense Q1–Q2 vs. $-0.025\text{ to }-0.015\text{ mag}$ in overdense Q3–Q4) consistent with the expected regional Buchert lapse amplitude, though sub-dominant to the $0.199\text{ mag}$ sibling floor ($&lt;1.6\sigma$ per quartile).</li>
-<li><strong>The Cosmic Dipole Anomaly:</strong> An off-center observer embedded in an asymmetric wall–void web sees a natural non-kinematic directional tilt in distant quasar and radio-galaxy counts—reinforced by Gpc-scale anisotropic structure detections (Galoppo &amp; Sylos Labini 2026, <em>Nature</em>) and CatWISE2020 quasar clustering (von Hausegger et al. 2026).</li>
-<li><strong>The CMB Cold Spot:</strong> Photons traversing a deep underdense supervoid undergo amplified Weyl-potential decay and integrated lapse-gradient redshifting without requiring exotic textures.</li>
-<li><strong>The "Methuselah Star" (HD 140283):</strong> Bound stars age strictly on wall proper time ($\tau_{w,0} = 13.75\text{--}14.55\text{ Gyr}$), comfortably clearing HD 140283 ($\sim 12.0 \pm 0.5\text{ Gyr}$) while the larger volume-averaged coordinate age ($t_0 = 17.24\text{ Gyr}$) drives void expansion.</li>
-<li><strong>Peebles' "Void Phenomenon":</strong> Active tidal evacuation of proto-void interiors along $2\text{--}3\sigma$ adiabatic filaments leaves mature voids genuinely emptier of dwarf galaxies than smooth-background $\Lambda\mathrm{CDM}$ simulations predict.</li>
+<li><strong>CMB Physical Matter Density Collapse (Task 7):</strong> Tracing the tracker back to recombination ($z_* \approx 1090$, where $\bar{\gamma} \to 1$) proves the exact algebraic identity:
+   $$\omega_m^{\mathrm{eff}} = \bar{\Omega}_{M0}\,\bar{h}^2\,\bar{\gamma}_0^3 = 0.0963 \quad (\text{vs. Planck } 0.1424, \text{ a } 32\% \text{ deficit}).$$
+   In <code>CAMB 2.0.5</code> against the 215-bin Planck 2018 $TT + TE + EE$ spectra, acoustic peak locations match ($\ell_1 = 222$ vs. $220$) at $f_{v0} = 0.737$, but the peak-height ratios collapse catastrophically ($\chi^2 = 2616.5 / 215$). Fitting Planck pulls $f_{v0} \to 0.549$, inducing a $6.3\sigma$ tension with Pantheon+ supernovae (joint $\Delta\ln Z = -55$ to $-134$).</li>
+<li><strong>Non-Tracker Buchert ODEs &amp; Exact GR LTB Void Lapse (Tasks 8 &amp; 18):</strong> Integrating the exact non-tracker Buchert integrability ODEs yields $\chi^2_{\mathrm{DESI}} \ge 132.16$ and $\chi^2_{\mathrm{CMB}} \ge 1131.7$. Furthermore, an exact spherically symmetric GR Lemaître–Tolman–Bondi (LTB) integration of a compensated $R_0 = 30\,\mathrm{Mpc}/h$ void ($\delta_v = -0.75$, Hamiltonian constraint residual $3.34 \times 10^{-14}$) yields $|\Delta\Phi|/c^2 = 3.76 \times 10^{-5}$ — <strong>$9{,}813\times$ smaller</strong> than Timescape's postulated $36.9\%$ lapse offset ($\bar{\gamma}_0 - 1 = 0.3685$).</li>
 </ol>
 <hr />
-<h2 id="5-complete-pre-flight-sandbox-stress-test-diagnostics-tests-110">5. Complete Pre-Flight &amp; Sandbox Stress-Test Diagnostics (Tests 1–10)</h2>
-<p>Prior to launching the full multi-core MCMC run on local workstation hardware, ten targeted numerical evaluations were executed on the exact $f_{v0} = 0.737$ ($\bar{\gamma}_0 = 1.3685$, $H_0 = 65.3\text{ km s}^{-1}\text{ Mpc}^{-1}$) tracker, raw Pantheon+ sibling catalog, DESI DR2 6-bin anisotropic BAO dataset, and perturbation-level linear growth equations.</p>
-<h3 id="51-summary-scorecard-tests-18">5.1 Summary Scorecard (Tests 1–8)</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">#</th>
-<th style="text-align: left;">Test / Benchmark</th>
-<th style="text-align: left;">Observed / Target</th>
-<th style="text-align: left;">Exact Route B Result ($f_{v0} = 0.737, H_0 = 65.3$)</th>
-<th style="text-align: left;">Verdict &amp; Implementation Rule</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>1</strong></td>
-<td style="text-align: left;"><strong>Past-Null-Cone Anchor</strong> (Cadoni et al. Nov 2026)</td>
-<td style="text-align: left;">$z_{\max} = 1.613$, $R_{\max} = 1773\text{ Mpc}$</td>
-<td style="text-align: left;">$z_{\max} = 1.703$, $R_{\max} = 1815.6\text{ Mpc}$ ($+2.4\%$). Exact $R_{\max}$ hit at $H_0 = 66.87$; Wiltshire's older $H_0 = 61.7$ overshoots to $1921.5\text{ Mpc}$ ($+148.5\text{ Mpc}$).</td>
-<td style="text-align: left;"><strong>PASS</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>2</strong></td>
-<td style="text-align: left;"><strong>DESI DR2 Ly-$\alpha$ AP</strong> ($z = 2.33$, $r_d$-free)</td>
-<td style="text-align: left;">$F_{\mathrm{AP}} = D_M/D_H = 4.572 \pm 0.052$</td>
-<td style="text-align: left;"><strong>$4.585$ ($+0.26\sigma$)</strong> via curved $D_H = c/H_{\mathrm{dressed}}$. Evaluating flat $\mathrm{d}D_M/\mathrm{d}z$ crashes at $4.222$ ($-6.7\sigma$).</td>
-<td style="text-align: left;"><strong>PASS</strong> (Never use flat $\mathrm{d}D_M/\mathrm{d}z$)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>3</strong></td>
-<td style="text-align: left;"><strong>DESI Phantom Crossing</strong> (Dovekie $z_\times = 0.377$)</td>
-<td style="text-align: left;">$w(z)$ crosses $-1$ at $z_\times = 0.377$</td>
-<td style="text-align: left;">$w_{\mathrm{eff}}(0.05) = -0.736$ ($\Omega_m = 0.315$) or $-0.790$ ($\Omega_m = 0.360$), rising monotonically to $-0.607$ at $z = 0.377$. $q_{\mathrm{eff}}$ flips near $z \approx 0.94$; formal flat-FLRW pole near $z \approx 1.4\text{--}1.6$.</td>
-<td style="text-align: left;"><strong>TENSION</strong> (Pure tracker never crosses $w = -1$ at low $z$)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4</strong></td>
-<td style="text-align: left;"><strong>Pantheon+ $\Delta\mu(z)$</strong> (Seifert et al. 2025)</td>
-<td style="text-align: left;">$1\%\text{--}3\%$ spread vs. flat $\Lambda\mathrm{CDM}$ ($\Omega_{M0} = 0.377$)</td>
-<td style="text-align: left;">$-0.002\text{ mag}$ ($z=0.01$) to $-0.027\text{ mag}$ ($z=0.5$), crosses zero near $z = 1.0$ ($+0.004\text{ mag}$), rises to $+0.092\text{ mag}$ at $z = 2.26$.</td>
-<td style="text-align: left;"><strong>PASS</strong> (Matches Seifert et al. window)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>5</strong></td>
-<td style="text-align: left;"><strong>Reionization $\tau_{\mathrm{reio}}$</strong> (Planck 2018)</td>
-<td style="text-align: left;">$\tau_{\mathrm{reio}} = 0.054 \pm 0.007$ at $z_{\mathrm{reio}} = 7.67$</td>
-<td style="text-align: left;"><strong>$\tau_{\mathrm{reio}} = 0.0460$ ($-1.1\sigma$)</strong> once BBN baryon-to-photon ratio is tied to wall CMB temperature ($T_{\mathrm{bar},0} = T_{\mathrm{wall},0}/\bar{\gamma}_0 \implies n_{e,\mathrm{bar}} \propto \bar{\gamma}_0^{-3}$). Exact $0.054$ at $z_{\mathrm{reio}} = 8.43$. Naive volume frame blows up to $0.118$ ($&gt;9\sigma$ fail).</td>
-<td style="text-align: left;"><strong>PASS</strong> (Enforce $\bar{\gamma}_0^{-3}$ BBN scaling)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>6</strong></td>
-<td style="text-align: left;"><strong>Local $H_0$ Bracket</strong> (SH0ES)</td>
-<td style="text-align: left;">$73.04 \pm 1.04\text{ km s}^{-1}\text{ Mpc}^{-1}$</td>
-<td style="text-align: left;">Fixed ceiling $H_{v,\mathrm{wall}}/H_0 = 1.1883$: gives $77.60$ at $H_0 = 65.3$, $73.32$ at $H_0 = 61.7$ ($0.3\sigma$ from SH0ES), and $79.46$ at $H_0 = 66.87$.</td>
-<td style="text-align: left;"><strong>PASS</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>7</strong></td>
-<td style="text-align: left;"><strong>$\Omega_{\mathcal{R}} + 3\Omega_{\mathcal{Q}}$ Curve</strong> (Heinesen–Clifton 2026)</td>
-<td style="text-align: left;">Model-independent backreaction curve</td>
-<td style="text-align: left;">$0.8078$ ($z=0$) $\to 0.1251$ ($z=10$); $|\Omega_{\mathcal{Q}}| \le 0.041$ while $\Omega_{\mathcal{R}}$ carries $&gt;90\%$ of the signal.</td>
-<td style="text-align: left;"><strong>BASELINE</strong> (Corroborated in CF4++)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>8</strong></td>
-<td style="text-align: left;"><strong>SN Sibling Scatter</strong> (Scolnic et al. 2022 Table 3)</td>
-<td style="text-align: left;">16 unique sibling pairs across 12 host galaxies</td>
-<td style="text-align: left;">Mean $|\Delta\mu| = 0.249\text{ mag}$, median $0.227\text{ mag}$, RMS $0.306\text{ mag}$; photometric $\chi^2/\mathrm{dof} = 102.5/16 = 6.41 \implies \sigma_{\mathrm{int}} = 0.199\text{ mag}$ per SN.</td>
-<td style="text-align: left;"><strong>FLOOR SET</strong> (Must stack by $\delta_{10\text{ Mpc}}$)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="52-test-9-full-6-bin-anisotropic-radial-only-desi-dr2-bao-stress-test-mathplaceholdertoken520end">5.2 Test 9 — Full 6-Bin Anisotropic &amp; Radial-Only DESI DR2 BAO Stress-Test ($z = 0.510\text{--}2.330$)</h3>
-<p>Testing all 6 anisotropic DESI DR2 bins (LRG1, LRG2, LRG3+ELG1, ELG2, QSO, Ly-$\alpha$; diagonal errors) exposed the single sharpest constraint on Route B—and showed how critically the radial ruler projection governs the fit.</p>
-<h4 id="part-a-full-12-point-anisotropic-fit-using-naive-dressed-mathplaceholdertoken522end">Part A: Full 12-Point Anisotropic Fit Using Naive Dressed $D_H = c/H_{\mathrm{dressed}}(z)$</h4>
-<ul>
-<li><strong>Flat $\Lambda\mathrm{CDM}$ ($k = 2$):</strong> $\chi^2 = 13.22$ ($\mathrm{dof} = 10$; $\Omega_{m0} = 0.300$, $h r_d = 101.28\text{ Mpc}$).</li>
-<li><strong>$w_0 w_a\mathrm{CDM}$ ($k = 4$):</strong> $\chi^2 = 4.81$ ($\mathrm{dof} = 8$, $\Delta\chi^2 = -8.41$; $\Omega_{m0} = 0.445$, $w_0 = +0.36$, $w_a = -4.49$).</li>
-<li><strong>Timescape Dressed $D_H$ (free $f_{v0} = 0.700$, $k = 2$):</strong> $\chi^2 = 157.06$ ($\mathrm{dof} = 10$, $\Delta\chi^2 = +143.84$; $h r_d = 93.90\text{ Mpc}$).</li>
-<li><strong>Timescape Dressed $D_H$ (fixed $f_{v0} = 0.737$, $k = 1$):</strong> $\chi^2 = 171.64$ ($\mathrm{dof} = 11$, $\Delta\chi^2 = +158.41$; $h r_d = 95.80\text{ Mpc}$).</li>
-<li><strong>Failure Diagnosis:</strong> Transverse $D_M/r_d$ pulls stay well-behaved across $[-0.46\sigma, +2.88\sigma]$, but dressed radial $D_H/r_d$ underpredicts DESI by $7\%\text{--}10\%$ over $z = 0.51\text{--}1.32$—peaking at <strong>$-9.21\sigma$ on LRG3+ELG1 ($z = 0.934$: $15.89$ vs. $17.64 \pm 0.19$)</strong>—before flipping to $+2.75\sigma$ at Ly-$\alpha$ ($z = 2.33$: $8.78$ vs. $8.600 \pm 0.066$).</li>
-</ul>
-<h4 id="part-b-radial-only-desi-dr2-follow-up-buchert-arxiv261131041v1-methodology-6-bins">Part B: Radial-Only DESI DR2 Follow-Up (Buchert <code>arXiv:2611.31041v1</code> Methodology, 6 Bins)</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model / Radial Projection</th>
-<th style="text-align: left;">$\chi^2$ ($\mathrm{dof}$)</th>
-<th style="text-align: left;">Best-Fit Parameters</th>
-<th style="text-align: left;">LRG3+ELG1 ($z = 0.934$) Pull</th>
-<th style="text-align: left;">Ly-$\alpha$ ($z = 2.33$) Pull</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Flat $\Lambda\mathrm{CDM}$</strong> ($k = 2$)</td>
-<td style="text-align: left;"><strong>$4.96$</strong> ($4$)</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.282$, $h r_d = 103.97\text{ Mpc}$</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$w_0 w_a\mathrm{CDM}$</strong> ($k = 4$)</td>
-<td style="text-align: left;"><strong>$1.09$</strong> ($2$)</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.510$, $w_0 = +0.62$, $w_a = -5.00$</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS Dressed $c/H_{\mathrm{dr}}$</strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$110.25$ ($5$)</td>
-<td style="text-align: left;">$h r_d = 92.76\text{ Mpc}$</td>
-<td style="text-align: left;">$-6.47\sigma$</td>
-<td style="text-align: left;">$+7.10\sigma$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS Pure Buchert</strong> ($1+z = a_0/a$, $f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$115.46$ ($5$)</td>
-<td style="text-align: left;">$h_{\mathrm{bar}} r_d = 92.59\text{ Mpc}$</td>
-<td style="text-align: left;">$-6.69\sigma$</td>
-<td style="text-align: left;">$+7.23\sigma$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS Bare $c/\bar{H}$ at Wall $z$</strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;"><strong>$20.82$</strong> ($5$)</td>
-<td style="text-align: left;">$h_{\mathrm{bar}} r_d = 82.07\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$-2.64\sigma$</strong></td>
-<td style="text-align: left;"><strong>$+1.23\sigma$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS Bare $c/\bar{H}$ at Wall $z$</strong> (free $f_{v0}$)</td>
-<td style="text-align: left;"><strong>$20.59$</strong> ($4$)</td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.727$</strong>, $h_{\mathrm{bar}} r_d = 81.57\text{ Mpc}$</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
-</tr>
-</tbody>
-</table>
-<p><em>(See Section 12.1 for the full-covariance 13-point and 6-bin follow-up results executed in Task 1.)</em></p>
-<h3 id="53-test-10-perturbation-level-linear-growth-ode-mathplaceholdertoken612end-starvation-check-arxiv251117160">5.3 Test 10 — Perturbation-Level Linear Growth ODE ($S_8$ Starvation Check, <code>arXiv:2511.17160</code>)</h3>
-<p>Integrating the linear density-contrast ODE from $z \approx 500$ to $z = 0$ at $f_{v0} = 0.737$ (normalized to the same primordial amplitude) exposes a sharp physical split:
-* <strong>(A) Clean wall-frame EdS mode ($D_w \propto \tau_w^{2/3}$):</strong> $D(0) = 0.8599 \implies S_8^{\mathrm{dressed}} = 0.789$ (fiducial Route B baseline).
-* <strong>(B) Bare volume-averaged background ODE ($\Omega_{\mathcal{M}0} = 0.140$, no $\mathcal{Q}_{\mathcal{D}}$ perturbation coupling):</strong> $D(0) = 0.5334$ ($0.62\times$ wall mode) $\implies f(0) = 0.310$, <strong>$S_8 = 0.489$</strong>.
-* <strong>(C) Backreaction-coupled $\mathcal{Q}_{\mathcal{D}}$ perturbation ODE:</strong> $D(0) = 0.6041$ ($0.70\times$ wall mode) $\implies f(0) = 0.363$, <strong>$S_8 = 0.554$</strong>.</p>
-<p><em>Implication:</em> This reproduces the exact warning in Galoppo &amp; Mourier (<code>arXiv:2511.17160</code>). Evolving linear perturbations on the diluted volume-averaged Buchert background starves structure growth far below weak-lensing observations ($0.76\text{--}0.80$). Route B's $S_8^{\mathrm{dressed}} = 0.789$ holds <strong>only</strong> if galactic clustering is governed locally by flat-wall EdS dynamics rather than the volume-averaged background.</p>
-<hr />
-<h2 id="6-theoretical-rebuttals-2026-literature-competing-models-open-kill-switches">6. Theoretical Rebuttals, 2026 Literature, Competing Models &amp; Open Kill-Switches</h2>
-<h3 id="61-rebuttals-to-classic-theoretical-objections-20062017">6.1 Rebuttals to Classic Theoretical Objections (2006–2017)</h3>
-<ul>
-<li><strong>Ishibashi &amp; Wald (2006):</strong> Argued that backreaction is negligible in a globally perturbed Newtonian-FLRW spacetime and that an accelerating averaged scale factor does not guarantee observable acceleration. Route B agrees on the second point—kinematic backreaction stays tiny ($|\Omega_{\mathcal{Q}}| \le 0.041$)—and generates apparent acceleration instead from non-uniform spatial curvature ($\mathcal{R}_v &lt; 0$ vs. $\mathcal{R}_w = 0$) and null-geodesic clock mismatch ($\bar{\gamma}_0 = 1.3685$).</li>
-<li><strong>Green &amp; Wald (2011–2014) vs. Buchert et al. (2015):</strong> Green &amp; Wald's shortwave homogenization scheme claimed inhomogeneities yield only a traceless radiation-like stress tensor. An 11-author rebuttal (Buchert et al. 2015) proved their framework presupposes a global background metric <em>a priori</em>, performs no spatial volume averaging, and fails on hierarchical cosmic-web structures lacking clean scale separation.</li>
-<li><strong>Kaiser (2017) &amp; Buchert, Ostrowski &amp; Bovon (<code>arXiv:2611.06787</code>, Nov 2026):</strong> Proved that Newtonian backreaction vanishes as a boundary term on a flat Euclidean 3-torus. This directly reinforces Route B: kinematic backreaction is sub-dominant ($|\Omega_{\mathcal{Q}}| \le 0.041$), while genuinely non-Euclidean negative spatial curvature in voids ($\Omega_{\mathcal{R}} = 0.8854$) and relativistic clock lapse—both absent in Newtonian gravity—drive $&gt;90\%$ of the signal.</li>
-</ul>
-<h3 id="62-key-20242026-literature-integrated-into-route-b">6.2 Key 2024–2026 Literature Integrated into Route B</h3>
-<ul>
-<li><strong>Williams et al. (2024, <code>arXiv:2403.15134</code>):</strong> 3+1 numerical-relativity simulations without $\Lambda$ detect emergent kinetic spatial curvature in cosmic voids.</li>
-<li><strong>Galoppo, Buchert &amp; Mourier (May 2026, <code>arXiv:2605.05454</code>, <em>ApJL</em> 1002, L39):</strong> Measures local Buchert parameters out to $300\,h^{-1}\text{ Mpc}$ ($z &lt; 0.1$) from CosmicFlows-4++, finding sub-percent $\Omega_{\mathcal{Q},0}$ dominated by $\Omega_{\mathcal{R},0}$.</li>
-<li><strong>Koksbang (Jul 2026, <code>arXiv:2604.11249v2</code>) &amp; Heinesen &amp; Clifton (2026, <code>arXiv:2604.07244</code>):</strong> Model-independent $\Omega_{\mathcal{R}} + 3\Omega_{\mathcal{Q}}$ symbolic-regression BAO tests.</li>
-<li><strong>Buchert (<code>arXiv:2611.31041v1</code>, Nov 23, 2026):</strong> Radial-only BAO closure of averaged Einstein equations; notes Dovekie DES-SN5YR recalibration softens evolving-DE tension from $4.2\sigma \to 3.2\sigma$ at $z_\times = 0.377$.</li>
-<li><strong>Camilleri et al. (2024):</strong> Showed Timescape beats $\Lambda\mathrm{CDM}$ on DES5yr SNe alone ($\tfrac{1}{2}\Delta\mathrm{AIC} = -1.7$) and flips only after folding in FLRW-calibrated BAO drag scales.</li>
-<li><strong>Sah, Rameez &amp; Sarkar (Jun 2026, <code>arXiv:2606.09650</code>, <em>MNRAS</em> 549, 1–6):</strong> Correcting Pantheon+ for SN Ia progenitor-age evolution shifts the monopole $q_0$ toward deceleration while leaving the cosmic dipole $q_d$ intact.</li>
-</ul>
-<h3 id="63-competing-dark-energy-replacement-frameworks-historical-separation-vs-task-918-synthesis">6.3 Competing Dark-Energy-Replacement Frameworks (Historical Separation vs. Task 9–18 Synthesis)</h3>
-<ul>
-<li><strong>Cosmologically Coupled Black Holes ($k = 3$ CCBH; Farrah et al. 2023; Croker et al. 2024; Ahlen et al. 2025):</strong> Retains flat FLRW and attributes dark energy to vacuum-energy BH interiors ($M \propto a^k$, $k \approx 3$). In Phase A this framework was kept strictly separate from Route B because universal-$k$ CCBH faces wide-binary birth-mass tension (NGC 3201, Gaia BH1/BH2), LVK delay-time constraints, and pulsar–BH orbital period decay $\dot{P}_b$ (e.g., PSR J0514–4002E, <code>arXiv:2611.24949v1</code>). In Tasks 9–18 (Section 12.8), unifying adiabatic tidal-torque wall virialization with CCBHs into <code>PS-VD-CCBH</code> ($k_{\mathrm{eff}}(z) = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z;\sigma_0)]$) resolves every virialized-host local bound automatically ($H_{\mathrm{loc}} = 0 \implies k_{\mathrm{loc}} = 0$ inside galaxies and globular clusters) while beating Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ across all CMB, BAO, and SN datasets.</li>
-<li><strong>Cadoni et al. Anisotropic-Fluid Inhomogeneous Cosmology (<code>arXiv:2611.31374</code> &amp; <code>arXiv:2611.31461v1</code>, Nov 23, 2026):</strong> Rival inhomogeneous framework fit to DESI DR2 and SNe Ia.</li>
-<li><strong>Yang &amp; Carmesin (2026, <code>arXiv:2609.31543</code>):</strong> Volume-dynamics heterogeneity model predicting $\Delta t \approx 0.306\text{ Gyr}$.</li>
-</ul>
-<h3 id="64-honest-vulnerability-audit-resolution-of-all-four-kill-switches-tasks-118">6.4 Honest Vulnerability Audit: Resolution of All Four Kill-Switches (Tasks 1–18)</h3>
-<p>All four historical kill-switches raised in the initial Phase A baseline have now been numerically executed and resolved (<code>src/task7</code>–<code>task18</code>): <strong>Two-Domain Buchert–Timescape triggered Kill-Switches 1, 2, and 3</strong>, whereas the unified <strong><code>PS-VD-CCBH</code> model passes all four kill-switches decisively</strong>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Kill-Switch</th>
-<th style="text-align: left;">Two-Domain Timescape Result</th>
-<th style="text-align: left;"><code>PS-VD-CCBH</code> (<code>MD14</code> &amp; <code>hiZ</code>) Result</th>
-<th style="text-align: left;">Net Verdict</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>1. Full Planck 2018 CMB $TT+TE+EE$ &amp; $C_\ell^{\phi\phi}$</strong></td>
-<td style="text-align: left;"><strong>TRIGGERED (Falsified, Task 7):</strong> $\omega_m^{\mathrm{eff}} = 0.0963 \implies \chi^2_{\mathrm{CMB}} = 2616.5/215$ at $f_{v0}=0.737$ ($r_d = 161.4\text{ Mpc}$); matching CMB forces $6.3\sigma$ tension.</td>
-<td style="text-align: left;"><strong>PASSED (Tasks 15, 16, 18):</strong> $\chi^2_{\mathrm{CMB}} = 228.6/215$, $A_{\phi\phi} = 1.0010$ (<code>MD14</code>); <code>DarkEnergyFluid</code> $c_s^2 \in [10^{-4}, 1]$ shifts $\Delta\chi^2_{\mathrm{CMB}} &lt; 10^{-4}$, $\Delta\sigma_8 = 0.000$.</td>
-<td style="text-align: left;"><strong>Resolved</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>2. Joint DESI + SN + Planck &amp; Non-Tracker ODE</strong></td>
-<td style="text-align: left;"><strong>TRIGGERED (Falsified, Tasks 7–8):</strong> Exact <code>CAMB</code> joint $\Delta\ln Z = -55.3$ to $-134.1$; non-tracker ODE fails ($\chi^2_{\mathrm{CMB}} \ge 1131.7, \chi^2_{\mathrm{DESI}} \ge 132.2$).</td>
-<td style="text-align: left;"><strong>PASSED 3-for-3 (Tasks 12–16, 18):</strong> Beats $\Lambda\mathrm{CDM}$ &amp; $w_0 w_a\mathrm{CDM}$ on Pantheon+, Union3, DES5YR Dovekie ($\Delta\chi^2_{\mathrm{full}} = -23.75$); beats across all 6 $z_{\min}$ cuts.</td>
-<td style="text-align: left;"><strong>Resolved</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>3. Exact GR Lapse Amplitude, Turnaround &amp; Local Hosts</strong></td>
-<td style="text-align: left;"><strong>TRIGGERED (Shortfall, Task 18):</strong> Exact $30\,\mathrm{Mpc}/h$ LTB void ($\delta_v = -0.75$) yields $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($9\,813\times$ below $\bar{\gamma}_0 - 1 = 0.3685$).</td>
-<td style="text-align: left;"><strong>PASSED (Task 18):</strong> Exact GR $2\times 10^{13}\,M_\odot$ turnaround collapse drives $k_{\mathrm{loc}}: 3.00 \to 0.00$ ($\delta_{\mathrm{ta}} = 4.56$); predicts $\dot{P}_b = 0$ for PSR J0514–4002E and $k_{\mathrm{loc}}=0$ in Gaia BH1/BH2.</td>
-<td style="text-align: left;"><strong>Resolved</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4. Low-$z$ PV / $z_{\min}$ Cuts &amp; $S_8$ Perturbation Bracket</strong></td>
-<td style="text-align: left;"><strong>PARTIAL (Tasks 2 &amp; 5):</strong> PV $\ln B: +5.19 \to +4.85$; wall-frame ODE $S_8 = 0.792$, but background already falsified by KS-1/KS-2.</td>
-<td style="text-align: left;"><strong>PASSED (Tasks 14, 16, 18):</strong> Pantheon+ $\Delta\mathrm{BIC} = -54.1$ ($z_{\min}=0$) and $-47.1$ ($\sigma_v = 250\text{ km s}^{-1}$); <code>hiZ</code> $S_8 \in [0.803, 0.816]$ (width $0.013$), 8-pt RSD $\chi^2 = 7.0$.</td>
-<td style="text-align: left;"><strong>Resolved</strong></td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li><strong>Kill-Switch 1 — Full Planck CMB Peak Heights, Damping Tail, Lensing &amp; Fluid Sound Speed (<code>tasks 7, 15, 16, 18</code>):</strong> First-principles <code>CAMB 2.0.5</code> confrontation decisively falsified Two-Domain Timescape ($\chi^2 = 2616.5/215$ at $f_{v0}=0.737$, or $6.3\sigma$ tension to fit CMB at $f_{v0}=0.549$). Conversely, <code>PS-VD-CCBH</code> preserves the exact Planck early universe ($\omega_m = 0.1424, r_d = 147.3\text{ Mpc}$), improves lensed 215-bin $TT+TE+EE$ ($\chi^2_{\mathrm{CMB}} = 228.6$ for <code>MD14</code>, $232.7$ for <code>hiZ</code> vs. $237.8$ for $\Lambda\mathrm{CDM}$) and exact CMB lensing ($A_{\phi\phi} = 1.0010$), and Task 18 confirms via <code>CAMB</code>'s NEC-preserving <code>DarkEnergyFluid</code> ($w_{\mathrm{BH}}(a) \ge -0.9999$) that varying $c_s^2 \in [10^{-4}, 1.0]$ induces $\max|\Delta\chi^2_{\mathrm{CMB}}| = 7.2\times 10^{-5}$, $\max|\Delta A_{\phi\phi}| = 5.4\times 10^{-7}$, and $\max|\Delta\sigma_8| = 0.000$.</li>
-<li><strong>Kill-Switch 2 — Joint DESI DR2 + SN Ia + Planck Squeeze &amp; Non-Scaling Backreaction (<code>tasks 3, 7, 8, 12, 13, 16, 18</code>):</strong> Integrating the exact non-tracker Buchert integrability ODE closed the non-scaling morphon escape hatch for Two-Domain Timescape ($\chi^2_{\mathrm{CMB}} \ge 1131.7/215$, $\chi^2_{\mathrm{DESI}} \ge 132.16$, $\Delta\chi^2_{\mathrm{SN}} = +14.52$). By contrast, <code>PS-VD-CCBH</code> (<code>MD14</code> &amp; <code>hiZ</code>) sweeps all three major SN surveys (Pantheon+ $\Delta\ln Z = +8.79/+11.06$, Union3 $+4.33$, DES-SN5YR Dovekie $+2.98$), and Task 18 confirms <code>MD14</code> holds the strongest BIC across all six Pantheon+ cuts ($z_{\min} \in [0, 0.10]$, $\Delta\mathrm{BIC} = -54.12$ to $-13.75$).</li>
-<li><strong>Kill-Switch 3 — Exact GR LTB Void-Lapse Reality Check, Virial Turnaround &amp; Local-GR Hosts (<code>task 18</code>):</strong> Exact spherically symmetric GR LTB integration (<code>HamRes</code> $= 3.34\times 10^{-14}$) of a compensated $R_0 = 30\,\mathrm{Mpc}/h$ void ($\delta_v = -0.75$) yields $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($2E/c^2 = 1.46\times 10^{-4}$), a <strong>$9\,813\times$ shortfall</strong> below Wiltshire's postulated $36.9\%$ clock-lapse contrast ($\bar{\gamma}_0 - 1 = 0.3685$). Simultaneously, exact GR spherical collapse of a $M_{\mathrm{vir}} = 2.0\times 10^{13}\,M_\odot$ group shell (<code>HamRes</code> $= 1.72\times 10^{-14}$, $R_{\mathrm{ta}} = 0.92\text{ Mpc}$, $\delta_{\mathrm{ta}} = 4.56$) drives $k_{\mathrm{loc}} = 3 H_{\mathrm{loc}}/\bar{H}$ directly from $2.999 \to 0.00$ at turnaround. Thus $k_{\mathrm{loc}} = 0$ inside virialized hosts predicts $\dot{P}_b = 0$ for PSR J0514–4002E in NGC 1851 (vs. $-8.45\times 10^{-12}\text{ s s}^{-1}$ for universal $k=3$) and naturally predicts an LVK merger bimodality ($M_m/M_f = 1.00$ in virialized galaxies vs. $5.2\text{--}5.6$ for field mergers over $z: 1.0 \to 0.1$).</li>
-<li><strong>Kill-Switch 4 — Low-$z$ Peculiar Velocities &amp; Depletion-Consistent $S_8$ Perturbation Bracket (<code>tasks 2, 5, 14, 15, 18</code>):</strong> Adding $\sigma_v = 250\text{ km s}^{-1}$ peculiar-velocity variance to <code>P+1690</code> ($z_{\min} = 0$) leaves <code>PS_VD_CCBH_MD14</code> ($\Delta\mathrm{BIC} = -47.09$) and <code>hiZ</code> ($-42.04$) decisive winners over both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ ($-41.51$). On perturbations at Task 16 best fits, bracketing smooth undepleted-matter growth ($c_s^2 \sim 1$) vs. clustered total mass (<code>CAMB</code> <code>DarkEnergyPPF</code>) yields $S_8 \in [0.775, 0.825]$ for <code>MD14</code> (width $0.050$, RSD $\chi^2 = 7.1$, DES-Y3 $\chi^2 = 0.0$ in the smooth limit) and a tight <strong>$S_8 \in [0.803, 0.816]$</strong> for <code>hiZ</code> (width <strong>$0.013$</strong>, RSD $\chi^2 = 7.0$, DES-Y3 $\chi^2 \in [2.5, 5.5]$).</li>
-<li><strong>Two Remaining Open Frontiers (Not Statistical Kill-Switches):</strong> (1) A first-principles GR derivation of the underlying Croker–Weiner $k_{\mathrm{loc}} = 3$ vacuum-interior black-hole coupling postulate itself remains under active theoretical debate; (2) full unbinned <code>Cobaya + Plik</code> foreground-marginalized Planck MCMC chains remain for future work.</li>
-</ol>
-<hr />
-<h2 id="7-workstation-hardware-allocation-verified-public-data-endpoints">7. Workstation Hardware Allocation &amp; Verified Public Data Endpoints</h2>
-<ul>
-<li><strong>Local Hardware:</strong> Pop!_OS Linux multi-core CPU (12 cores) + NVIDIA GTX 1070 (8 GB VRAM). FP64 Cholesky/Schur-eigenbasis likelihoods and nested sampling (<code>dynesty</code>) execute efficiently on multi-core CPU; GTX 1070 FP32 is suited for 3D visualization and optional $64^3$ ML surrogates; Phase C $32^3$ Einstein Toolkit + <code>Phantom</code> GR-SPH runs locally only for toy/debug verification.</li>
-<li><strong>Verified Endpoints:</strong></li>
-<li>Seifert &amp; Lane Pantheon+ Pipeline: <code>https://github.com/antosft/SNe-PantheonPlus-Analysis</code></li>
-<li>Pantheon+ <code>P+1690</code> Input &amp; $3N \times 3N$ Covariance (<code>full_input.csv</code>, <code>PP_1690_COVd.txt</code>): <code>https://doi.org/10.5281/zenodo.12729746</code></li>
-<li>Raw Pantheon+ Data Release: <code>https://pantheonplusshoes.github.io/</code></li>
-<li>DESI DR2 BAO (<code>desi_bao_dr2</code>): <code>https://github.com/CobayaSampler/bao_data</code></li>
-<li>2MRS v2.4.0 Catalog (<code>2mrs_1175_done.dat</code>): <code>http://tdc-www.harvard.edu/2mrs/2mrs_v240.tgz</code></li>
-</ul>
-<hr />
-<h2 id="8-plain-english-specification-for-the-calculation-agent">8. Plain-English Specification for the Calculation Agent</h2>
-<ol>
-<li><strong>5-Parameter Dirac-Delta SALT2 Likelihood (Seifert et al. 2025):</strong> Centers Dirac-delta priors on $(\hat{x}_{1,i}, \hat{c}_i)$, reducing to $(Q, \alpha, \beta, M_B, \sigma_{M_B})$ with exact Schur-complement + eigendecomposition reducing each evaluation from $O(27N^3)$ to $O(N)$ pre-projected eigenbasis products.</li>
-<li><strong>Task 1:</strong> DESI DR2 13-point full-covariance anisotropic BAO &amp; 6-bin radial-only audit.</li>
-<li><strong>Task 2:</strong> Pantheon+ <code>P+1690</code> $z_{\min} \in [0.00, 0.10]$ (step $0.005$) nested-sampling sweep + $\sigma_v = 250\text{ km s}^{-1}$ PV check.</li>
-<li><strong>Task 3:</strong> Joint <code>P+1690</code> + DESI DR2 + Planck compressed $\theta_*$ ($100\theta_* = 1.04109 \pm 0.00030$) nested-sampling evidence comparison (<code>sample='rslice', bootstrap=0</code>).</li>
-<li><strong>Task 4:</strong> 2MRS $\delta_{10\text{ Mpc}}$ cross-match against raw Pantheon+ <code>FITRES</code>, continuous regional lapse vs. binary $10^{10}\,M_\odot$ mass step, sibling floor check ($\sigma_{\mathrm{int}} = 0.199\text{ mag}$), and 3D $\Lambda\mathrm{CDM}$-vs-Timescape displacement field export.</li>
-</ol>
-<hr />
-<h2 id="9-plain-english-rulebook-for-the-github-publishing-agent-peer-outreach">9. Plain-English Rulebook for the GitHub-Publishing Agent &amp; Peer Outreach</h2>
-<ul>
-<li>Maintain clean separation (<code>docs/</code>, <code>src/</code>, <code>scripts/</code>, <code>configs/</code>, <code>results/</code>), keep committed files $&lt; 25\text{ MB}$ (never commit raw <code>PP_1690_COVd.txt</code> or <code>.npy</code> arrays, and do not use Git LFS), include <code>CITATION.cff</code> and dual licensing (MIT/Apache-2.0 for code, CC-BY-4.0 for docs), and report all Phase A passes and falsifications transparently.</li>
-</ul>
-<hr />
-<h2 id="10-next-frontier-questions-complete-consolidated-references">10. Next-Frontier Questions &amp; Complete Consolidated References</h2>
-<ol>
-<li><strong>Identity of Cold Dark Matter:</strong> With dark energy eliminated and PBHs demoted to an optional quiet sub-component, what particle or wave dark-matter candidate constitutes the bulk of cold dark matter?</li>
-<li><strong>Environmental Lapse Separation vs. Progenitor-Age Drift:</strong> Given Task 4's two-scale separation (binary $10^{10}\,M_\odot$ step at $\Delta\mathrm{BIC} = -15.45$ vs. $\sim 0.04\text{ mag}$ $\delta_{10\text{ Mpc}}$ void-to-filament sign flip), can larger low-$z$ SN samples (ZTF/LSST) isolate the regional lapse gradient at $&gt;3\sigma$ above the $0.199\text{ mag}$ sibling floor?</li>
-<li><strong>Non-Scaling Morphon Backreaction Beyond $h_r = 2/3$:</strong> Can relaxing the rigid $h_r = 2/3$ tracker closure toward Buchert's (<code>arXiv:2611.31041v1</code>) late-time morphon branch close the residual $\Delta\chi^2 = +23.74$ ($\Delta\ln Z = -3.76$ to $-5.21$) gap in <code>TS_H_bare_lapse_13</code> at $z = 0.295$ and $z = 0.934$?</li>
-<li><strong>Vacuum Energy Decoupling ($\Lambda = 0$):</strong> What gravitational symmetry (e.g., unimodular gravity or vacuum-energy sequestering) prevents quantum zero-point energy from gravitating?</li>
-</ol>
-<p><em>(Full 49-entry bibliography remains as consolidated in the November 2026 baseline compendium.)</em></p>
-<hr />
-<h2 id="12-phase-a-executed-numerical-verification-results-workstation-run-audit">12. Phase A Executed Numerical Verification Results (Workstation Run Audit)</h2>
-<p>All four Phase A numerical tasks were executed on the local 12-core Linux workstation using verified data from <code>CobayaSampler/bao_data</code> (<code>desi_bao_dr2</code>), Zenodo <code>12729746</code> (<code>full_input.csv</code>, <code>PP_1690_COVd.txt</code>), and 2MRS v2.4.0 (<code>2mrs_1175_done.dat</code>).</p>
-<h3 id="121-task-1-desi-dr2-full-covariance-anisotropic-6-bin-radial-only-bao-resultstask1_desi_dr2json">12.1 Task 1 — DESI DR2 Full-Covariance Anisotropic &amp; 6-Bin Radial-Only BAO (<code>results/task1_desi_dr2.json</code>)</h3>
-<h4 id="part-a-full-13-point-anisotropic-bao-desi_gaussian_bao_all_gccomb_covtxt-mathplaceholdertoken797end">Part A: Full 13-Point Anisotropic BAO (<code>desi_gaussian_bao_ALL_GCcomb_cov.txt</code>, $N = 13$)</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model / Radial Projection</th>
-<th style="text-align: left;">$k$</th>
-<th style="text-align: left;">$\chi^2$ ($\mathrm{dof}$)</th>
-<th style="text-align: left;">Best-Fit Parameters</th>
-<th style="text-align: left;">$\Delta\chi^2$ vs. Flat $\Lambda\mathrm{CDM}$</th>
-<th style="text-align: left;">$\Delta\chi^2$ vs. $w_0 w_a\mathrm{CDM}$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Flat $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;"><strong>$10.271$</strong> ($11$)</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.2975$, $h r_d = 101.540\text{ Mpc}$</td>
-<td style="text-align: left;">$0.00$</td>
-<td style="text-align: left;">$+4.65$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$w_0 w_a\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$4$</td>
-<td style="text-align: left;"><strong>$5.619$</strong> ($9$)</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.3866$, $w_0 = -0.179$, $w_a = -2.717$, $h r_d = 91.250\text{ Mpc}$</td>
-<td style="text-align: left;">$-4.65$</td>
-<td style="text-align: left;">$0.00$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_dressed</code></strong> (free $f_{v0}$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;">$59.516$ ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.6772$, $h r_s = 93.40\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+49.24$</strong></td>
-<td style="text-align: left;">$+53.90$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_dressed</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;">$95.383$ ($12$)</td>
-<td style="text-align: left;">$f_{v0} = 0.7370$, $h r_s = 95.71\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+85.11$</strong></td>
-<td style="text-align: left;">$+89.76$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare</code></strong> (free $f_{v0}$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;">$52.287$ ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.6960$, $h r_s = 97.13\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+42.02$</strong></td>
-<td style="text-align: left;">$+46.67$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;">$77.534$ ($12$)</td>
-<td style="text-align: left;">$f_{v0} = 0.7370$, $h r_s = 99.76\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+67.26$</strong></td>
-<td style="text-align: left;">$+71.92$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_lapse_13</code></strong> (free $f_{v0}$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;"><strong>$34.006$</strong> ($11$)</td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7367$</strong>, $h r_d = 96.78\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+23.74$</strong></td>
-<td style="text-align: left;">$+28.39$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_lapse_13</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;"><strong>$34.007$</strong> ($12$)</td>
-<td style="text-align: left;">$f_{v0} = 0.7370$, $h r_d = 96.79\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+23.74$</strong></td>
-<td style="text-align: left;">$+28.39$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_morphon_perc</code></strong> (free $f_{v0}, \eta_{\mathcal{Q}}$)</td>
-<td style="text-align: left;">$3$</td>
-<td style="text-align: left;"><strong>$13.217$</strong> ($10$)</td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7347$</strong>, $\eta_{\mathcal{Q}} = +0.0502$, $h r_d = 97.66\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+2.95$</strong></td>
-<td style="text-align: left;">$+7.60$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_morphon_perc</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;"><strong>$13.346$</strong> ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.7370$, $\eta_{\mathcal{Q}} = +0.0503$, $h r_d = 97.78\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+3.07$</strong></td>
-<td style="text-align: left;">$+7.73$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_pure_buchert</code></strong> (free)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;">$109.962$ ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.5353$, $h r_s = 92.01\text{ Mpc}$</td>
-<td style="text-align: left;">$+99.69$</td>
-<td style="text-align: left;">$+104.34$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>null_cone_gamma_z_over_0</code></strong> (free)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;">$193.356$ ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.7845$, $h r_s = 94.64\text{ Mpc}$</td>
-<td style="text-align: left;">$+183.08$</td>
-<td style="text-align: left;">$+187.74$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>null_cone_gamma_0_over_z</code></strong> (free)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;">$56.349$ ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.5602$, $h r_s = 91.81\text{ Mpc}$</td>
-<td style="text-align: left;">$+46.08$</td>
-<td style="text-align: left;">$+50.73$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>dDM_dz</code> trap</strong> (free $f_{v0}$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;">$14.861$ ($11$)</td>
-<td style="text-align: left;">$f_{v0} = 0.6847$, $h r_s = 95.17\text{ Mpc}$</td>
-<td style="text-align: left;">$+4.59$</td>
-<td style="text-align: left;">$+9.24$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>dDM_dz</code> trap</strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;">$66.153$ ($12$)</td>
-<td style="text-align: left;">$f_{v0} = 0.7370$, $h r_s = 98.04\text{ Mpc}$</td>
-<td style="text-align: left;">$+55.88$</td>
-<td style="text-align: left;">$+60.53$</td>
-</tr>
-</tbody>
-</table>
-<h4 id="part-b-6-bin-radial-only-bao-mathplaceholdertoken926end-covariance-submatrix-mathplaceholdertoken927end">Part B: 6-Bin Radial-Only BAO ($6 \times 6$ Covariance Submatrix, $N = 6$)</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model / Radial Projection</th>
-<th style="text-align: left;">$k$</th>
-<th style="text-align: left;">$\chi^2$ ($\mathrm{dof}$)</th>
-<th style="text-align: left;">Best-Fit Parameters</th>
-<th style="text-align: left;">$\Delta\chi^2$ vs. Flat $\Lambda\mathrm{CDM}$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Flat $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;"><strong>$3.812$</strong> ($4$)</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.2700$, $h r_d = 105.327\text{ Mpc}$</td>
-<td style="text-align: left;">$0.00$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$w_0 w_a\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$4$</td>
-<td style="text-align: left;"><strong>$1.176$</strong> ($2$)</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.4779$, $w_0 = +0.430$, $w_a = -4.455$, $h r_d = 82.576\text{ Mpc}$</td>
-<td style="text-align: left;">$-2.64$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_dressed</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;">$62.612$ ($5$)</td>
-<td style="text-align: left;">$h r_s = 93.77\text{ Mpc}$</td>
-<td style="text-align: left;">$+58.80$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare</code> at Wall $z$</strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;"><strong>$18.269$</strong> ($5$)</td>
-<td style="text-align: left;">$h r_s = 103.23\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+14.46$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare</code> at Wall $z$</strong> (free $f_{v0}$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;"><strong>$17.998$</strong> ($4$)</td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7501$</strong>, $h r_s = 104.83\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$+14.19$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_pure_buchert</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$1$</td>
-<td style="text-align: left;">$65.967$ ($5$)</td>
-<td style="text-align: left;">$h r_s = 114.42\text{ Mpc}$</td>
-<td style="text-align: left;">$+62.16$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_morphon_perc</code></strong> ($f_{v0} = 0.737$)</td>
-<td style="text-align: left;">$2$</td>
-<td style="text-align: left;"><strong>$3.120$</strong> ($4$)</td>
-<td style="text-align: left;">$\eta_{\mathcal{Q}} = +0.0671$, $h r_d = 99.54\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$-0.69$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_morphon_perc</code></strong> (free $f_{v0}, \eta_{\mathcal{Q}}$)</td>
-<td style="text-align: left;">$3$</td>
-<td style="text-align: left;"><strong>$1.231$</strong> ($3$)</td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7479$</strong>, $\eta_{\mathcal{Q}} = +0.0763$, $h r_d = 100.93\text{ Mpc}$</td>
-<td style="text-align: left;"><strong>$-2.58$</strong></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Task 1 Decision Gate Finding (Updated with <code>H_bare_lapse_13</code> &amp; <code>H_bare_morphon_perc</code>):</strong> Under naive projections (<code>H_dressed</code>, undressed <code>H_bare</code>, <code>H_bare_pure_buchert</code>, and null-cone variants), the full 13-point covariance DESI DR2 fit failed by $\Delta\chi^2 \ge +42.02 &gt; 25$. Applying the local-lapse-dressed bare radial projection $D_H^{\mathrm{TS}}(z) = c / [\bar{\gamma}(z)^{1/3} \bar{H}(z_{\mathrm{wall}})]$ (<code>H_bare_lapse_13</code>) collapses the 13-point $\chi^2$ to <strong>$34.006$</strong> ($\Delta\chi^2 = +23.74 &lt; 25$, <strong>passing the Task 1 Decision Gate</strong>), recovers <strong>$f_{v0} = 0.7367$</strong> when $f_{v0}$ is free, and hits Ly-$\alpha$ $F_{\mathrm{AP}}(2.33) = 4.507$ vs. observed $4.517$. Adding the 1-parameter void-percolation morphon pulse $\eta_{\mathcal{Q}} \approx +0.050$ centered at $f_v = 0.53$ (<code>H_bare_morphon_perc</code>) drops the 13-point $\chi^2$ further to <strong>$13.217$</strong> ($\Delta\chi^2 = +2.95$ vs. flat $\Lambda\mathrm{CDM}$) and the 6-bin radial-only $\chi^2$ to <strong>$1.231$</strong> ($\Delta\chi^2 = -2.58$ vs. flat $\Lambda\mathrm{CDM}$).</li>
-</ul>
-<p><img alt="DESI DR2 13-Point Anisotropic BAO Pulls" src="../results/figures/fig1_desi_dr2_bao_pulls.png" /></p>
-<h3 id="122-task-2-pantheon-p1690-mathplaceholdertoken1011end-sweep-pv-check-resultstask2_pantheon_sweepjson">12.2 Task 2 — Pantheon+ <code>P+1690</code> $z_{\min}$ Sweep &amp; PV Check (<code>results/task2_pantheon_sweep.json</code>)</h3>
-<p>Evaluated using the exact 5-parameter Dirac-delta SALT2 likelihood (Schur-complement + eigenbasis verified against full $3N \times 3N$ Cholesky to $|\Delta\ln\mathcal{L}| = 3.18 \times 10^{-12}$ at $N = 955$) with <code>dynesty</code>:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">$z_{\min}$</th>
-<th style="text-align: left;">$N_{\mathrm{SN}}$</th>
-<th style="text-align: left;">$\ln B = \ln(Z_{\mathrm{TS}}/Z_{\Lambda\mathrm{CDM}})$</th>
-<th style="text-align: left;">Timescape $f_{v0}$</th>
-<th style="text-align: left;">Flat $\Lambda\mathrm{CDM}$ $\Omega_{m0}$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">$0.000$</td>
-<td style="text-align: left;">$1690$</td>
-<td style="text-align: left;"><strong>$+5.19$</strong></td>
-<td style="text-align: left;">$0.7143^{+0.0314}_{-0.0294}$</td>
-<td style="text-align: left;">$0.4228^{+0.0198}_{-0.0201}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.005$</td>
-<td style="text-align: left;">$1660$</td>
-<td style="text-align: left;">$+4.67$</td>
-<td style="text-align: left;">$0.7315^{+0.0298}_{-0.0268}$</td>
-<td style="text-align: left;">$0.4093^{+0.0185}_{-0.0176}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.010$</td>
-<td style="text-align: left;">$1578$</td>
-<td style="text-align: left;">$+3.72$</td>
-<td style="text-align: left;">$0.7516^{+0.0263}_{-0.0258}$</td>
-<td style="text-align: left;">$0.3921^{+0.0159}_{-0.0174}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.015$</td>
-<td style="text-align: left;">$1514$</td>
-<td style="text-align: left;">$+3.07$</td>
-<td style="text-align: left;">$0.7507^{+0.0239}_{-0.0267}$</td>
-<td style="text-align: left;">$0.3910^{+0.0163}_{-0.0160}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.020$</td>
-<td style="text-align: left;">$1417$</td>
-<td style="text-align: left;">$+1.13$</td>
-<td style="text-align: left;">$0.7581^{+0.0238}_{-0.0265}$</td>
-<td style="text-align: left;">$0.3823^{+0.0167}_{-0.0150}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.025$</td>
-<td style="text-align: left;">$1304$</td>
-<td style="text-align: left;">$+2.57$</td>
-<td style="text-align: left;">$0.7410^{+0.0299}_{-0.0272}$</td>
-<td style="text-align: left;">$0.3916^{+0.0170}_{-0.0164}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.030$</td>
-<td style="text-align: left;">$1223$</td>
-<td style="text-align: left;">$+2.58$</td>
-<td style="text-align: left;">$0.7385^{+0.0294}_{-0.0268}$</td>
-<td style="text-align: left;">$0.3898^{+0.0176}_{-0.0180}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.035$</td>
-<td style="text-align: left;">$1146$</td>
-<td style="text-align: left;">$+1.61$</td>
-<td style="text-align: left;">$0.7436^{+0.0291}_{-0.0286}$</td>
-<td style="text-align: left;">$0.3811^{+0.0193}_{-0.0189}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.040$</td>
-<td style="text-align: left;">$1104$</td>
-<td style="text-align: left;">$-0.20$</td>
-<td style="text-align: left;">$0.7536^{+0.0256}_{-0.0315}$</td>
-<td style="text-align: left;">$0.3699^{+0.0198}_{-0.0197}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.045$</td>
-<td style="text-align: left;">$1076$</td>
-<td style="text-align: left;">$-0.42$</td>
-<td style="text-align: left;">$0.7483^{+0.0267}_{-0.0296}$</td>
-<td style="text-align: left;">$0.3696^{+0.0203}_{-0.0196}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.050$</td>
-<td style="text-align: left;">$1049$</td>
-<td style="text-align: left;">$+0.26$</td>
-<td style="text-align: left;">$0.7408^{+0.0301}_{-0.0297}$</td>
-<td style="text-align: left;">$0.3746^{+0.0197}_{-0.0208}$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$0.055$</strong></td>
-<td style="text-align: left;">$1032$</td>
-<td style="text-align: left;">$+0.98$</td>
-<td style="text-align: left;"><strong>$0.7372^{+0.0297}_{-0.0324}$</strong></td>
-<td style="text-align: left;"><strong>$0.3771^{+0.0219}_{-0.0209}$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.060$</td>
-<td style="text-align: left;">$1019$</td>
-<td style="text-align: left;">$+2.02$</td>
-<td style="text-align: left;">$0.7269^{+0.0341}_{-0.0335}$</td>
-<td style="text-align: left;">$0.3832^{+0.0209}_{-0.0209}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.065$</td>
-<td style="text-align: left;">$1009$</td>
-<td style="text-align: left;">$+1.90$</td>
-<td style="text-align: left;">$0.7215^{+0.0302}_{-0.0321}$</td>
-<td style="text-align: left;">$0.3872^{+0.0245}_{-0.0213}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.070$</td>
-<td style="text-align: left;">$1001$</td>
-<td style="text-align: left;">$+1.69$</td>
-<td style="text-align: left;">$0.7202^{+0.0314}_{-0.0314}$</td>
-<td style="text-align: left;">$0.3878^{+0.0218}_{-0.0223}$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>$0.075$</strong></td>
-<td style="text-align: left;">$982$</td>
-<td style="text-align: left;"><strong>$+2.46$</strong></td>
-<td style="text-align: left;">$0.7115^{+0.0334}_{-0.0317}$</td>
-<td style="text-align: left;">$0.3924^{+0.0234}_{-0.0209}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.080$</td>
-<td style="text-align: left;">$971$</td>
-<td style="text-align: left;">$+1.85$</td>
-<td style="text-align: left;">$0.7148^{+0.0334}_{-0.0306}$</td>
-<td style="text-align: left;">$0.3880^{+0.0249}_{-0.0221}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.085$</td>
-<td style="text-align: left;">$965$</td>
-<td style="text-align: left;">$+1.59$</td>
-<td style="text-align: left;">$0.7178^{+0.0345}_{-0.0328}$</td>
-<td style="text-align: left;">$0.3860^{+0.0230}_{-0.0246}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.090$</td>
-<td style="text-align: left;">$962$</td>
-<td style="text-align: left;">$+1.42$</td>
-<td style="text-align: left;">$0.7164^{+0.0338}_{-0.0361}$</td>
-<td style="text-align: left;">$0.3860^{+0.0246}_{-0.0239}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.095$</td>
-<td style="text-align: left;">$957$</td>
-<td style="text-align: left;">$+1.06$</td>
-<td style="text-align: left;">$0.7186^{+0.0328}_{-0.0315}$</td>
-<td style="text-align: left;">$0.3833^{+0.0236}_{-0.0228}$</td>
-</tr>
-<tr>
-<td style="text-align: left;">$0.100$</td>
-<td style="text-align: left;">$955$</td>
-<td style="text-align: left;">$+1.19$</td>
-<td style="text-align: left;">$0.7216^{+0.0325}_{-0.0320}$</td>
-<td style="text-align: left;">$0.3797^{+0.0250}_{-0.0243}$</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Peculiar-Velocity Sensitivity Check ($\sigma_v = 250\text{ km s}^{-1}$ added in quadrature):</strong></li>
-<li>$z_{\min} = 0.000$: $\ln B = +4.85$ (shift $-0.34$ vs. $+5.19$), $f_{v0} = 0.7451$, $\Omega_{m0} = 0.3966$.</li>
-<li>$z_{\min} = 0.010$: $\ln B = +3.71$ (vs. $+3.72$), $f_{v0} = 0.7509$.</li>
-<li>$z_{\min} = 0.023$ ($N = 1358$): $\ln B = +1.73$, $f_{v0} = 0.7530$.</li>
-<li>$z_{\min} = 0.055$: $\ln B = +0.86$ (vs. $+0.98$), $f_{v0} = 0.7343$.</li>
-<li><strong>Conclusion:</strong> Restoring a $250\text{ km s}^{-1}$ isotropic PV covariance reduces $\ln B$ at $z_{\min}=0$ by only $0.34$, confirming the Seifert et al. (2025) <code>P+1690</code> SN-only preference ($\ln B &gt; 5$ at $z_{\min}=0$, $f_{v0} = 0.7372$ at $z_{\min}=0.055$, $\ln B &gt; 1$ at $z_{\min} \ge 0.075$).</li>
-</ul>
-<p><img alt="Pantheon+ P+1690 z_min Sweep and Four-Way f_v0 Convergence" src="../results/figures/fig2_pantheon_zmin_sweep.png" /></p>
-<h3 id="123-task-3-joint-p1690-desi-dr2-planck-mathplaceholdertoken1155end-nested-sampler-resultstask3_joint_samplerjson">12.3 Task 3 — Joint <code>P+1690</code> + DESI DR2 + Planck $\theta_*$ Nested Sampler (<code>results/task3_joint_sampler.json</code>)</h3>
-<p>Executed with <code>dynesty</code> slice sampling (<code>sample='rslice', slices=3, bootstrap=0</code>, zero warnings) using an $O(N)$ pre-projected Schur-eigenbasis likelihood and 16-node Chebyshev $\mu(z)$ interpolation (verified accurate to $2.51 \times 10^{-7}\text{ mag}$).</p>
-<h4 id="joint-results-at-mathplaceholdertoken1159end-mathplaceholdertoken1160end-mathplaceholdertoken1161end-or-mathplaceholdertoken1162end-for-radial6">Joint Results at $z_{\min} = 0.055$ ($N_{\mathrm{SN}} = 1032$; $N_{\mathrm{tot}} = 1046$, or $1039$ for <code>radial6</code>)</h4>
+<h2 id="2-phase-ii-virialization-decoupled-macro-law-ps-vd-ccbh-tasks-925">2. Phase II — Virialization-Decoupled Macro-Law (<code>PS-VD-CCBH</code>, Tasks 9–25)</h2>
+<h3 id="21-theoretical-law-exact-gr-turnaround">2.1 Theoretical Law &amp; Exact GR Turnaround</h3>
+<p>Vacuum-interior energy coupled to the local metric expansion rate $H_{\mathrm{loc}}(t)$ evolves as $\mathrm{d}\ln M / \mathrm{d}t = k_{\mathrm{loc}} H_{\mathrm{loc}}(t)$ with $k_{\mathrm{loc}} = 3$ in unvirialized expanding filaments ($H_{\mathrm{loc}} = \bar{H}$) and $k_{\mathrm{loc}} = 0$ inside virialized galaxy groups and clusters ($H_{\mathrm{loc}} = 0$). Exact GR LTB spherical collapse of a $M_{\mathrm{vir}} = 2.0 \times 10^{13}\,M_\odot$ group shell ($\mathrm{HamRes} = 1.72 \times 10^{-14}$, $1 + \delta_{\mathrm{ta}} = 9\pi^2 / 16 \approx 5.55$) drives $k_{\mathrm{loc}}: 2.999 \to 0$ at turnaround, guaranteeing $\dot{P}_b = 0$ in local binary pulsars (PSR J0514–4002E, Gaia BH1/BH2). Averaging over cosmic structure yields a zero-free-shape decoupling law:
+$$k_{\mathrm{eff}}(z) = 3\left[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)\right], \qquad f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0) = \mathrm{erfc}\!\left(\frac{1.686}{\sqrt{2}\,\sigma_0\,D(z)/D(0)}\right).$$</p>
+<h3 id="22-full-boltzmann-camb-triple-sn-evidence-11-model-shootout-blind-cross-validation">2.2 Full-Boltzmann <code>CAMB</code>, Triple-SN Evidence, 11-Model Shootout &amp; Blind Cross-Validation</h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Model</th>
-<th style="text-align: left;">$k$</th>
-<th style="text-align: left;">$\ln Z$</th>
-<th style="text-align: left;">$\max\ln\mathcal{L}$</th>
-<th style="text-align: left;">$\mathrm{BIC}$</th>
-<th style="text-align: left;">$\Delta\ln Z$ vs. Flat $\Lambda\mathrm{CDM}$</th>
-<th style="text-align: left;">$\Delta\mathrm{BIC}$ vs. Flat $\Lambda\mathrm{CDM}$</th>
-<th style="text-align: left;">Key Posteriors</th>
+<th style="text-align: center;">$k_{\mathrm{tot}}$</th>
+<th style="text-align: center;">$\Delta\chi^2_{\mathrm{full}}$ (2,081 pts)</th>
+<th style="text-align: center;">$\Delta\mathrm{BIC}_{\mathrm{full}}$</th>
+<th style="text-align: center;">Planck CMB ($215$ bins)</th>
+<th style="text-align: center;">Lensing $A_{\phi\phi}$</th>
+<th style="text-align: center;">Pantheon+ / Union3 / DES5YR ($\Delta\ln Z$)</th>
+<th style="text-align: center;">5-Split Zero-Shot $\Sigma\Delta\chi^2$</th>
+<th style="text-align: center;"><code>CAMB</code> MCMC $\Delta\mathrm{DIC}$</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Flat $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$3071.96 \pm 0.34$</td>
-<td style="text-align: left;">$3098.30$</td>
-<td style="text-align: left;">$-6154.89$</td>
-<td style="text-align: left;">$0.00$</td>
-<td style="text-align: left;">$0.00$</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.2985^{+0.0047}_{-0.0040}$, $H_0 = 68.43^{+0.26}_{-0.32}$</td>
+<td style="text-align: left;"><strong>Flat $\Lambda$CDM</strong> ($\Lambda \neq 0$)</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">$0.00$</td>
+<td style="text-align: center;">$0.00$</td>
+<td style="text-align: center;">$237.8$</td>
+<td style="text-align: center;">$0.9682$</td>
+<td style="text-align: center;">$0.00$ / $0.00$ / $0.00$</td>
+<td style="text-align: center;">$0.00$</td>
+<td style="text-align: center;">$0.00$ ($p_D = 6.30$)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Curved $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$7$</td>
-<td style="text-align: left;">$3069.92 \pm 0.37$</td>
-<td style="text-align: left;">$3099.86$</td>
-<td style="text-align: left;">$-6151.06$</td>
-<td style="text-align: left;">$-2.05$</td>
-<td style="text-align: left;">$+3.83$</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.3113$, $\Omega_{k0} = +0.0058 \pm 0.0029$, $H_0 = 68.69$</td>
+<td style="text-align: left;"><strong>$w_0 w_a$CDM</strong> (CPL)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">$-21.92$</td>
+<td style="text-align: center;">$-6.63$</td>
+<td style="text-align: center;">$229.9$</td>
+<td style="text-align: center;">$0.9953$</td>
+<td style="text-align: center;">$+7.28$ / $+2.45$ / $+0.16$</td>
+<td style="text-align: center;">$+36.77$ (fails 4/5)</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>$w_0 w_a\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$8$</td>
-<td style="text-align: left;"><strong>$3079.34 \pm 0.36$</strong></td>
-<td style="text-align: left;"><strong>$3107.98$</strong></td>
-<td style="text-align: left;"><strong>$-6160.34$</strong></td>
-<td style="text-align: left;"><strong>$+7.38$</strong></td>
-<td style="text-align: left;"><strong>$-5.46$</strong></td>
-<td style="text-align: left;">$\Omega_{m0} = 0.3273$, $w_0 = -0.674^{+0.085}_{-0.093}$, $w_a = -0.887^{+0.345}_{-0.362}$, $H_0 = 65.53$</td>
+<td style="text-align: left;"><strong><code>PS_VD_CCBH_MD14</code></strong> ($\Lambda = 0$)</td>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: center;"><strong>$-23.75$ ($4.87\sigma$)</strong></td>
+<td style="text-align: center;"><strong>$-16.11$</strong></td>
+<td style="text-align: center;"><strong>$228.6$</strong></td>
+<td style="text-align: center;"><strong>$1.0010$</strong></td>
+<td style="text-align: center;"><strong>$+8.79$ / $+4.33$ / $+2.98$</strong></td>
+<td style="text-align: center;"><strong>$-89.87$ (wins 5/5)</strong></td>
+<td style="text-align: center;"><strong>$-14.55$ ($p_D = 7.07$)</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>TS <code>H_dressed</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2907.52 \pm 0.37$</td>
-<td style="text-align: left;">$2938.47$</td>
-<td style="text-align: left;">$-5835.22$</td>
-<td style="text-align: left;">$-164.44$</td>
-<td style="text-align: left;">$+319.66$</td>
-<td style="text-align: left;">$f_{v0} = 0.7989$ (upper bound), $H_0 = 71.85$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2318.88 \pm 0.38$</td>
-<td style="text-align: left;">$2351.19$</td>
-<td style="text-align: left;">$-4660.66$</td>
-<td style="text-align: left;">$-753.09$</td>
-<td style="text-align: left;">$+1494.23$</td>
-<td style="text-align: left;">$f_{v0} = 0.7989$ (upper bound), $H_0 = 71.92$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_radial6</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2672.59 \pm 0.37$</td>
-<td style="text-align: left;">$2702.73$</td>
-<td style="text-align: left;">$-5363.79$</td>
-<td style="text-align: left;">$-399.37$</td>
-<td style="text-align: left;">$+791.09$</td>
-<td style="text-align: left;">$f_{v0} = 0.7987$ (upper bound), $H_0 = 71.84$ <em>(6 radial BAO pts)</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_lapse_13</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;"><strong>$3066.75 \pm 0.35$</strong></td>
-<td style="text-align: left;"><strong>$3093.28$</strong></td>
-<td style="text-align: left;"><strong>$-6144.85$</strong></td>
-<td style="text-align: left;"><strong>$-5.21$</strong></td>
-<td style="text-align: left;"><strong>$+10.03$</strong></td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7486^{+0.0027}_{-0.0028}$</strong>, <strong>$H_0 = 66.14^{+0.27}_{-0.28}$</strong> <em>(frame-consistent)</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>morphon_perc</code></strong></td>
-<td style="text-align: left;">$7$</td>
-<td style="text-align: left;">$3069.82 \pm 0.36$</td>
-<td style="text-align: left;">$3099.18$</td>
-<td style="text-align: left;">$-6149.70$</td>
-<td style="text-align: left;">$-2.14$</td>
-<td style="text-align: left;">$+5.19$</td>
-<td style="text-align: left;">$f_{v0} = 0.7532^{+0.0031}_{-0.0026}$, $\eta_{\mathcal{Q}} = +0.0342^{+0.0106}_{-0.0096}$, $H_0 = 66.61^{+0.32}_{-0.26}$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>morphon_dnw</code></strong></td>
-<td style="text-align: left;">$7$</td>
-<td style="text-align: left;"><strong>$3075.92 \pm 0.36$</strong></td>
-<td style="text-align: left;"><strong>$3104.57$</strong></td>
-<td style="text-align: left;"><strong>$-6160.48$</strong></td>
-<td style="text-align: left;"><strong>$+3.96$</strong></td>
-<td style="text-align: left;"><strong>$-5.59$</strong></td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7368^{+0.0034}_{-0.0033}$</strong>, <strong>$\eta_{\mathcal{Q}} = +0.0491^{+0.0094}_{-0.0105}$</strong>, <strong>$H_0 = 66.43^{+0.35}_{-0.32}$</strong></td>
+<td style="text-align: left;"><strong><code>PS_VD_CCBH_hiZ</code></strong> ($\Lambda = 0$)</td>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: center;"><strong>$-16.76$ ($4.10\sigma$)</strong></td>
+<td style="text-align: center;"><strong>$-9.12$</strong></td>
+<td style="text-align: center;">$232.7$</td>
+<td style="text-align: center;">$0.9844$</td>
+<td style="text-align: center;">$+7.10$ / $+2.72$ / $+2.11$</td>
+<td style="text-align: center;">$-65.19$ (wins 5/5)</td>
+<td style="text-align: center;">$-8.34$ ($p_D = 7.50$)</td>
 </tr>
 </tbody>
 </table>
-<h4 id="joint-results-at-mathplaceholdertoken1251end-mathplaceholdertoken1252end-mathplaceholdertoken1253end-or-mathplaceholdertoken1254end-for-radial6">Joint Results at $z_{\min} = 0.075$ ($N_{\mathrm{SN}} = 982$; $N_{\mathrm{tot}} = 996$, or $989$ for <code>radial6</code>)</h4>
+<ul>
+<li><strong>11-Model Rival Graveyard (Task 21):</strong> Across both DES-SN5YR ($N = 1{,}867$) and Pantheon+ ($N = 1{,}079$), $R_h = ct$ ($\Delta\mathrm{BIC} = +298.4 / +193.1$), self-accelerating DGP ($+331.0 / +257.5$), open $o$CDM ($+46{,}800$), unvirialized $k = 3$ CCBH ($+13.1 / +15.8$), Generalized Chaplygin Gas ($+6.3 / +4.3$), $o\Lambda$CDM ($+2.2 / +1.5$), and $w$CDM ($+6.2 / +2.8$) all fail; only <code>PS_VD_CCBH_MD14</code> and <code>hiZ</code> win $\Delta\mathrm{BIC} &lt; 0$ on both surveys.</li>
+<li><strong>12$\sigma$ Point-Lens Exclusion &amp; Covariant Perturbations (Tasks 20 &amp; 22):</strong> $250{,}000$-ray Poisson lensing magnification against $2{,}651$ real SNe Ia excludes compact point lenses with $M \ge 9.99 \times 10^{-4}\,M_\odot$ at $12.1\sigma$ ($\Delta\chi^2 = +147.38$, $\alpha_{\mathrm{compact}} &lt; 0.13$). Solving $\nabla_\nu T^{\mu\nu}_{(m)} = -Q u^\mu_{(m)}$ excludes halo-biased conversion ($b_{\mathrm{MW}} &gt; 1$) at $12.8\sigma$ while unbiased conversion ($\delta Q / Q = \delta_m$) fits all 18 linear-structure points ($\chi^2_{18} = 7.91$, $S_8 = 0.774$, $A_{\mathrm{ISW}} = 1.015$).</li>
+</ul>
+<hr />
+<h2 id="3-phase-iii-mathplaceholdertoken200end-pm-n-body-official-cobaya-planck-2018-covariant-ht-action-tasks-2632">3. Phase III — $128^3$ PM N-Body, Official <code>Cobaya</code> Planck 2018 &amp; Covariant HT Action (Tasks 26–32)</h2>
+<h3 id="31-scalar-horndeski-no-go-theorems-vs-unimodular-cosmic-web-condensate">3.1 Scalar &amp; Horndeski No-Go Theorems vs. Unimodular Cosmic-Web Condensate</h3>
+<p>Confronting concrete ghost-free Lagrangians directly on 3D cosmic-web simulations isolates a sharp theoretical boundary:
+* <strong>Canonical Kinetic No-Go (Task 27) &amp; $P(X,\phi)$ / Horndeski $G_3$ No-Go (Tasks 30 &amp; 32):</strong> Although disformal 3D halo screening automatically quenches late-time coupling, canonical scalar kinetic energy ($-E^2\varphi'^2$), general $P(X,\phi) = X + \alpha X^2 - V(\phi)$, and ghost-free Horndeski $G_3$ braiding ($+X + g_3 X\Box\phi$) are pinned at $w_{\mathrm{eff}}(z) &gt; -0.964$ and cannot cross $w_{\mathrm{eff}}(1.5) &lt; -1.03$ while thawing to $w_{\mathrm{eff}}(0) &gt; -0.94$ (while $-X$ braiding hits early-universe $Q_s \le 0$ ghost boundaries).
+* <strong>Real $128^3$ PM N-Body Validation (Task 29):</strong> Replacing the 2LPT toy with a $128^3$-particle, $256^3$-force-mesh PM N-body run ($L = 256\,\mathrm{Mpc}/h$, FoF $b = 0.2$ halos) shows real late-time quenching is $\sim 10\%$ ($S_{\mathrm{web}}(0) = 0.887$ at $2\,\mathrm{Mpc}/h$ vs. $S_{\mathrm{hom}} = 0.987$). Refitting the $\Lambda_{\mathrm{bare}} = 0$ unimodular condensate with the measured $S_{\mathrm{web}}(z)$ and FoF halo fraction (<code>NBody_ZeroLambda_Mmin</code>) sweeps all 3 SN surveys ($\Delta\ln Z = +3.93 / +6.52 / +4.15$, $\Delta\mathrm{BIC} = -1.57 / -8.89 / -5.70$) and recovers $\log_{10} M_{\min} = 13.67\text{--}13.98\,M_\odot/h$.
+* <strong>Covariant Henneaux–Teitelboim $\theta_+$-Screened Action (Task 32):</strong> Coupling Henneaux–Teitelboim unimodular gravity ($S_{\mathrm{HT}}$) to a Brown–Kuchař two-phase CDM congruence via the covariant expansion switch $\theta_+ = \max(\nabla_\mu u^\mu_c, 0)$ and disformal density screening $S_{\mathrm{dis}}(\rho_c)$ reproduces <code>NBody_ZeroLambda_Mmin</code> from a covariant action with $\Lambda_{\mathrm{bare}} = 0$, $w_{\mathrm{cond}}(z) = -(1 - f_{\mathrm{vir,NB}}) \in [-1, 0]$, and emergent $w_{\mathrm{eff}}(2 \to 0) = -1.123 \to -0.909$ ($3.6\%$ CDM depletion, $100\%$ conserved baryons).</p>
+<h3 id="32-official-cobaya-362-planck-2018-joint-audit-stage-iv-forecasts-tasks-3031">3.2 Official <code>Cobaya 3.6.2</code> Planck 2018 Joint Audit &amp; Stage-IV Forecasts (Tasks 30–31)</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">$k$</th>
-<th style="text-align: left;">$\ln Z$</th>
-<th style="text-align: left;">$\max\ln\mathcal{L}$</th>
-<th style="text-align: left;">$\mathrm{BIC}$</th>
-<th style="text-align: left;">$\Delta\ln Z$ vs. Flat $\Lambda\mathrm{CDM}$</th>
-<th style="text-align: left;">$\Delta\mathrm{BIC}$ vs. Flat $\Lambda\mathrm{CDM}$</th>
-<th style="text-align: left;">Key Posteriors</th>
+<th style="text-align: left;">Model (Task 31, $N_{\mathrm{eff}} = 2{,}547$)</th>
+<th style="text-align: center;">$\Lambda_{\mathrm{bare}}$</th>
+<th style="text-align: center;">$\Delta\chi^2$ vs. $\Lambda$CDM</th>
+<th style="text-align: center;">$\Delta\mathrm{BIC}$ vs. $\Lambda$CDM</th>
+<th style="text-align: center;">$S_8$</th>
+<th style="text-align: center;">$\tau_{\mathrm{reio}}$</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Flat $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2907.88 \pm 0.34$</td>
-<td style="text-align: left;">$2933.41$</td>
-<td style="text-align: left;">$-5825.40$</td>
-<td style="text-align: left;">$0.00$</td>
-<td style="text-align: left;">$0.00$</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.2992^{+0.0042}_{-0.0043}$, $H_0 = 68.39^{+0.28}_{-0.27}$</td>
+<td style="text-align: left;"><strong><code>PS_VD_CCBH_MD14</code></strong></td>
+<td style="text-align: center;">$0$</td>
+<td style="text-align: center;"><strong>$-11.23$</strong></td>
+<td style="text-align: center;"><strong>$-3.39$</strong></td>
+<td style="text-align: center;">$0.7904$</td>
+<td style="text-align: center;">$0.0547$</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Curved $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$7$</td>
-<td style="text-align: left;">$2906.65 \pm 0.36$</td>
-<td style="text-align: left;">$2935.07$</td>
-<td style="text-align: left;">$-5821.82$</td>
-<td style="text-align: left;">$-1.22$</td>
-<td style="text-align: left;">$+3.58$</td>
-<td style="text-align: left;">$\Omega_{m0} = 0.3129$, $\Omega_{k0} = +0.0063$, $H_0 = 68.69$</td>
+<td style="text-align: left;"><strong><code>NBody_ZeroLambda_Mmin</code></strong></td>
+<td style="text-align: center;">$0$</td>
+<td style="text-align: center;"><strong>$-8.75$</strong></td>
+<td style="text-align: center;"><strong>$-0.91$</strong></td>
+<td style="text-align: center;">$0.8028$</td>
+<td style="text-align: center;">$0.0552$</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>$w_0 w_a\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">$8$</td>
-<td style="text-align: left;"><strong>$2917.09 \pm 0.36$</strong></td>
-<td style="text-align: left;"><strong>$2947.16$</strong></td>
-<td style="text-align: left;"><strong>$-5839.08$</strong></td>
-<td style="text-align: left;"><strong>$+9.21$</strong></td>
-<td style="text-align: left;"><strong>$-13.69$</strong></td>
-<td style="text-align: left;">$\Omega_{m0} = 0.3384$, $w_0 = -0.555$, $w_a = -1.301$, $H_0 = 64.68$</td>
+<td style="text-align: left;"><strong>Flat $\Lambda$CDM</strong></td>
+<td style="text-align: center;">$\neq 0$</td>
+<td style="text-align: center;">$0.00$</td>
+<td style="text-align: center;">$0.00$</td>
+<td style="text-align: center;">$0.8109$</td>
+<td style="text-align: center;">$0.0585$</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>TS <code>H_dressed</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2744.83 \pm 0.37$</td>
-<td style="text-align: left;">$2775.36$</td>
-<td style="text-align: left;">$-5509.29$</td>
-<td style="text-align: left;">$-163.05$</td>
-<td style="text-align: left;">$+316.10$</td>
-<td style="text-align: left;">$f_{v0} = 0.7989$ (upper bound), $H_0 = 71.86$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2156.49 \pm 0.38$</td>
-<td style="text-align: left;">$2188.25$</td>
-<td style="text-align: left;">$-4335.08$</td>
-<td style="text-align: left;">$-751.38$</td>
-<td style="text-align: left;">$+1490.31$</td>
-<td style="text-align: left;">$f_{v0} = 0.7989$ (upper bound), $H_0 = 71.92$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_radial6</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;">$2509.28 \pm 0.37$</td>
-<td style="text-align: left;">$2539.57$</td>
-<td style="text-align: left;">$-5037.76$</td>
-<td style="text-align: left;">$-398.60$</td>
-<td style="text-align: left;">$+787.64$</td>
-<td style="text-align: left;">$f_{v0} = 0.7987$ (upper bound), $H_0 = 71.83$ <em>(6 radial BAO pts)</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>H_bare_lapse_13</code></strong></td>
-<td style="text-align: left;">$6$</td>
-<td style="text-align: left;"><strong>$2904.12 \pm 0.35$</strong></td>
-<td style="text-align: left;"><strong>$2931.34$</strong></td>
-<td style="text-align: left;"><strong>$-5821.27$</strong></td>
-<td style="text-align: left;"><strong>$-3.76$</strong></td>
-<td style="text-align: left;"><strong>$+4.13$</strong></td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7487^{+0.0028}_{-0.0026}$</strong>, <strong>$H_0 = 66.16^{+0.29}_{-0.26}$</strong> <em>(frame-consistent)</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>morphon_perc</code></strong></td>
-<td style="text-align: left;">$7$</td>
-<td style="text-align: left;">$2907.52 \pm 0.36$</td>
-<td style="text-align: left;">$2937.13$</td>
-<td style="text-align: left;">$-5825.93$</td>
-<td style="text-align: left;">$-0.36$</td>
-<td style="text-align: left;">$-0.53$</td>
-<td style="text-align: left;">$f_{v0} = 0.7534^{+0.0029}_{-0.0028}$, $\eta_{\mathcal{Q}} = +0.0347^{+0.0104}_{-0.0103}$, $H_0 = 66.63^{+0.30}_{-0.29}$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS <code>morphon_dnw</code></strong></td>
-<td style="text-align: left;">$7$</td>
-<td style="text-align: left;"><strong>$2913.47 \pm 0.36$</strong></td>
-<td style="text-align: left;"><strong>$2942.74$</strong></td>
-<td style="text-align: left;"><strong>$-5837.16$</strong></td>
-<td style="text-align: left;"><strong>$+5.59$</strong></td>
-<td style="text-align: left;"><strong>$-11.77$</strong></td>
-<td style="text-align: left;"><strong>$f_{v0} = 0.7363^{+0.0033}_{-0.0030}$</strong>, <strong>$\eta_{\mathcal{Q}} = +0.0485^{+0.0104}_{-0.0102}$</strong>, <strong>$H_0 = 66.38^{+0.31}_{-0.29}$</strong></td>
+<td style="text-align: left;"><strong>$w_0 w_a$CDM (CPL)</strong></td>
+<td style="text-align: center;">$\neq 0$</td>
+<td style="text-align: center;">$-10.83$</td>
+<td style="text-align: center;">$+4.86$</td>
+<td style="text-align: center;">$0.8265$</td>
+<td style="text-align: center;">$0.0547$</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Root Cause of Joint Tension &amp; Resolution via Frame Consistency + DNW Radiation Calibration:</strong> In <code>TS_H_dressed</code>, <code>TS_H_bare</code>, and <code>TS_H_bare_radial6</code>, applying $r_d^{\mathrm{TS}} = \bar{\gamma}_0^{-1/3} r_d^{\mathrm{phys}} = 132.49\text{ Mpc}$ double-counted the $\bar{\gamma}_0^{-1/3}$ dressing already built into <code>distmod.py</code>'s $D_M(z_*)$, giving $h r_d^{\mathrm{TS}} = 86.5\text{ Mpc}$ at $H_0 = 65.3$ vs. DESI's $93.4\text{--}103.2\text{ Mpc}$ and forcing the sampler onto the $f_{v0} = 0.799$ boundary ($\Delta\ln Z \le -163$). Using frame-consistent $r_d^{\mathrm{phys}} = 147.09\text{ Mpc}$ with $D_H^{\mathrm{TS}}(z) = c / [\bar{\gamma}(z)^{1/3} \bar{H}(z_{\mathrm{wall}})]$ (<code>TS_H_bare_lapse_13</code>) restores an interior solution ($\Delta\ln Z = -3.76$ to $-5.21$). Adding the 1-parameter percolation morphon pulse (<code>TS_morphon_perc</code>) ties flat $\Lambda\mathrm{CDM}$ at $z_{\min}=0.075$ ($\Delta\ln Z = -0.36$, $\Delta\mathrm{BIC} = -0.53$), while a fitted $+2.20\%$ radiation-era acoustic calibration factor ($lpha=1.02203$, set by matching $  heta_*$ at the fiducial point; the size is plausible for radiation corrections but it is not derived from a Boltzmann calculation) ($\alpha_{\mathrm{DNW}} = 1.02203$, <code>TS_morphon_dnw</code>) eliminates the pull from $0.737 \to 0.753$, recovers <strong>$f_{v0} = 0.7368^{+0.0034}_{-0.0033}$</strong> ($H_0 = 66.43^{+0.35}_{-0.32}$), <strong>beats flat $\Lambda\mathrm{CDM}$ in Bayesian evidence ($\Delta\ln Z = +3.96$ at $z_{\min}=0.055$; $+5.59$ at $z_{\min}=0.075$)</strong>, and <strong>beats $w_0 w_a\mathrm{CDM}$ on BIC at $z_{\min}=0.055$</strong> ($-6160.48$ vs. $-6160.34$ with 1 fewer parameter and $\Lambda = 0$).</li>
-</ul>
-<p><img alt="Joint Evidence and BIC Comparison" src="../results/figures/fig3_joint_evidence_comparison.png" />
-* <strong>Reionization Cross-Check:</strong> At $f_{v0} = 0.737$, $z_{\mathrm{reio}} = 7.67$, $\bar{\gamma}_0^{-3}$ BBN scaling yields $\tau_{\mathrm{reio}} = 0.0460$ vs. naive volume-frame $0.118$.</p>
-<h3 id="124-task-4-2mrs-environmental-regional-lapse-vs-binary-mass-step-resultstask4_environmental_lapsejson">12.4 Task 4 — 2MRS Environmental Regional Lapse vs. Binary Mass Step (<code>results/task4_environmental_lapse.json</code>)</h3>
-<p>Cross-matching raw Pantheon+ <code>FITRES</code> coordinates ($0.005 \le z_{\mathrm{CMB}} \le 0.050$, $|b| &gt; 8^\circ$, $N = 610$ SNe) against 2MRS v2.4.0 ($N = 40\,609$ galaxies in $0.002 &lt; z_{\mathrm{CMB}} &lt; 0.065$, $|b| &gt; 8^\circ$, weighted mean density $\bar{\rho} = 1.0219 \times 10^{-2}\text{ Mpc}^{-3}$):</p>
+<p>Integrating exact relativistic Newtonian-gauge perturbations ($\nabla_\nu T^{\mu\nu}_{(c)} = -Q u^\mu_{(c)}$) through 18 structure + ISW points cuts <code>Flat_LCDM</code>'s $\chi^2_{18} = 22.12$ to $10.78$ ($S_8 = 0.790$, $A_{\mathrm{ISW}} = 1.018$) for 1p and $8.38$ ($S_8 = 0.769$, $A_{\mathrm{ISW}} = 1.003$) for 2p. Stage-IV forecasts predict $\max|\Delta H / H_{\Lambda\mathrm{CDM}}| = 1.41\%$–$1.68\%$ at $z \approx 0.3$–$0.5$ (DESI Y5 / Euclid), exact GR gravitational slip ($\eta_{\mathrm{slip}} = 1.000$), and 20-yr ELT/ANDES redshift drift $\Delta v(0.7) = +4.75\,\mathrm{cm\,s^{-1}}$ (vs. $+5.15$ in $\Lambda$CDM).</p>
+<hr />
+<h2 id="4-machine-checked-lean-4-formalization-formal-12-modules-0-sorrys">4. Machine-Checked Lean 4 Formalization (<code>formal/</code>, 12 Modules, 0 <code>sorry</code>s)</h2>
+<p>Verified in <strong>Lean 4 (<code>v4.36.0</code>) + <code>Mathlib</code></strong> with standard axioms only (<code>[propext, Classical.choice, Quot.sound]</code>):</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Model / Regression</th>
-<th style="text-align: left;">Fitted Parameter</th>
-<th style="text-align: left;">Residual RMS ($\text{mag}$)</th>
-<th style="text-align: left;">$\Delta\mathrm{BIC}$ vs. Baseline</th>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Verified Theorems</th>
+<th style="text-align: center;">Task</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Baseline (no step)</strong></td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">$0.2169$</td>
-<td style="text-align: left;">$0.00$ ($\mathrm{BIC} = -1841.99$)</td>
+<td style="text-align: left;"><code>formal/LambdaCDM/TimescapeIdentity.lean</code></td>
+<td style="text-align: left;">Exact $\omega_m^{\mathrm{eff}} = \bar{\Omega}_{M0}\bar{h}^2\bar{\gamma}_0^3 &lt; 0.10$ bound</td>
+<td style="text-align: center;">Task 7</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Binary $10^{10}\,M_\odot$ host-mass step</strong></td>
-<td style="text-align: left;">$\Delta M = -0.0850\text{ mag}$</td>
-<td style="text-align: left;"><strong>$0.2132$</strong></td>
-<td style="text-align: left;"><strong>$-15.45$</strong></td>
+<td style="text-align: left;"><code>formal/LambdaCDM/PSVDCCBH.lean</code></td>
+<td style="text-align: left;">$k_{\mathrm{eff}} \in [0, 3]$, NEC $\rho + p \ge 0$, virial decoupling, baryon survival</td>
+<td style="text-align: center;">Tasks 11–18</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Linear $\delta_{10\text{ Mpc}}$ lapse gradient</strong></td>
-<td style="text-align: left;">$\mathrm{slope} = -0.00695\text{ mag}$</td>
-<td style="text-align: left;">$0.2161$</td>
-<td style="text-align: left;">$+0.98$</td>
+<td style="text-align: left;"><code>formal/LambdaCDM/GRTurnaroundLTB.lean</code></td>
+<td style="text-align: left;">Exact LTB Hamiltonian constraint &amp; turnaround $k_{\mathrm{loc}} = 0$</td>
+<td style="text-align: center;">Task 18</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Logarithmic $\ln(1 + \delta_{10\text{ Mpc}})$ lapse</strong></td>
-<td style="text-align: left;">$\mathrm{slope} = -0.01875\text{ mag}$</td>
-<td style="text-align: left;">$0.2161$</td>
-<td style="text-align: left;">$+1.18$</td>
+<td style="text-align: left;"><code>formal/LambdaCDM/RedshiftDrift.lean</code></td>
+<td style="text-align: left;">Sandage–Loeb drift sign &amp; zero-crossing</td>
+<td style="text-align: center;">Task 19</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formal/LambdaCDM/CovariantPerturbations.lean</code></td>
+<td style="text-align: left;">Covariant Bianchi sum, Mo–White bias damping, 2LPT turnaround</td>
+<td style="text-align: center;">Tasks 22–23</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formal/LambdaCDM/UnimodularScreenedGravity.lean</code></td>
+<td style="text-align: left;">Trace-free $\Lambda_{\mathrm{QFT}}$ decoupling &amp; screened GR restoration</td>
+<td style="text-align: center;">Task 26</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formal/LambdaCDM/DisformalMicroAction.lean</code></td>
+<td style="text-align: left;">Disformal screening bounds &amp; canonical non-phantom bound</td>
+<td style="text-align: center;">Task 27</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formal/LambdaCDM/DissipativeUnimodular.lean</code></td>
+<td style="text-align: left;">Zero-kinetic master identity &amp; Pure-$\Lambda$ No-Thawing</td>
+<td style="text-align: center;">Task 28</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formal/LambdaCDM/KessenceNoGo.lean</code></td>
+<td style="text-align: left;">Causal $c_s^2 \in [1/3, 1]$ &amp; $P(X,\phi)$ kinetic obstruction</td>
+<td style="text-align: center;">Task 30</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formal/LambdaCDM/UnimodularCovariantAction.lean</code></td>
+<td style="text-align: left;">Covariant $\theta_+ = \max(\theta, 0)$ switch &amp; HT Bianchi balance</td>
+<td style="text-align: center;">Task 32</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="5-interactive-explorer-animations-reproducibility">5. Interactive Explorer, Animations &amp; Reproducibility</h2>
 <ul>
-<li><strong>Quartile Stacking vs. $\sigma_{\mathrm{int}} = 0.199\text{ mag}$ Intra-Host Sibling Floor:</strong></li>
-<li>Q1 ($\delta_{10} \in [-1.00, +0.24]$, $N = 152$, $\langle\delta_{10}\rangle = -0.38$): $\langle\Delta\mu\rangle = +0.0179 \pm 0.0161\text{ mag}$ ($+1.11\sigma$)</li>
-<li>Q2 ($\delta_{10} \in [+0.24, +1.16]$, $N = 153$, $\langle\delta_{10}\rangle = +0.64$): $\langle\Delta\mu\rangle = +0.0223 \pm 0.0161\text{ mag}$ ($+1.39\sigma$)</li>
-<li>Q3 ($\delta_{10} \in [+1.16, +3.07]$, $N = 151$, $\langle\delta_{10}\rangle = +1.96$): $\langle\Delta\mu\rangle = -0.0254 \pm 0.0162\text{ mag}$ ($-1.57\sigma$)</li>
-<li>Q4 ($\delta_{10} \in [+3.07, +17.13]$, $N = 154$, $\langle\delta_{10}\rangle = +6.33$): $\langle\Delta\mu\rangle = -0.0149 \pm 0.0160\text{ mag}$ ($-0.93\sigma$)</li>
-<li><strong>3D Displacement Vector Field:</strong> Exported $N = 40\,609$ 2MRS $\Lambda\mathrm{CDM}$-vs-Timescape coordinate displacements (<code>results/task4_2mrs_3d_diff_map.npz</code>), with $\mathrm{RMS} = 3.70\text{ Mpc}$ and $\max |\Delta\mathbf{r}| = 6.51\text{ Mpc}$.</li>
-<li><strong>Full-Covariance Schur-Complement GLS + Host-Mass Marginalization ($N = 626$ SNe, $0.005 \le z_{\mathrm{CMB}} \le 0.055$):</strong> Using the exact $3N \times 3N$ Pantheon+ covariance Schur complement ($S + \sigma_{M_B}^2 I$ with $\sigma_{M_B}^2 = 10^{-1.665}$) while jointly marginalizing over the binary $10^{10}\,M_\odot$ host-mass step ($\Delta M_{\mathrm{host}} = -0.0795\text{ to }-0.0804\text{ mag}$) yields a <strong>$+3.80\sigma$ detection</strong> of the $10\text{ Mpc}$ Void-vs-Wall Regional Clock-Lapse Split ($\delta_{10} &lt; 0.5$: $\Delta\mu_{\mathrm{void-wall}} = +0.0491 \pm 0.0129\text{ mag}$, $\Delta\chi^2_{\mathrm{GLS}} = -14.46$, $\Delta\mathrm{BIC}_{\mathrm{GLS}} = -8.02$) and a <strong>$-3.80\sigma$ detection</strong> of the continuous Regional Outflow-Lapse Gradient $\ln(1 + \delta_{10\text{ Mpc}}) / (z_{\mathrm{CMB}}/0.02)$ ($\mathrm{slope} = -0.0207 \pm 0.0054\text{ mag}$, $\Delta\chi^2_{\mathrm{GLS}} = -14.45$, $\Delta\mathrm{BIC}_{\mathrm{GLS}} = -8.01$).</li>
-<li><strong>Task 4 Conclusion:</strong> While OLS quartile stacking ($&lt;1.6\sigma$ per quartile) is limited by the $0.199\text{ mag}$ intra-host scatter floor, the full-covariance Schur-GLS analysis cleanly separates the galaxy-scale host-mass step ($\approx -0.080\text{ mag}$) from the $10\text{ Mpc}$ regional void-to-wall clock-lapse split ($+0.0491 \pm 0.0129\text{ mag}$, $+3.80\sigma$, $\Delta\mathrm{BIC}_{\mathrm{GLS}} = -8.02$). See <code>results/figures/fig2_pantheon_zmin_sweep.png</code> and <code>results/figures/fig4_2mrs_lapse_and_growth.png</code>.</li>
+<li><strong>Interactive GitHub Pages Dashboard (Plotly + MP4s):</strong> <code>https://subsubl.github.io/unimodular-cosmic-web-cosmology/</code></li>
+<li><strong>Animations (<code>results/figures/</code>):</strong> <code>anim1_cosmic_web_and_weff.mp4</code>, <code>anim2_32task_probe_gauntlet.mp4</code>, <code>anim3_3d_cosmic_web_flythrough.mp4</code></li>
+<li><strong>3D PyVista Explorer &amp; Exported $128^3$ VTK Grid:</strong> <code>.venv/bin/python src/pyvista_3d_viewer.py</code> (<code>results/task29_nbody_128.vti</code> + 40,609 2MRS galaxies)</li>
+<li><strong>Automated Verification Suite (&lt; 5s):</strong> <code>.venv/bin/python scripts/verify_all.py</code> (checks physics invariants, 32 JSONs, 19 PNGs, 12 Lean files, LaTeX/BibTeX, and file limits).</li>
 </ul>
-<h3 id="125-task-5-phase-b-perturbation-linear-growth-ode-2mrs-local-buchert-estimator-resultstask5_phase_b_growth_buchertjson">12.5 Task 5 (Phase B) — Perturbation Linear Growth ODE &amp; 2MRS Local Buchert Estimator (<code>results/task5_phase_b_growth_buchert.json</code>)</h3>
-<ol>
-<li><strong>Perturbation Linear Growth Audit (<code>arXiv:2511.17160</code> / Test 10):</strong></li>
-<li><strong>Mode A (Wall-Frame EdS Mode, $D_w \propto \tau_w^{2/3}$):</strong> $\sigma_8(0) = 0.720$, $S_8^{\mathrm{dressed}} = \mathbf{0.789}$, $f(0) = 0.726$, $f\sigma_8(0.51) = 0.409$, $\chi^2_{\mathrm{RSD}} = 25.48$ across 8 SDSS/BOSS/eBOSS RSD bins.</li>
-<li><strong>Mode B (Bare Volume-Averaged Background ODE, $\Omega_{\mathcal{M}0} = 0.1404$):</strong> $\sigma_8(0) = 0.447$, <strong>$S_8 = 0.489$</strong>, $f(0) = 0.310$, $f\sigma_8(0.51) = 0.154$, $\chi^2_{\mathrm{RSD}} = 330.57$ (reproduces Test 10 growth starvation).</li>
-<li><strong>Mode C (Backreaction-Coupled $\mathcal{Q}_{\mathcal{D}}$ Perturbation ODE):</strong> $\sigma_8(0) = 0.642$, $S_8 = 0.703$, $f(0) = 0.462$, $f\sigma_8(0.51) = 0.288$, $\chi^2_{\mathrm{RSD}} = 112.07$.</li>
-<li>
-<p><strong>Mode D (Lapse-Dressed Wall-Domain Poisson ODE + Kaiser $\bar{\gamma}^{2/3}$, Zero Free Parameters):</strong> Integrating $D_w'' + (2 + \mathrm{d}\ln H_{\mathrm{dressed}}/\mathrm{d}\ln a_{\mathrm{dr}})D_w' - \tfrac{3}{2}\bar{\gamma}(z)\Omega_M^{\mathrm{dressed}}(z)D_w = 0$ from $z=500 \to 0$ anchored directly to Planck $A_s$ ($\sigma_{8,0}^{\Lambda\mathrm{CDM}} = 0.811$) yields $g_{\mathrm{TS}}(0) = 0.7026$ (matching $\langle\bar{\gamma}^{-1}\rangle = 0.7041$ to $0.2\%$), <strong>$\sigma_{8,0}^{\mathrm{dressed}} = 0.723$</strong>, <strong>$S_8^{\mathrm{dressed}} = 0.792$</strong>, $f(0) = 0.602$, $f\sigma_8(0.51) = 0.468$ (obs. $0.458 \pm 0.038$), and <strong>$\chi^2_{\mathrm{RSD}} = 11.17$</strong> across 8 RSD bins (down from $330.57$ and $25.48$).</p>
-</li>
-<li>
-<p><strong>2MRS Spherical-Domain Buchert Profile ($R = 40\text{--}200\text{ Mpc}$, <code>arXiv:2605.05454</code> cross-check):</strong></p>
-</li>
-<li>Sampling $10\text{ Mpc}$ cells across $R \in [40, 200]\text{ Mpc}$ in 2MRS v2.4.0 yields $f_v(R) \in [0.642, 0.706]$ ($\bar{\gamma}(R) \in [1.321, 1.353]$, stabilizing at $f_v(200\text{ Mpc}) = 0.677$, $\Omega_{\mathcal{R}} = 0.850$, $\Omega_{\mathcal{Q}} = -0.0305$), confirming $|\Omega_{\mathcal{R}} / \Omega_{\mathcal{Q}}| \approx 25\text{--}31$ (spatial curvature carries $&gt;96\%$ of the local Buchert budget).</li>
-</ol>
-<p><img alt="2MRS Regional Lapse Quartiles and Phase B Structure Growth Audit" src="../results/figures/fig4_2mrs_lapse_and_growth.png" /></p>
-<h3 id="126-task-6-phase-c-toy-box-mathplaceholdertoken1498end-periodic-lichnerowiczyork-initial-data-watershed-void-finder-resultstask6_phase_c_toyboxjson">12.6 Task 6 (Phase C Toy-Box) — $32^3$ Periodic Lichnerowicz–York Initial Data &amp; Watershed Void-Finder (<code>results/task6_phase_c_toybox.json</code>)</h3>
-<p>Executed on a $32^3$ periodic 3-torus lattice ($L_{\mathrm{box}} = 24.0\text{ Mpc}$, $\Delta x = 0.75\text{ Mpc}$) matching the Einstein Toolkit + <code>Phantom</code> GR-SPH parameter template (<code>configs/phase_c_etk_phantom_32cubed.par</code>):</p>
-<ul>
-<li><strong>Lichnerowicz–York Newton–Krylov Solver ($z_{\mathrm{vir}} = 10$):</strong> Converged to $\|\mathcal{H}\|_\infty = \mathbf{3.633 \times 10^{-12}}$ ($\|\mathcal{H}\|_2 = 1.132 \times 10^{-12}$), with conformal factor $\psi \in [0.978913, 1.033120]$.</li>
-<li><strong>Williams et al. (2024, <code>arXiv:2403.15134</code>) 3D Periodic Watershed Void-Finder:</strong> Segmented the $24\text{ Mpc}$ box into <strong>$N_{\mathrm{basins}} = 8$ primary void basins</strong> with initial void volume fraction <strong>$f_v(z=10) = 0.0880$</strong> and effective cell core radius <strong>$R_v = 3.31\text{ Mpc}$</strong>.</li>
-<li><strong>Multi-Domain Box Evolution ($z = 10 \to 0$):</strong> Quadrupolar tidal shear across wall cells yields $\lambda_{\mathrm{spin}}^{\mathrm{wall}} = \mathbf{0.0396}$; evolving from $z_{\mathrm{vir}} = 10$ ($\bar{a}_0/\bar{a}_{\mathrm{vir}} = 14.43$) produces <strong>$f_{v0} = 0.7389$</strong>, <strong>$\bar{\gamma}_0 = 1.3695$</strong>, $\Omega_{\mathcal{M}0} = 0.1392$, $\Omega_{\mathcal{R}0} = 0.8865$, and $\Omega_{\mathcal{Q}0} = -0.0257$.</li>
-</ul>
-<p><img alt="Phase C 32-Cubed Toy-Box Diagnostics" src="../results/figures/fig5_phase_c_toybox_diagnostics.png" /></p>
-<h3 id="127-task-7-first-principles-early-universe-camb-boltzmann-cmb-power-spectrum-resultstask7_cmb_boltzmannjson">12.7 Task 7 — First-Principles Early-Universe <code>CAMB</code> Boltzmann CMB Power Spectrum (<code>results/task7_cmb_boltzmann.json</code>)</h3>
-<p>Implementing the exact early-universe Timescape-to-FLRW mapping (Duley, Nazer &amp; Wiltshire 2013; Nazer &amp; Wiltshire 2015) in <code>CAMB 2.0.5</code> — where the exact asymptotic limit of Wiltshire's redshift–time relation fixes the physical early-universe matter density at $T_{\mathrm{CMB}} = 2.7255\text{ K}$ to $\omega_m^{\mathrm{eff}} = \bar{\Omega}_{M0}\bar{h}^2\bar{\gamma}_0^3 = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ (using bare $\bar{H}_0 = H_0/\mathrm{hf}(f_{v0})$), and radiation is spliced exactly into $D_M^{\mathrm{TS,rad}}(z_*)$ — we confront the model against all 215 official Planck 2018 binned $TT$ (83 bins), $TE$ (66 bins), and $EE$ (66 bins) multipoles ($\ell \in [47, 2500]$, $\tau_{\mathrm{reio}} = 0.046$):</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">$f_{v0}$</th>
-<th style="text-align: left;">$H_0$</th>
-<th style="text-align: left;">$\omega_b$</th>
-<th style="text-align: left;">$\omega_m^{\mathrm{eff}}$</th>
-<th style="text-align: left;">$100\theta_*$</th>
-<th style="text-align: left;">$r_d$ (Mpc)</th>
-<th style="text-align: left;">$\chi^2_{\mathrm{tot}}/215$ ($TT/TE/EE$)</th>
-<th style="text-align: left;">$n_s$</th>
-<th style="text-align: left;">$R_{21}$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Planck 2018 Flat $\Lambda\mathrm{CDM}$</strong></td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">$67.36$</td>
-<td style="text-align: left;">$0.02237$</td>
-<td style="text-align: left;">$0.1424$</td>
-<td style="text-align: left;">$1.04120$</td>
-<td style="text-align: left;">$147.10$</td>
-<td style="text-align: left;"><strong>$232.9$</strong> ($81.4 / 77.8 / 73.7$)</td>
-<td style="text-align: left;">$0.9649$</td>
-<td style="text-align: left;">$0.4523$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS Fiducial (BBN $\omega_b$)</strong></td>
-<td style="text-align: left;">$0.737$</td>
-<td style="text-align: left;">$65.30$</td>
-<td style="text-align: left;">$0.02237$</td>
-<td style="text-align: left;"><strong>$0.0963$</strong></td>
-<td style="text-align: left;"><strong>$1.03994$</strong></td>
-<td style="text-align: left;">$161.37$</td>
-<td style="text-align: left;"><strong>$2616.5$</strong> ($1104.8 / 960.8 / 550.9$)</td>
-<td style="text-align: left;">$1.1029$</td>
-<td style="text-align: left;">$0.5015$</td>
-</tr>
-<tr>
-<td style="text-align: left;">TS Fiducial (free $\omega_b$)</td>
-<td style="text-align: left;">$0.737$</td>
-<td style="text-align: left;">$65.30$</td>
-<td style="text-align: left;">$0.02201$</td>
-<td style="text-align: left;">$0.0963$</td>
-<td style="text-align: left;">$1.04130$</td>
-<td style="text-align: left;">$161.62$</td>
-<td style="text-align: left;">$2577.2$ ($1070.5 / 934.5 / 572.3$)</td>
-<td style="text-align: left;">$1.1064$</td>
-<td style="text-align: left;">$0.5074$</td>
-</tr>
-<tr>
-<td style="text-align: left;">TS $f_{v0}=0.737$ (free $H_0$, BBN)</td>
-<td style="text-align: left;">$0.737$</td>
-<td style="text-align: left;">$65.89$</td>
-<td style="text-align: left;">$0.02237$</td>
-<td style="text-align: left;">$0.0981$</td>
-<td style="text-align: left;">$1.04512$</td>
-<td style="text-align: left;">$160.73$</td>
-<td style="text-align: left;">$2261.9$ ($925.8 / 803.0 / 533.2$)</td>
-<td style="text-align: left;">$1.1071$</td>
-<td style="text-align: left;">$0.5041$</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TS CMB Best-Fit (BBN $\omega_b$)</strong></td>
-<td style="text-align: left;"><strong>$0.549$</strong></td>
-<td style="text-align: left;"><strong>$56.45$</strong></td>
-<td style="text-align: left;">$0.02237$</td>
-<td style="text-align: left;"><strong>$0.1439$</strong></td>
-<td style="text-align: left;"><strong>$1.04061$</strong></td>
-<td style="text-align: left;"><strong>$146.69$</strong></td>
-<td style="text-align: left;"><strong>$229.8$</strong> ($78.2 / 79.3 / 72.4$)</td>
-<td style="text-align: left;"><strong>$0.9607$</strong></td>
-<td style="text-align: left;"><strong>$0.4508$</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">TS CMB Best-Fit (free $\omega_b$)</td>
-<td style="text-align: left;">$0.544$</td>
-<td style="text-align: left;">$56.23$</td>
-<td style="text-align: left;">$0.02224$</td>
-<td style="text-align: left;">$0.1445$</td>
-<td style="text-align: left;">$1.04050$</td>
-<td style="text-align: left;">$146.64$</td>
-<td style="text-align: left;"><strong>$228.9$</strong> ($76.3 / 80.5 / 72.1$)</td>
-<td style="text-align: left;">$0.9594$</td>
-<td style="text-align: left;">$0.4521$</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Joint Sampler Integration (<code>results/task3_joint_sampler.json</code>):</strong> Feeding the exact 2D <code>CAMB</code> $(r_s, r_d, D_M^{\mathrm{TS,rad}})$ grids into Task 3 eliminates all heuristic sound-horizon scalings and yields $\Delta\ln Z = -55.63 / -50.75$ (<code>TS_camb_exact</code>, $f_{v0}=0.648, H_0=60.6$), $\Delta\ln Z = -55.32 / -50.57$ (<code>TS_camb_morphon</code>, $f_{v0}=0.659, H_0=61.2$), and $\Delta\ln Z = -134.11 / -127.15$ (<code>TS_camb_morphon_wm</code>, adding Planck's $\omega_m^{\mathrm{eff}} = 0.1424 \pm 0.0012$ constraint).</li>
-</ul>
-<p><img alt="First-Principles Timescape CAMB Boltzmann Spectra vs. Planck 2018 Binned TT, TE, EE" src="../results/figures/fig6_cmb_power_spectrum.png" /></p>
-<h3 id="128-overall-empirical-assessment-referee-audit-docsphase_a_b_c_verification_reportmd">12.8 Overall Empirical Assessment &amp; Referee Audit (<code>docs/phase_a_b_c_verification_report.md</code>)</h3>
-<ol>
-<li><strong>Where the Late-Time Data Supports Route B ($\Lambda = 0$):</strong></li>
-<li><strong>Pantheon+ <code>P+1690</code>:</strong> $\ln B = +5.19$ ($z_{\min}=0$, $+4.85$ with $\sigma_v = 250\text{ km s}^{-1}$ PV variance), and $\ln B = +0.98\text{ to }+2.46$ above $\mathrm{SHS}_\alpha = 0.054$.</li>
-<li><strong>Late-Time $f_{v0}$ Convergence:</strong> Pantheon+ ($0.7372^{+0.0297}_{-0.0324}$), free-$H_0 r_d$ DESI DR2 13-pt anisotropic BAO (<code>H_bare_lapse_13</code>: $0.7367$, Ly-$\alpha$ $F_{\mathrm{AP}}(2.33) = 4.507$ vs. $4.517 \pm 0.052$), strong lensing ($0.736 \pm 0.099$), and 2MRS spherical averaging ($f_v(200\text{ Mpc}) = 0.677$).</li>
-<li><strong>2MRS Regional Clock Lapse &amp; Curvature Dominance:</strong> Full-covariance Schur-GLS ($N=626$) detects the $10\text{ Mpc}$ void-vs-wall clock-lapse split at <strong>$+3.80\sigma$</strong> ($+0.0491 \pm 0.0129\text{ mag}$, $\Delta\mathrm{BIC}_{\mathrm{GLS}} = -8.02$) after marginalizing over the $-0.0795\text{ mag}$ host-mass step, while $|\Omega_{\mathcal{R}}/\Omega_{\mathcal{Q}}| \approx 25.1\text{--}30.6$ out to $200\text{ Mpc}$.</li>
-<li><strong>Lapse-Dressed Wall Growth ODE (<code>Mode D</code>):</strong> Anchored to Planck $A_s$ with zero free parameters, Mode D yields $S_8^{\mathrm{dressed}} = 0.792$ and $\chi^2_{\mathrm{RSD}} = 11.17$ across 8 SDSS/BOSS/eBOSS bins.</li>
-<li><strong>Where the Dust Tracker Fails Decisively (Early–Late Tension):</strong></li>
-<li><strong>Full Planck 2018 CMB $TT+TE+EE$ + Exact <code>CAMB</code> Sound Horizon:</strong> While the earlier heuristic fits (<code>TS_morphon_dnw</code> with a fitted $+2.20\%$ factor $\alpha = 1.02203$, and <code>TS_morphon_rs</code> using dressed $h^2$) achieved parity or better with $\Lambda\mathrm{CDM}$, the exact <code>CAMB</code> Boltzmann calculation proves that $\omega_m^{\mathrm{eff}} = \Omega_{M0}^{\mathrm{dressed}}\bar{h}^2$ drops to $0.0963$ at $f_{v0} = 0.737$, causing $\chi^2_{\mathrm{CMB}} = 2616.5/215$ and a $+9.7\%$ drag-horizon mismatch ($r_d = 161.4\text{ Mpc}$, joint $\Delta\ln Z = -55.3$ to $-134.1$). Matching Planck $TT+TE+EE$ ($\chi^2 = 228.9/215$) requires $(f_{v0}=0.549, H_0=56.45)$, $6.3\sigma$ below Pantheon+.</li>
-<li><strong>Task 8 — Non-Tracker Two-Domain Buchert &amp; Wall Virialization No-Go (<code>results/task8_nontracker_buchert.json</code>):</strong></li>
-<li>Integrating the exact Buchert integrability ODE $E_2'(u) + [2 + 4\Omega_{\mathcal{Q}}(u)]E_2(u) = -\bar{\Omega}_{M0}e^{-3u}$ (verified to $2.9\times 10^{-5}$ on $D_M(z=1)$ against <code>distmod.py</code> at $\alpha_{\mathrm{vir}}=0$) proves that breaking the $H_w/H_v = 2/3$ dust tracker within the two-domain Buchert uniform-Hubble ansatz does <strong>not</strong> rescue the joint fit: matter-filled voids force $h_{r0} \ge 2/3$ (lowering $\bar{\gamma}_0$), while tidal-torque wall virialization ($h_r = \frac{2}{3}(1-\alpha_{\mathrm{vir}} f_v^p)$) gives at best $\chi^2_{\mathrm{CMB}} = 1131.7/215$, $\chi^2_{\mathrm{DESI}} = 132.16$ (vs. $\Lambda\mathrm{CDM}$ $11.62$), and $\Delta\chi^2_{\mathrm{SN}} = +14.52$ at $p=1$ ($\alpha_{\mathrm{vir}}=0.231, \bar{\gamma}_0=1.712, H_0^{\mathrm{dr}}=65.89$), and collapses back to $\alpha_{\mathrm{vir}}=0$ for $p=2,4$.</li>
-<li><strong>Task 9 — Beyond Two-Domain Timescape: $\Lambda=0$ Challengers vs. Flat $\Lambda\mathrm{CDM}$ (<code>results/task9_beyond_lcdm_challengers.json</code>):</strong></li>
-<li>
-<p>Confronting Flat $\Lambda\mathrm{CDM}$, $w_0 w_a\mathrm{CDM}$, Cosmologically Coupled Black Holes (<code>CCBH_MD14</code>, <code>CCBH_free_zpeak</code>, <code>CCBH_general_k</code>), and a Press–Schechter <code>Collapse_Morphon</code> across <code>P+1690</code> + DESI DR2 13-pt + Planck 2018 ($\theta_*$ &amp; $\omega_m$, verified on all 215 $TT+TE+EE$ bins in <code>CAMB 2.0.5</code>) shows that <strong>Flat $\Lambda\mathrm{CDM}$ is decisively beaten</strong> by both $w_0 w_a\mathrm{CDM}$ ($\Delta\ln Z = +7.28 / +10.66$) and <strong><code>CCBH_general_k</code></strong> ($\Lambda_{\mathrm{bare}}=0$, fixed Madau–Dickinson 2014 SFRD, $k=2.27$, NEC-satisfying, 1 fewer parameter than $w_0 w_a\mathrm{CDM}$: <strong>$\Delta\ln Z = +7.73 / +10.00$, $\Delta\mathrm{BIC} = -12.96 / -17.15$</strong>, $\chi^2_{\mathrm{CMB}} = 243.0/215$, $\chi^2_{\mathrm{DESI}} = 9.57$, $w_{\mathrm{eff}}: -1.21 \to -0.77$). Its primary remaining physical constraints are total matter conversion $f_{\mathrm{dep}} = 20.9\%$ (above the $15.7\%$ baryon fraction) and $S_8 = 0.680$ ($\chi^2_{\mathrm{RSD}} = 18.4$).</p>
-</li>
-<li>
-<p>Enforcing the baryon-only budget $f_{\mathrm{dep}} \le 15.7\%$ (<code>src/task10_ccbh_kz_joint.py</code>) yields <code>CCBH_kz_baryon</code> ($k=2.47, z_p=2.37, f_{\mathrm{dep}}=11.03\%$), which still decisively beats Flat $\Lambda\mathrm{CDM}$ ($\Delta\ln Z = +4.84 / +4.99$, $\Delta\mathrm{BIC} = -4.90 / -7.64$, $\chi^2_{\mathrm{CMB}} = 239.4/215$, $\chi^2_{\mathrm{DESI}} = 10.24$, $S_8 = 0.728$, $\chi^2_{\mathrm{RSD}} = 14.52$), while leaving a sharp astrophysical test against the low-$z$ baryon census ($\sim 70\%$ baryon conversion).</p>
-</li>
-</ol>
-<p><img alt="Beyond-LCDM Challengers Leaderboard and Emergent w_eff(z)" src="../results/figures/fig7_beyond_lcdm_challengers.png" /></p>
-<ol>
-<li><strong>Task 11 — Virialization-Decoupled CCBH &amp; PBHs (<code>results/task11_virial_decoupled_ccbh.json</code>):</strong></li>
-<li>Unifying adiabatic tidal-torque wall virialization ($k(z) = 3 - \Delta k/[1+(z/z_v)^2]$, NEC-satisfying, $\Lambda_{\mathrm{bare}}=0$) with cosmologically coupled BHs resolves both the CMB failure of two-domain Timescape and the $f_{\mathrm{dep}}/S_8$ tension of constant-$k$ CCBH: <code>VD_CCBH_7p</code> ($k=7$) achieves <strong>$\Delta\ln Z = +8.59 / +10.81$</strong>, <strong>$\Delta\mathrm{BIC} = -14.54 / -19.22$</strong> (beating both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ with 1 fewer parameter), $\chi^2_{\mathrm{CMB}} = 242.2/215$, $\chi^2_{\mathrm{DESI}} = 8.65$ (<code>VD_CCBH_8p</code>: $\chi^2_{\mathrm{CMB}} = 233.8/215, \chi^2_{\mathrm{DESI}} = 8.33$). With high-$z$ Pop III / JWST BH formation ($z_p=3.5$, <code>VD_CCBH_hiZ</code>), total matter depletion drops to <strong>$f_{\mathrm{dep}} = 2.47\%$</strong> ($\approx 15.7\%$ of baryons) while hitting <strong>$S_8 = 0.787$</strong> ($\chi^2_{\mathrm{RSD}} = 10.55$) and $\Delta\ln Z = +7.06 / +9.46$. Pure primordial BHs (<code>VD_PBH_8p</code>, $f_{\mathrm{dep}} = 0\%$) also beat Flat $\Lambda\mathrm{CDM}$ ($\Delta\ln Z = +3.23 / +8.41$, $S_8 = 0.787$).</li>
-<li><strong>Task 12 — First-Principles GR Press–Schechter Derivation &amp; Astrophysical Confrontation (<code>results/task12_gr_virial_ccbh_astrophysics.json</code>):</strong></li>
-<li>Replacing the phenomenological decoupling profile with the exact local-expansion GR law $k_{\mathrm{eff}}(z) = 3\langle H_{\mathrm{loc}}/\bar{H}\rangle = 3[1 - f_{\mathrm{vir}}^{\mathrm{PS}}(z; \sigma_0)]$ ($k=7$, 1 fewer parameter than $w_0 w_a\mathrm{CDM}$, $\Lambda_{\mathrm{bare}}=0$) achieves the highest evidence in the study: <code>PS_VD_CCBH_MD14</code> reaches <strong>$\Delta\ln Z = +8.79 / +11.06$</strong> (Bayes factor $63\,600:1$ vs. Flat $\Lambda\mathrm{CDM}$), <strong>$\Delta\mathrm{BIC} = -14.53 / -19.89$</strong>, $\chi^2_{\mathrm{CMB}} = 239.0/215$, $\chi^2_{\mathrm{DESI}} = 8.76$, and independently recovers the galaxy-group/wall virialization mass scale <strong>$M_{\mathrm{vir}} = 1.54 \times 10^{13}\,M_\odot$</strong> ($R_{\mathrm{vir}} = 2.99\text{ Mpc}/h$; $3.32 \times 10^{13}\,M_\odot$ for <code>PS_VD_CCBH_hiZ</code> with $f_{\mathrm{dep}} = 2.51\%$ and $S_8 = 0.779$) via <code>CAMB</code> $P(k)$. Astrophysically, $k_{\mathrm{loc}} = 0$ inside virialized hosts matches Gaia BH1/BH2 and NGC 3201, while $\bar{k}_{0\to 2.5} = 2.72\text{--}2.82$ matches Farrah et al. (2023) within $0.4\sigma$.</li>
-</ol>
-<p><img alt="First-Principles GR Press-Schechter Virialization Decoupling and Inferred Halo Mass Scale" src="../results/figures/fig8_gr_virial_ccbh_astrophysics.png" /></p>
-<ol>
-<li><strong>Task 13 — Independent Multi-Survey Stress Test: DES-SN5YR (Dovekie 2025) + 32 Cosmic Chronometers (<code>results/task13_des5yr_chronometers.json</code>):</strong></li>
-<li>On the independent <strong>DES-SN5YR Dovekie (2025)</strong> sample ($N=1\,820$ SNe Ia, full <code>STAT+SYS</code> covariance) + DESI DR2 + Planck 2018 + 32 Cosmic Chronometers $H(z)$, $w_0 w_a\mathrm{CDM}$ drops to a tie with Flat $\Lambda\mathrm{CDM}$ ($\Delta\ln Z = +0.16, \Delta\mathrm{BIC} = +4.17$), whereas <strong><code>PS_VD_CCBH_MD14</code></strong> ($k=3, \Lambda=0$) <strong>still decisively beats both</strong>: $\Delta\ln Z = +2.98$, $\Delta\mathrm{BIC} = -3.83$ ($\Delta\mathrm{BIC} = -8.00$ vs. $w_0 w_a\mathrm{CDM}$), $\chi^2_{\mathrm{CMB}} = 235.7/215$ (vs. $\Lambda\mathrm{CDM}$ $251.4$), $\chi^2_{\mathrm{DESI}} = 9.83$ (vs. $14.45$), $\chi^2_{\mathrm{CC}} = 15.08$ (32 pts), $M_{\mathrm{vir}} = 3.81\times 10^{13}\,M_\odot$ (<code>PS_VD_CCBH_hiZ</code>: $\Delta\ln Z = +2.11, \Delta\mathrm{BIC} = -2.49, S_8 = 0.768$).</li>
-</ol>
-<p><img alt="Independent Multi-Survey BIC Scorecard and 32 Cosmic Chronometers" src="../results/figures/fig9_multisurvey_challenger_consistency.png" /></p>
-<ol>
-<li><strong>Tasks 14–15 — Exact Full-Boltzmann <code>CAMB</code> <code>DarkEnergyPPF</code> CMB Lensing (<code>results/task15_exact_camb_ppf_lensing.json</code>) &amp; LaTeX Manuscript (<code>paper/main.tex</code>):</strong></li>
-<li>Passing the exact tabulated $w_{\mathrm{eff}}(a)$ directly into <code>CAMB 2.0.5</code>'s <code>DarkEnergyPPF</code> solver proves <code>PS_VD_CCBH_MD14</code> beats both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ on lensed 215-bin $TT+TE+EE$ ($239.5$ vs. $253.8$ and $244.6$) and exact CMB lensing $C_L^{\phi\phi}$ ($A_{\phi\phi} = 1.0024, \chi^2 = 0.3$ vs. Planck+ACT $1.012 \pm 0.018$), while radiation-consistent RSD gives $\chi^2_{\mathrm{RSD}} = 7.1$ and DES-Y3 weak lensing gives $S_8 = 0.776$.</li>
-<li><strong>Task 16 — Union3 (3-for-3 SN Sweep) &amp; Full-Boltzmann <code>CAMB 2.0.5</code> Joint 2,081-Point Optimization (<code>results/task16_union3_and_full_camb_joint.json</code>):</strong></li>
-<li>On Union3 + DESI DR2 + Planck, <code>PS_VD_CCBH_MD14</code> ($\Lambda=0, k=3$) completes a 3-for-3 SN-survey sweep ($\Delta\ln Z = +4.33, \Delta\mathrm{BIC} = -10.06, M_{\mathrm{vir}} = 1.98\times 10^{13}\,M_\odot$, beating $w_0 w_a\mathrm{CDM}$'s $+2.45 / -6.66$). Jointly varying all 6–8 cosmological and primordial parameters $(\Omega_m, H_0, \omega_b, A_s, n_s, \tau)$ directly inside <code>CAMB 2.0.5</code> (<code>DarkEnergyPPF</code>, zero compressed CMB priors) across 2,081 data points yields <strong>$\Delta\chi^2 = -23.75$ ($4.87\sigma$), $\Delta\mathrm{BIC} = -16.11$</strong> for <code>PS_VD_CCBH_MD14</code> ($\chi^2_{\mathrm{CMB}} = 228.6, A_{\phi\phi} = 1.0010, \chi^2_{\mathrm{DESI}} = 9.4$), beating both Flat $\Lambda\mathrm{CDM}$ and $w_0 w_a\mathrm{CDM}$ ($\Delta\chi^2 = -21.92, \Delta\mathrm{BIC} = -6.63$) with 1 fewer parameter (<code>PS_VD_CCBH_hiZ</code>: $\Delta\chi^2 = -16.76, \Delta\mathrm{BIC} = -9.12$).</li>
-<li><strong>Task 17 — Historic Benchmarks &amp; Macquart FRB Baryon Census (<code>results/task17_historic_consistency_checks.json</code>):</strong><ul>
-<li>Evaluated at the Task 16 full-Boltzmann best fits, <code>PS_VD_CCBH_MD14</code> and <code>PS_VD_CCBH_hiZ</code> yield $t_0 = 13.764\text{--}13.784\text{ Gyr}$ (matching Valcin et al. 2020 globular clusters $13.50 \pm 0.27\text{ Gyr}$), $z_{\mathrm{tr}} = 0.670\text{--}0.743$, and outperform Flat $\Lambda\mathrm{CDM}$ ($13.80$) and $w_0 w_a\mathrm{CDM}$ ($14.09$) on the 12-point pre-DESI SDSS/BOSS/eBOSS DR16 BAO ladder ($\chi^2_{\mathrm{hBAO}} = 13.20$ for <code>hiZ</code>, $13.63$ for <code>MD14</code>). The Macquart et al. (2020) FRB baryon census favours <strong><code>PS_VD_CCBH_hiZ</code></strong> ($f_{\mathrm{dep}} = 2.35\%$, <strong>$85.0\%$ surviving baryons</strong>) over pure-baryon late star formation in <code>MD14</code> ($44.8\%$ surviving baryons).</li>
-</ul>
-</li>
-<li><strong>Task 18 — Quantitative Audit of All Four Live Kill-Switches (<code>results/task18_killswitch_audit.json</code>):</strong><ul>
-<li>Executes four targeted numerical checks resolving Section 6.4: (i) <code>CAMB 2.0.5</code> <code>DarkEnergyFluid</code> sound-speed stability across $c_s^2 \in [10^{-4}, 1.0]$ for $w_{\mathrm{BH}}(a) \ge -0.9999$ ($\max|\Delta\chi^2_{\mathrm{CMB}}| = 7.2\times 10^{-5}$, $\max|\Delta A_{\phi\phi}| = 5.4\times 10^{-7}$, $\max|\Delta\sigma_8| = 0.000$); (ii) Pantheon+ <code>P+1690</code> $z_{\min} \in [0, 0.10]$ + $\sigma_v = 250\text{ km s}^{-1}$ PV stress test confirming <code>PS_VD_CCBH_MD14</code> holds the strongest BIC across all 6 cuts ($\Delta\mathrm{BIC} = -54.12$ at $z_{\min}=0$, $-47.09$ with PV, $-15.06$ at $z_{\min}=0.055$, $-13.75$ at $z_{\min}=0.100$); (iii) exact GR LTB integration ($\text{HamRes} \le 3.3\times 10^{-14}$) proving a $30\,\mathrm{Mpc}/h$ void has $|\Delta\Phi|/c^2 = 3.76\times 10^{-5}$ ($9\,813\times$ shortfall vs. Timescape's $0.3685$), while $2\times 10^{13}\,M_\odot$ turnaround drives $k_{\mathrm{loc}}: 2.999 \to 0.00$ ($\delta_{\mathrm{ta}} = 4.56$), ensuring $\dot{P}_b = 0$ for PSR J0514–4002E and field-vs-group LVK bimodality; and (iv) Task 16 $S_8$ clustering bracket $[0.775, 0.825]$ for <code>MD14</code> and $[0.803, 0.816]$ for <code>hiZ</code> ($\chi^2_{\mathrm{RSD}} = 7.0\text{--}7.1$).</li>
-</ul>
-</li>
-<li><strong>Task 19 — Full-Boltzmann $1\sigma$ Uncertainties &amp; Next-Generation Forecasts (<code>results/task19_uncertainties_and_forecasts.json</code>, Fig. 10):</strong><ul>
-<li>Central-difference Hessian inversion around Task 16's 2,081-point <code>CAMB</code> (<code>DarkEnergyPPF</code>) minima produces strictly positive-definite $7\times 7$ covariances: <code>PS_VD_CCBH_MD14</code> gives $\Omega_{m,\mathrm{early}} = 0.3102 \pm 0.0048$, $\sigma_0 = 1.224 \pm 0.077$ ($M_{\mathrm{vir}} = 3.96^{+1.57}_{-1.09}\times 10^{13}\,M_\odot$, $R_{\mathrm{vir}} = 4.11^{+0.48}_{-0.42}\,\mathrm{Mpc}/h$), $H_0 = 67.53 \pm 0.50\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$; <code>PS_VD_CCBH_hiZ</code> gives $\Omega_{m,\mathrm{early}} = 0.3095 \pm 0.0045$, $\sigma_0 = 1.032 \pm 0.074$ ($M_{\mathrm{vir}} = 9.31^{+3.93}_{-2.67}\times 10^{13}\,M_\odot$), $H_0 = 67.45 \pm 0.45\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. Profiled unvirialized $k=3$ CCBH ($\sigma_0 = 0.25$) is rejected at $\Delta\chi^2 = +34.6$ ($5.9\sigma$, <code>MD14</code>) and $+13.5$ ($3.7\sigma$, <code>hiZ</code>). Next-generation forecasts predict $\max|\Delta H/H_{\Lambda\mathrm{CDM}}| = 1.39\%$ (<code>MD14</code>) and $1.02\%$ (<code>hiZ</code>) for DESI Y5 / Euclid, $20$-yr ELT/ANDES drift $\Delta v(z=0.7) \approx +4.84\,\mathrm{cm\,s^{-1}}$ (vs. $+5.48$ in $\Lambda\mathrm{CDM}$) and $\Delta v(z=3) = -5.15$ to $-5.28\,\mathrm{cm\,s^{-1}}$, and $D_{\Delta t}(0.5, 1.5) = 3383\text{--}3412\,\mathrm{Mpc}$.</li>
-</ul>
-</li>
-<li><strong>Task 20 — Compact-Object SN Ia Lensing Skewness, Density Census &amp; X-Ray Audit (<code>results/task20_compact_object_lensing_audit.json</code>):</strong><ul>
-<li>Integrating exact Einstein optical depths for $\Omega_{\mathrm{BH},0} = 0.698\text{--}0.717$ ($\rho_{\mathrm{BH},0} = 8.83\text{--}9.07\times 10^{10}\,M_\odot\,\mathrm{Mpc}^{-3}$, $1.8\times 10^5\times$ observed SMBH density) yields $\tau_{\mathrm{Ein}}(z=1) = 0.0553\text{--}0.0590$ ($86\text{--}91\%$ of full PBH dark matter). Unvirialized filament Bondi–Hoyle X-ray emission ($\epsilon_X = 10^{-3}, v_{\mathrm{eff}} = 60\,\mathrm{km\,s^{-1}}$) stays $&lt; 0.01\%$ of the $2\text{--}10\,\mathrm{keV}$ CXB, <strong>but</strong> convolving exact $250{,}000$-ray flux-conserving Poisson magnification PDFs against combined DES-SN5YR Dovekie ($N=1{,}619$) and Pantheon+ ($N=1{,}032$) residuals calibrates cleanly on PBH dark matter ($\Delta\chi^2 = +144.42$, $12.0\sigma$, $f_{\mathrm{PBH}} &lt; 0.13$ at $95\%\text{ CL}$) and rejects discrete point-mass CCBHs above $M_{\mathrm{crit}} = 9.99\times 10^{-4}\,M_\odot$ at <strong>$\Delta\chi^2 = +147.38$ ($12.1\sigma$, $\alpha_{\mathrm{compact}} &lt; 0.13$)</strong> for <code>MD14</code> and <strong>$\Delta\chi^2 = +141.37$ ($11.9\sigma$, $\alpha_{\mathrm{compact}} &lt; 0.14$)</strong> for <code>hiZ</code> ($g_1(z&gt;0.5) = +0.104\text{--}0.109$). Thus stellar-mass / IMBH astrophysical black holes cannot supply $\Omega_{\mathrm{BH},0} \approx 0.70$ as point lenses: the cosmic coupled carrier must either sit below $M_{\mathrm{crit}} \approx 10^{-3}\,M_\odot$ or act as a smooth/extended vacuum-condensate medium.</li>
-</ul>
-</li>
-<li><strong>Task 21 — Head-to-Head Rival-Model Shootout (<code>results/task21_rival_models_shootout.json</code>, Fig. 11):</strong><ul>
-<li>Confronting 11 competing $\Lambda = 0$ and $\Lambda \neq 0$ cosmologies across both <code>DES5YR_joint</code> ($N=1{,}867$: DES-SN5YR Dovekie + DESI DR2 + Planck + 32 CC) and <code>PantheonPlus_joint</code> ($N=1{,}079$: Pantheon+ $z \ge 0.055$ + DESI DR2 + Planck + 32 CC) disproves every rival $\Lambda = 0$ alternative: Melia $R_h = ct$ coasting even with free $r_d$ and zero CMB penalty ($\Delta\mathrm{BIC} = +298.37 / +193.06$), open $o$CDM ($+46{,}800.7 / +46{,}447.8$), self-accelerating DGP ($+330.96 / +257.46$), unvirialized $k=3$ CCBH ($+13.12 / +15.82$), and Bento–Bertolami–Sen Unified Generalized Chaplygin Gas ($+6.26 / +4.30$, which freezes toward $w = -1$ at $z \to 0$ opposite to DESI thawing), as well as curved $o\Lambda\mathrm{CDM}$ ($+2.19 / +1.49$) and constant-$w$ $w\mathrm{CDM}$ ($+6.17 / +2.84$). Out of all 11 models, <strong><code>PS_VD_CCBH_MD14</code></strong> ($\Delta\chi^2 = -11.11 / -21.71$, $\Delta\mathrm{BIC} = -3.58 / -14.73$) and <strong><code>PS_VD_CCBH_hiZ</code></strong> ($\Delta\chi^2 = -9.96 / -18.14$, $\Delta\mathrm{BIC} = -2.42 / -11.15$) are the <strong>only</strong> models achieving $\Delta\mathrm{BIC} &lt; 0$ across both datasets.</li>
-</ul>
-</li>
-<li><strong>Tasks 22–25 — Covariant Interacting Perturbations, $128^3$ 2LPT Tidal Web, 5-Split Zero-Shot Cross-Validation &amp; 24-Walker Full-Boltzmann <code>CAMB</code> MCMC (<code>results/task22</code>–<code>task25*.json</code>, Fig. 12):</strong><ul>
-<li><strong>Task 22 (Relativistic Covariant Perturbations $\nabla_\nu T^{\mu\nu}_{(m)} = -Q u^\mu_{(m)}$):</strong> Calibrated to $0.045\%$ on <code>CAMB</code> $\sigma_8$, unbiased conversion ($\delta Q / Q = \delta_m$) hits $S_8 = 0.7738$ (<code>MD14</code>), matching DES-Y3 ($\chi^2=0.02$), KiDS-1000 ($0.38$), HSC-Y3 ($0.02$), 6-pt DESI DR1 Full-Shape $f\sigma_8$ ($0.31$), 8-pt SDSS RSD ($7.17$), and ISW ($A_{\mathrm{ISW}}=1.015$) simultaneously (18-pt structure $\chi^2 = 7.91$ vs. $\Lambda\mathrm{CDM}$ $15.62$ and $w_0 w_a\mathrm{CDM}$ $24.96$, pushing 2,099-pt grand $\Delta\chi^2$ to <strong>$-31.46$, $5.61\sigma$</strong>; <code>hiZ</code>: $\chi^2_{18}=13.19$, grand $\Delta\chi^2 = -19.19$), while Mo–White halo-biased conversion ($b_{\mathrm{MW}} &gt; 1$) is excluded at <strong>$12.8\sigma$ ($S_8 = 0.607$)</strong> — independently confirming Task 20!</li>
-<li><strong>Task 23 ($128^3$ 3D 2LPT Cosmic Web &amp; Sheth–Tormen Ellipsoidal Tidal Collapse):</strong> Exact Sheth–Tormen ellipsoidal tidal collapse (<code>ST_VD_CCBH_MD14</code>, zero extra parameters) improves DES-SN5YR to $\Delta\chi^2 = -11.26, \Delta\mathrm{BIC} = -3.73$ ($M_{\mathrm{vir}}^{\mathrm{ST}} = 2.83\times 10^{13}\,M_\odot$; Pantheon+ $\Delta\mathrm{BIC} = -14.10$), while the $128^3$ <code>CAMB</code>-initialized 2LPT simulation ($2.10\times 10^6$ cells) recovers T-Web mass fractions ($50.2\%$ walls, $30.6\%$ filaments, $15.7\%$ voids, $3.5\%$ knots) and beats $\Lambda\mathrm{CDM}$ on Pantheon+ by $\Delta\mathrm{BIC} = -14.56$ with <strong>zero extra parameters</strong> ($k_{\mathrm{cosmo}}=2$).</li>
-<li><strong>Task 24 (5-Split Blind Out-of-Sample Zero-Shot Cross-Validation):</strong> Locking parameters on $D_{\mathrm{train}}$ and evaluating zero-shot on $D_{\mathrm{test}}$, <code>PS_VD_CCBH_MD14</code> and <code>PS_VD_CCBH_hiZ</code> win <strong>5 out of 5</strong> blind splits ($\Sigma\Delta\chi^2_{\mathrm{test}} = -89.87$ and $-65.19$, including predicting all 3 SN surveys zero-shot from Planck + DESI BAO + CC alone at $\Delta\chi^2 = -22.32$ and $-21.63$), whereas $w_0 w_a\mathrm{CDM}$ fails 4 out of 5 splits ($\Sigma\Delta\chi^2_{\mathrm{test}} = +36.77$).</li>
-<li><strong>Task 25 (24-Walker Uncompressed 2,081-pt Full-Boltzmann <code>CAMB</code> MCMC):</strong> Affine-invariant stretch-move MCMC ($48.5\text{--}50.5\%$ acceptance) confirms $\Delta\mathrm{DIC} = -14.55$ ($\Delta\mathrm{BIC} = -9.57$, $p_D = 7.07$, $\sigma_0 = 1.155^{+0.086}_{-0.082}$, $M_{\mathrm{vir}} = 5.35^{+2.39}_{-1.66}\times 10^{13}\,M_\odot$, Savage–Dickey $\ln B = +56.2$ vs. $k=3$) for <code>MD14</code> and $\Delta\mathrm{DIC} = -8.34$ ($\Delta\mathrm{BIC} = -4.07$, $p_D = 7.50$) for <code>hiZ</code>. The polished manuscript is in <code>paper/main.tex</code>.</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Kill-Switch Stress Tests and Next-Generation Forecasts" src="../results/figures/fig10_killswitches_and_forecasts.png" /></p>
-<p><img alt="Point-Lens Carrier Exclusion and Rival-Model Shootout" src="../results/figures/fig11_lensing_and_graveyard.png" /></p>
-<p><img alt="Covariant Perturbations, 3D 2LPT Web, Zero-Shot Cross-Validation, and Full CAMB MCMC" src="../results/figures/fig12_deep_validation.png" /></p>
-<ol>
-<li><strong>Task 26 — Unimodular Screened Dark-Sector Gravity (<code>USDSG</code>, <code>results/task26_unimodular_screened_gravity.json</code>, Fig. 13):</strong><ul>
-<li>Confronting three concrete, ghost-free, baryon-uncoupled Lagrangian realizations of Unimodular trace-free gravity (decoupling $\Lambda_{\mathrm{QFT}}$ automatically) through 18 <code>dynesty</code> nested-sampling runs, full <code>CAMB</code>, 17-pt structure growth, Euclid DR1 slip forecasts, and blind zero-shot cross-validation cleanly eliminates pure Symmetron thawing (<code>USDSG_Symmetron_CDM</code>, $\Delta\mathrm{BIC} = +8.85$ on DES-SN5YR, $\chi^2_{\mathrm{CMB}} = 257.2$) and penalizes thawing non-minimal curvature coupling (<code>USDSG_NonMinimal_R</code>, $F(\phi) = 1 - \xi\phi^2$, $Q_s &gt; 1$, $c_T = 1$, Euclid DR1 slip $\mu(0.5) = 1.045, \Sigma = 1.012, \eta_{\mathrm{slip}} = 0.938$, $\chi^2_{\mathrm{CMB}} = 278.4, \chi^2_{17} = 19.2$), isolating <strong><code>USDSG_Screened_DM2Phi</code></strong> (Unimodular Virial-Screened CDM $\to$ Smooth Condensate, $k_{\mathrm{cosmo}} = 3$, $100\%$ FRB baryons conserved, $\alpha_{\mathrm{compact}} = 0$) as the unique survivor: $\Delta\ln Z = +2.82 / +7.95 / +4.12$ ($\Delta\mathrm{BIC} = -3.69 / -13.51 / -9.62$) across DES-SN5YR / Pantheon+ / Union3, Planck CMB $240.2$ ($A_{\phi\phi} = 1.0046$), $S_8 = 0.775$ ($\chi^2_{17} = 8.0$), and blind zero-shot 3-SN $\Delta\chi^2 = -22.18$.</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Unimodular Screened Dark-Sector Gravity Confrontation and Euclid DR1 Slip" src="../results/figures/fig13_usdsg_confrontation.png" /></p>
-<ol>
-<li><strong>Task 27 — Microscopic Disformal Action: Automatic 3D Cosmic-Web Quenching &amp; Canonical Kinetic No-Go (<code>results/task27_disformal_microscopic_action.json</code>, Fig. 14):</strong><ul>
-<li>Evaluating a closed-form covariant disformal scalar action ($\tilde{g}_{\mu\nu} = e^{-2\beta_0\phi/M_{\mathrm{Pl}}}g_{\mu\nu} + M_{\mathrm{dis}}^{-4}\partial_\mu\phi\,\partial_\nu\phi$, $M_{\mathrm{dis}} \approx 2.9\,\mathrm{meV}$) directly on the $128^3$ <code>CAMB</code>-initialized 2LPT cosmic web proves that nonlinear halo collapse <strong>automatically quenches</strong> late-time coupling by <strong>$22.6\%$</strong> ($S_{\mathrm{hom}}(0) = 0.987 \to S_{\mathrm{web,3D}}(0) = 0.764$, zero Press–Schechter input). Consequently, <code>Disformal_Web_1p</code> beats <code>Disformal_Homog_2p</code> across all 3 SN surveys ($\Delta\ln Z = -0.24 / +1.52 / -0.95$ vs. $-1.82 / -0.22 / -2.37$; zero-shot $-13.90$ vs. $-1.46$). <strong>However</strong>, canonical runaway kinetic energy ($-E^2\varphi'^2$ in our Lean-proved identity $\tilde{\rho}_{\mathrm{DE,eff}}' = -E^2\varphi'^2 + 3\Delta\Omega_c e^{-3x}$) overwhelms the $0.3\%$ CDM depletion, keeping $w_{\mathrm{eff}}(z) &gt; -1$ everywhere and degrading Planck CMB ($259.0, A_{\phi\phi} = 0.966$) and $S_8 = 0.800$. This establishes a sharp <strong>Canonical Kinetic No-Go</strong>: realizing <code>USDSG_Screened_DM2Phi</code> from a microscopic covariant action requires suppressing late-time scalar kinetic energy (e.g., via non-canonical/cuscuton dynamics or dissipative Unimodular CDM$\to\tilde{\Lambda}$ transfer).</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Unimodular Disformal Microscopic Action — 3D Halo Quenching and Canonical Kinetic No-Go" src="../results/figures/fig14_disformal_micro.png" /></p>
-<ol>
-<li><strong>Task 28 — Zero-Kinetic Unimodular 3D-Web Dissipative Condensate ($\Lambda_{\mathrm{bare}} = 0$, <code>results/task28_unimodular_dissipative_action.json</code>, Fig. 15):</strong><ul>
-<li>Removing scalar kinetic energy via trace-free unimodular energy exchange ($\nabla_\nu\tilde{\Lambda} = -8\pi G J_\nu$) with exact $\Lambda_{\mathrm{inf}} \equiv 0$, zero Press–Schechter / Sheth–Tormen functions, zero Madau–Dickinson SFR, strictly NEC-obeying condensate EoS $w_{\mathrm{cond}}(z) = -[1 - f_{\mathrm{vir,3D}}(z)] \in [-1, 0]$, zero compact objects ($\alpha_{\mathrm{compact}} = 0$), and $100\%$ conserved baryons confirms the Pure-$\Lambda$ No-Thawing theorem (<code>Unimod_PureLambda_Web</code> fails all 3 SN surveys: $\Delta\ln Z = -0.70 / -1.53 / -0.71$), while <strong><code>Unimod_ZeroLambda_Web_Rvir</code></strong> ($k_{\mathrm{cosmo}} = 3$, freeing only the 3D $128^3$ 2LPT cosmic-web smoothing scale $R_{\mathrm{vir}}$) <strong>sweeps all three SN surveys</strong> ($\Delta\ln Z = +3.90 / +6.58 / +3.90$, $\Delta\mathrm{BIC} = -1.60 / -8.84 / -5.69$ across DES-SN5YR / Pantheon+ / Union3, converging on $R_{\mathrm{vir}} = 7.49\text{--}9.72\,\mathrm{Mpc}/h$), <strong>beats Flat $\Lambda$CDM simultaneously on Planck CMB ($246.1$ vs. $251.9$, $A_{\phi\phi} = 0.9853$) and 17-pt structure ($12.1$ vs. $16.8$, $S_8 = 0.796$)</strong>, achieves ghost-free phantom crossing + automatic halo thawing ($w_{\mathrm{eff}}(2 \to 0) = -1.13 \to -0.91$, $3.8\%$ CDM depletion), and wins blind zero-shot 3-SN transfer by <strong>$\Delta\chi^2 = -16.84$</strong>.</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Zero-Kinetic Unimodular 3D-Web Dissipative Condensate" src="../results/figures/fig15_unimodular_dissipative.png" /></p>
-<ol>
-<li><strong>Task 29 — Real PM N-body Validation of the Cosmic-Web Inputs (<code>results/task29_nbody_web.json</code>, <code>results/task29_nbody_zero_lambda_fit.json</code>, Fig. 16):</strong><ul>
-<li>A genuine particle-mesh N-body run ($128^3$ particles, $256^3$ force mesh, $L = 256\,\mathrm{Mpc}/h$, FoF $b = 0.2$) replaces Task 28's single 2LPT realization. <strong>Corrections:</strong> real late-time screening quenching is only $\sim 10\%$ ($S_{\mathrm{web}}(0) = 0.887$ at 2 Mpc/$h$, $0.947$ at 4 Mpc/$h$, vs. $S_{\mathrm{hom}} = 0.987$), not the toy's $22.6\%$; FoF halo mass fractions exceed Sheth–Tormen by $+14\%$ to $+79\%$. <strong>Result:</strong> with the measured $S_{\mathrm{web}}(z)$ and the FoF mass fraction above $M_{\min}$ ($k_{\mathrm{cosmo}} = 3$, $\Lambda_{\mathrm{bare}} = 0$, no $R_{\mathrm{vir}}$) the 3-for-3 SN sweep survives ($\Delta\ln Z = +3.93 / +6.52 / +4.15$, $\Delta\mathrm{BIC} = -1.57 / -8.89 / -5.70$), is insensitive to mesh resolution ($\le 0.3$ in $\ln Z$), and $\log_{10}M_{\min} = 13.98^{+0.26}_{-0.20} / 13.67^{+0.18}_{-0.12} / 13.81^{+0.29}_{-0.21}\ M_\odot/h$ matches the PS scale of Tasks 12/19/25 (Task 28's large $R_{\mathrm{vir}}$ was a toy artifact). Planck CMB $247.6$, structure $12.3$, zero-shot $-17.31$; the 4-parameter variant freeing $z_{\mathrm{dis}}$ gives structure $8.0$, $S_8 = 0.775$, zero-shot $-21.64$ but DES-SN5YR $\Delta\mathrm{BIC} = +4.75$. <strong>Caveats:</strong> one realization, 256 Mpc/$h$ box, $M_{\min}$ at $\sim 50\text{--}150$ particles, flat-$\Lambda$CDM simulation background, nested-sampling run-to-run scatter $\sim 0.2\text{--}0.45$ in $\ln Z$, phenomenological dissipative coupling.</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Real N-body Validation of the Cosmic-Web Inputs" src="../results/figures/fig16_nbody_validation.png" /></p>
-<ol>
-<li><strong>Task 30 — $P(X,\phi)$ Scalar No-Go, Relativistic Perturbations + ISW &amp; Stage-IV Forecasts (<code>results/task30_covariant_perturbations_and_predictions.json</code>, Fig. 17):</strong><ul>
-<li>Confronting general ghost-free scalar Lagrangians $P(X,\phi) = X + \alpha X^2 - V(\phi)$ (canonical runaway, flat $\lambda = 0$, hilltop $V_0 e^{-c\phi^2/2}$, and causal $k$-essence with $c_s^2 \in [1/3, 1]$) on the Task 29 N-body web proves none can simultaneously achieve $w_{\mathrm{eff}}(1.5) &lt; -1.03$ and $w_{\mathrm{eff}}(0) &gt; -0.94$, isolating Henneaux–Teitelboim unimodular exchange ($\nabla_\nu\tilde{\Lambda} = -8\pi G J_\nu$) as the minimal ghost-free realization (formalized in <code>formal/LambdaCDM/KessenceNoGo.lean</code>). Exact relativistic Newtonian-gauge perturbations ($\nabla_\nu T^{\mu\nu}_{(c)} = -Q u^\mu_{(c)}$) through 18 structure + ISW points cut <code>Flat_LCDM</code>'s $\chi^2_{18} = 22.12$ ($S_8 = 0.818$) down to <strong>$10.78$ ($S_8 = 0.790$, $A_{\mathrm{ISW}} = 1.018$)</strong> for 1p and <strong>$8.38$ ($S_8 = 0.769$, $A_{\mathrm{ISW}} = 1.003$)</strong> for 2p, while halo-biased conversion fails at $\chi^2_{18} = 48.41$ ($\Delta\chi^2 = +37.6$, $6.1\sigma$). Stage-IV forecasts predict $\max|\Delta H / H_{\Lambda\mathrm{CDM}}| = 1.41\%$–$1.68\%$ at $z \approx 0.3$–$0.5$ (DESI Y5/Euclid), 20-yr Sandage–Loeb drift $\Delta v(0.7) = +4.75\,\mathrm{cm\,s^{-1}}$ (vs. $+5.15$ in $\Lambda$CDM, ELT/ANDES), and exact GR gravitational slip ($\eta_{\mathrm{slip}} = 1.000$, Euclid DR1).</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Task 30 P(X,phi) No-Go, Relativistic Perturbations + ISW and Stage-IV Forecasts" src="../results/figures/fig17_task30_complete.png" /></p>
-<ol>
-<li><strong>Task 31 — Official <code>Cobaya</code> Planck 2018 (<code>Commander lowT</code> + <code>SimAll lowE</code> + <code>Plik-lite TTTEEE</code> + <code>Planck Lensing</code>) Joint Audit (<code>results/task31_cobaya_planck_plik.json</code>, Fig. 18):</strong><ul>
-<li>Replacing the 215-bin compressed CMB proxy and Gaussian $\tau$ prior with the official <code>Cobaya 3.6.2</code> Planck 2018 likelihood suite ($N_{\mathrm{eff}} = 2{,}547$) + DESI DR2 + DES-SN5YR + 32 Cosmic Chronometers locks $\tau$ via real <code>SimAll</code> low-$\ell$ $EE$ (<code>0.0547</code>–<code>0.0552</code>, pushing <code>Flat_LCDM</code> up to <code>0.0585</code>). Both <strong><code>PS_VD_CCBH_MD14</code></strong> ($\Delta\chi^2 = -11.23, \Delta\mathrm{BIC} = -3.39$, $S_8 = 0.790$) and <strong><code>NBody_ZeroLambda_Mmin</code></strong> ($\Lambda_{\mathrm{bare}} = 0$, $\Delta\chi^2 = -8.75, \Delta\mathrm{BIC} = -0.91$, $S_8 = 0.803$) beat <strong>both</strong> <code>Flat_LCDM</code> ($\Delta\mathrm{BIC} = 0$) and <code>w0waCDM</code> ($\Delta\chi^2 = -10.83, \Delta\mathrm{BIC} = +4.86$), improving every single probe (<code>lowE</code>, <code>Plik</code>, <code>DESI</code>, <code>DES5YR</code>).</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Task 31 Official Cobaya Planck 2018 Audit" src="../results/figures/fig18_cobaya_planck.png" /></p>
-<ol>
-<li><strong>Task 32 — Covariant Henneaux–Teitelboim $\theta_+$-Screened Action &amp; Horndeski $G_3$ Audit (<code>results/task32_covariant_unimodular_action.json</code>, Fig. 19):</strong><ul>
-<li>Testing Horndeski $G_3$ Kinetic Gravity Braiding ($\mathcal{L}_\phi = \pm X + g_3 X \Box\phi - V$) on the Task 29 N-body web shows $+X$ stays ghost-free ($Q_s = 1.000$) yet pinned at $w_{\mathrm{eff}} &gt; -0.964$, while braided $-X$ hits $Q_s \le 0$ early-universe ghost boundaries. By contrast, <strong>Henneaux–Teitelboim Unimodular Gravity</strong> ($S_{\mathrm{HT}}$) coupled to a <strong>Brown–Kuchař two-phase CDM congruence</strong> via $\theta_+ = \max(\nabla_\mu u^\mu_c, 0)$ and disformal screening $S_{\mathrm{dis}}(\rho_c)$ uniquely reproduces <code>NBody_ZeroLambda_Mmin</code> ($w_{\mathrm{eff}}(2 \to 0) = -1.123 \to -0.909$, $3.6\%$ CDM depletion, $\Lambda_{\mathrm{bare}} = 0$, machine-checked in <code>formal/LambdaCDM/UnimodularCovariantAction.lean</code>).</li>
-</ul>
-</li>
-</ol>
-<p><img alt="Task 32 Covariant Action Landscape" src="../results/figures/fig19_covariant_action.png" /></p>
 </body>
 </html>
