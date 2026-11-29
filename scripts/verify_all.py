@@ -102,8 +102,11 @@ def main():
     t29n = data["task29_nbody_web.json"]
     quench = 1.0 - t29n["snapshots"][-1]["S_m128"][3] / t29n["snapshots"][-1]["S_hom"][3]
     assert 0.05 < quench < 0.15, f"N-body late-time quenching out of expected range: {quench}"
+    t30 = data["task30_covariant_perturbations_and_predictions.json"]
+    assert t30["part30b_covariant_perturbations_isw"]["NBody_ZeroLambda_Mmin_unbiased"]["tot_structure_chi2_18pt"] < 12.0
+    assert t30["part30b_covariant_perturbations_isw"]["NBody_ZeroLambda_Mmin_halo_biased"]["tot_structure_chi2_18pt"] > 40.0
     figs = sorted(glob.glob("results/figures/fig*.png"))
-    assert len(figs) == 16, f"Expected 16 PNG figures, got {len(figs)}"
+    assert len(figs) == 17, f"Expected 17 PNG figures, got {len(figs)}"
     print(f"  [OK] {len(json_files)} JSON outputs & {len(figs)} figures verified (0 NaN/Inf, LTB HamRes < 1e-12, 5/5 OOS wins, MCMC dDIC < -14, USDSG/Disformal/ZeroLambda3D verified)")
 
     print("\n=== 3. Manuscript, BibTeX & Repository Hygiene ===")
@@ -145,7 +148,7 @@ def main():
             assert not leak_pat.search(txt), f"Host path leaked in {fn}"
 
     lean_files = sorted(glob.glob("formal/*.lean") + glob.glob("formal/LambdaCDM/*.lean"))
-    assert len(lean_files) == 10, f"Expected 10 Lean files in formal/, got {len(lean_files)}"
+    assert len(lean_files) == 11, f"Expected 11 Lean files in formal/, got {len(lean_files)}"
     for lf in lean_files:
         ltxt = open(lf, encoding="utf-8").read()
         assert not re.search(r"\bsorry\b", ltxt), f"Found sorry in {lf}"

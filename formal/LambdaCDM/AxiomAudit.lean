@@ -33,3 +33,7 @@ import LambdaCDM
 #print axioms LambdaCDM.DissipativeUnimodular.pure_lambda_no_thawing
 #print axioms LambdaCDM.DissipativeUnimodular.high_z_ghost_free_phantom_crossing
 #print axioms LambdaCDM.DissipativeUnimodular.late_z_automatic_halo_thawing
+#print axioms LambdaCDM.KessenceNoGo.kessence_causal_and_stable
+#print axioms LambdaCDM.KessenceNoGo.kessence_nec
+#print axioms LambdaCDM.KessenceNoGo.pxphi_effective_phantom_identity
+#print axioms LambdaCDM.KessenceNoGo.pxphi_kinetic_obstruction
