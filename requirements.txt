@@ -6,3 +6,8 @@ matplotlib==3.11.2
 numpy==2.5.5
 pandas==3.1.1
 scipy==1.18.1
+
+# Extras required by the data-confrontation and viewer scripts:
+cobaya==3.6.2   # official Planck 2018 likelihoods (joint audits, e.g. src/task31*)
+distmod         # cosmological distance conversions used across several tasks
+pyvista>=0.43   # interactive 3D cosmic-web viewer (src/pyvista_3d_viewer.py)
