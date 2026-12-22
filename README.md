@@ -70,7 +70,7 @@ cd formal && ./check_proofs.sh
 
 Notes on effort, stated honestly: the analysis tasks (`src/task1…task32`) range from seconds (self-test, figure generation) to nested-sampling and Boltzmann campaigns that take minutes-to-hours per model on a laptop; the heavy joint Cobaya/CAMB runs are the slowest. You do not need to rerun them to evaluate the claims — the executed outputs are committed. Caveats the repository itself states: the N-body check is a single realization in a ΛCDM background with PM force resolution limiting trustworthy halos to ≳10¹³·⁸ M⊙/h, and the compact-object lensing exclusion restricts stellar/IMBH carriers to ≲13% of the vacuum budget.
 
-Optional extras not pinned in `requirements.txt`: `cobaya` and `distmod` (needed by `src/task31…` and several early tasks) and `pyvista` (interactive 3D viewer).
+The confrontation extras — `cobaya` (official Planck 2018 likelihoods), `distmod` (distance conversions) and `pyvista` (interactive 3D viewer) — are listed at the bottom of [`requirements.txt`](requirements.txt); they pull heavier dependency trees than the core analysis stack.
 
 ## Project structure
 

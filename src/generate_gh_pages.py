@@ -226,21 +226,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="card">
         <h3>3D Rotating Cosmic-Web Flythrough</h3>
         <p>128<sup>3</sup>/64<sup>3</sup> CAMB-initialized tracers in a 256 Mpc/h box (z = 4.5 &rarr; 0): diffuse filaments vs. gold virialized halos.</p>
-        <video controls loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" poster="results/figures/poster_anim3_flythrough.jpg">
           <source src="results/figures/anim3_3d_cosmic_web_flythrough.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="card">
         <h3>Cosmic Web &amp; Emergent w<sub>eff</sub>(z)</h3>
         <p>Synchronized 2D slab evolution alongside w<sub>eff</sub>(z), web screening &langle;S<sub>web</sub>&rangle;, and collapsed fraction f<sub>vir</sub>(z).</p>
-        <video controls loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" poster="results/figures/poster_anim1_web_weff.jpg">
           <source src="results/figures/anim1_cosmic_web_and_weff.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="card">
         <h3>32-Task 6-Probe Gauntlet</h3>
         <p>Watch rival &Lambda; = 0 and scalar-field models fail the 6-probe gauntlet while the HT Unimodular Condensate survives.</p>
-        <video controls loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" poster="results/figures/poster_anim2_gauntlet.jpg">
           <source src="results/figures/anim2_32task_probe_gauntlet.mp4" type="video/mp4" />
         </video>
       </div>
